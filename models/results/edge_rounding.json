@@ -1,0 +1,36 @@
+{
+ "sharp_edge_end_correction": 0.8206,
+ "expected_flanged_pipe": 0.8216,
+ "rows": [
+  {
+   "radius_over_hole_radius": 0.0125,
+   "length_change_over_hole_radius": -0.00126
+  },
+  {
+   "radius_over_hole_radius": 0.025,
+   "length_change_over_hole_radius": -0.00323
+  },
+  {
+   "radius_over_hole_radius": 0.05,
+   "length_change_over_hole_radius": -0.00824
+  },
+  {
+   "radius_over_hole_radius": 0.075,
+   "length_change_over_hole_radius": -0.01421
+  },
+  {
+   "radius_over_hole_radius": 0.1,
+   "length_change_over_hole_radius": -0.02091
+  },
+  {
+   "radius_over_hole_radius": 0.15,
+   "length_change_over_hole_radius": -0.03592
+  }
+ ],
+ "fit": {
+  "coefficient": 0.4663,
+  "exponent": 1.3486
+ },
+ "form": "dt / r = -coefficient * (radius / r) ** exponent",
+ "mesh_check": -0.02098
+}

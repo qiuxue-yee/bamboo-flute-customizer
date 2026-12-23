@@ -1,0 +1,347 @@
+{
+ "C": {
+  "1-head-cloud": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "74.02",
+   "time": "7h 30m 2s",
+   "top_layer_z": 199.72
+  },
+  "2-mouth": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "35.03",
+   "time": "3h 34m 44s",
+   "top_layer_z": 119.24
+  },
+  "3-upper": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "72.88",
+   "time": "6h 41m 25s",
+   "top_layer_z": 217.8
+  },
+  "4-lower": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "74.11",
+   "time": "6h 40m 26s",
+   "top_layer_z": 205.32
+  },
+  "5-plug": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "7.93",
+   "time": "1h 18m 15s",
+   "top_layer_z": 56.2
+  },
+  "6-spacer-rings-2-4-6mm": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "1.90",
+   "time": "16m 12s",
+   "top_layer_z": 6.6
+  },
+  "0-test-a-holes-and-tenon": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "20.77",
+   "time": "2h 1m 41s",
+   "top_layer_z": 68.04
+  },
+  "0-test-b-socket": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "7.25",
+   "time": "43m 8s",
+   "top_layer_z": 24.04
+  },
+  "all parts on one plate": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "265.82",
+   "time": "1d 1h 23m 21s",
+   "top_layer_z": 217.8
+  }
+ },
+ "D": {
+  "1-head-plum": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "69.41",
+   "time": "6h 51m 53s",
+   "top_layer_z": 197.16
+  },
+  "2-mouth": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "31.10",
+   "time": "3h 15m 53s",
+   "top_layer_z": 112.84
+  },
+  "3-upper": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "60.54",
+   "time": "5h 41m 9s",
+   "top_layer_z": 193.32
+  },
+  "4-lower": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "64.31",
+   "time": "5h 51m 2s",
+   "top_layer_z": 188.84
+  },
+  "5-plug": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "7.08",
+   "time": "1h 15m 40s",
+   "top_layer_z": 53.96
+  },
+  "6-spacer-rings-2-4-6mm": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "1.81",
+   "time": "15m 41s",
+   "top_layer_z": 6.6
+  },
+  "0-test-a-holes-and-tenon": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "19.76",
+   "time": "1h 56m 41s",
+   "top_layer_z": 68.04
+  },
+  "0-test-b-socket": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "6.93",
+   "time": "42m 21s",
+   "top_layer_z": 24.04
+  },
+  "all parts on one plate": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "234.19",
+   "time": "22h 24m 24s",
+   "top_layer_z": 197.16
+  }
+ },
+ "E": {
+  "1-head-bamboo": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "64.21",
+   "time": "6h 42m 24s",
+   "top_layer_z": 192.84
+  },
+  "2-mouth": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "27.48",
+   "time": "2h 59m 41s",
+   "top_layer_z": 106.76
+  },
+  "3-upper": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "50.05",
+   "time": "4h 50m 40s",
+   "top_layer_z": 170.76
+  },
+  "4-lower": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "55.05",
+   "time": "5h 7m 40s",
+   "top_layer_z": 170.6
+  },
+  "5-plug": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "6.34",
+   "time": "1h 12m 55s",
+   "top_layer_z": 51.88
+  },
+  "6-spacer-rings-2-4-6mm": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "1.71",
+   "time": "15m 11s",
+   "top_layer_z": 6.6
+  },
+  "0-test-a-holes-and-tenon": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "18.76",
+   "time": "1h 52m 28s",
+   "top_layer_z": 68.04
+  },
+  "0-test-b-socket": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "6.62",
+   "time": "41m 35s",
+   "top_layer_z": 24.04
+  },
+  "all parts on one plate": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "204.79",
+   "time": "20h 20m 21s",
+   "top_layer_z": 192.84
+  }
+ },
+ "F": {
+  "1-head-fret": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "51.55",
+   "time": "4h 59m 4s",
+   "top_layer_z": 164.84
+  },
+  "2-mouth": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "24.68",
+   "time": "2h 48m 36s",
+   "top_layer_z": 102.6
+  },
+  "3-upper": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "45.11",
+   "time": "4h 28m 59s",
+   "top_layer_z": 162.44
+  },
+  "4-lower": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "48.64",
+   "time": "4h 37m 55s",
+   "top_layer_z": 159.72
+  },
+  "5-plug": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "5.55",
+   "time": "1h 9m 27s",
+   "top_layer_z": 49.16
+  },
+  "6-spacer-rings-2-4-6mm": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "1.62",
+   "time": "14m 44s",
+   "top_layer_z": 6.6
+  },
+  "0-test-a-holes-and-tenon": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "17.78",
+   "time": "1h 49m 35s",
+   "top_layer_z": 68.04
+  },
+  "0-test-b-socket": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "6.30",
+   "time": "40m 50s",
+   "top_layer_z": 24.04
+  },
+  "all parts on one plate": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "177.10",
+   "time": "17h 4m 52s",
+   "top_layer_z": 164.84
+  }
+ },
+ "G": {
+  "1-head-plain": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "41.09",
+   "time": "4h 9m 47s",
+   "top_layer_z": 149.48
+  },
+  "2-mouth": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "18.90",
+   "time": "2h 27m 7s",
+   "top_layer_z": 92.36
+  },
+  "3-upper": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "36.10",
+   "time": "4h 0m 46s",
+   "top_layer_z": 147.88
+  },
+  "4-lower": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "39.15",
+   "time": "4h 11m 35s",
+   "top_layer_z": 146.92
+  },
+  "5-plug": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "4.87",
+   "time": "1h 6m 19s",
+   "top_layer_z": 46.76
+  },
+  "6-spacer-rings-2-4-6mm": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "1.44",
+   "time": "13m 56s",
+   "top_layer_z": 6.44
+  },
+  "0-test-a-holes-and-tenon": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "15.61",
+   "time": "1h 48m 33s",
+   "top_layer_z": 68.04
+  },
+  "0-test-b-socket": {
+   "ok": true,
+   "warnings": [],
+   "filament_g": "5.58",
+   "time": "40m 20s",
+   "top_layer_z": 24.04
+  },
+  "all parts on one plate": {
+   "ok": true,
+   "warnings": [
+    "print warning: Detected print stability issues:"
+   ],
+   "filament_g": "141.50",
+   "time": "14h 24m 6s",
+   "top_layer_z": 149.48
+  }
+ }
+}

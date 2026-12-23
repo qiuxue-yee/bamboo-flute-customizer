@@ -1,0 +1,242 @@
+{
+ "key": "E",
+ "bore_error": [
+  -0.0038,
+  -0.0012
+ ],
+ "joint_max_radius": 8.222,
+ "joint_max_radius_no_ring": 9.474,
+ "wall_design": 4.0,
+ "holes": [
+  {
+   "name": "embouchure",
+   "x": -0.0,
+   "dx": -0.0,
+   "side": 0.0,
+   "axial_error": 0.002,
+   "around_error": 0.003,
+   "wall_min": 3.997,
+   "wall_max": 4.0
+  },
+  {
+   "name": "membrane",
+   "x": 69.0,
+   "dx": -0.0,
+   "side": -0.0,
+   "axial_error": -0.0,
+   "around_error": -0.0,
+   "wall_min": 3.997,
+   "wall_max": 3.998
+  },
+  {
+   "name": "h6",
+   "x": 128.7,
+   "dx": -0.0,
+   "side": -0.0,
+   "axial_error": 0.001,
+   "around_error": -0.0,
+   "wall_min": 3.998,
+   "wall_max": 4.0
+  },
+  {
+   "name": "h5",
+   "x": 154.1,
+   "dx": -0.0,
+   "side": 0.0,
+   "axial_error": 0.001,
+   "around_error": 0.0,
+   "wall_min": 3.998,
+   "wall_max": 4.0
+  },
+  {
+   "name": "h4",
+   "x": 179.8,
+   "dx": 0.0,
+   "side": 0.0,
+   "axial_error": 0.001,
+   "around_error": 0.0,
+   "wall_min": 3.998,
+   "wall_max": 3.999
+  },
+  {
+   "name": "h3",
+   "x": 210.4,
+   "dx": -0.0,
+   "side": -0.0,
+   "axial_error": 0.0,
+   "around_error": 0.0,
+   "wall_min": 3.999,
+   "wall_max": 4.0
+  },
+  {
+   "name": "h2",
+   "x": 225.4,
+   "dx": -0.0,
+   "side": 0.0,
+   "axial_error": 0.0,
+   "around_error": 0.0,
+   "wall_min": 3.999,
+   "wall_max": 4.001
+  },
+  {
+   "name": "h1",
+   "x": 259.1,
+   "dx": 0.0,
+   "side": 0.0,
+   "axial_error": -0.0,
+   "around_error": 0.0,
+   "wall_min": 3.999,
+   "wall_max": 4.0
+  },
+  {
+   "name": "back_a",
+   "x": 307.3,
+   "dx": -0.0,
+   "side": 0.0,
+   "axial_error": 0.001,
+   "around_error": -0.0,
+   "wall_min": 3.997,
+   "wall_max": 4.001
+  },
+  {
+   "name": "back_b",
+   "x": 307.3,
+   "dx": -0.0,
+   "side": -0.0,
+   "axial_error": -0.0,
+   "around_error": -0.0,
+   "wall_min": 3.997,
+   "wall_max": 4.001
+  },
+  {
+   "name": "front2",
+   "x": 319.3,
+   "dx": -0.0,
+   "side": 0.0,
+   "axial_error": 0.001,
+   "around_error": -0.0,
+   "wall_min": 3.997,
+   "wall_max": 4.0
+  },
+  {
+   "name": "front1",
+   "x": 337.3,
+   "dx": 0.0,
+   "side": -0.0,
+   "axial_error": 0.001,
+   "around_error": -0.001,
+   "wall_min": 3.997,
+   "wall_max": 4.0
+  }
+ ],
+ "cents": {
+  "design_first": [
+   -1.1,
+   1.8,
+   1.7,
+   2.8,
+   2.4,
+   2.9,
+   4.9,
+   2.8
+  ],
+  "as built, spacer ring fitted": {
+   "change_first": [
+    1.17,
+    1.48,
+    1.58,
+    1.57,
+    1.46,
+    1.42,
+    2.34,
+    1.57
+   ],
+   "change_second": [
+    0.84,
+    1.01,
+    1.33,
+    1.5,
+    1.82,
+    2.18,
+    2.84
+   ],
+   "cents_first": [
+    0.1,
+    3.3,
+    3.3,
+    4.3,
+    3.8,
+    4.3,
+    7.2,
+    4.4
+   ]
+  },
+  "as built, no spacer ring": {
+   "change_first": [
+    -0.22,
+    -2.01,
+    -4.6,
+    -6.21,
+    -9.71,
+    -13.21,
+    -12.7,
+    -15.79
+   ],
+   "change_second": [
+    -11.46,
+    -8.03,
+    -5.92,
+    -4.0,
+    1.37,
+    8.37,
+    13.2
+   ],
+   "cents_first": [
+    -1.3,
+    -0.2,
+    -2.9,
+    -3.4,
+    -7.3,
+    -10.3,
+    -7.8,
+    -13.0
+   ]
+  },
+  "without the rounded edges": {
+   "change_first": [
+    0.04,
+    0.1,
+    0.16,
+    0.19,
+    -0.02,
+    -0.12,
+    -0.08,
+    -0.18
+   ],
+   "change_second": [
+    -0.22,
+    -0.29,
+    -0.12,
+    0.08,
+    0.16,
+    0.33,
+    0.44
+   ],
+   "cents_first": [
+    -1.0,
+    1.9,
+    1.9,
+    3.0,
+    2.4,
+    2.8,
+    4.8,
+    2.6
+   ]
+  }
+ },
+ "rounding_mm": {
+  "embouchure": -0.0418,
+  "h6": -0.0571,
+  "h2": -0.0542
+ }
+}

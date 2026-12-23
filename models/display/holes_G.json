@@ -1,0 +1,232 @@
+{
+ "key": "G",
+ "engraving": "plain",
+ "file": "dizi_G.glb",
+ "units": "metres; +X to the open end, +Y out of the front holes, origin on the bore axis under the embouchure",
+ "head_x": -0.1748,
+ "end_x": 0.30519999999999997,
+ "radius": 0.010375,
+ "joints_x": {
+  "head": -0.0453,
+  "tuning": 0.019,
+  "middle": 0.15830000000000002
+ },
+ "holes": [
+  {
+   "name": "embouchure",
+   "kind": "embouchure",
+   "position": [
+    0.0,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.005125,
+   "half_axis_across": 0.004375,
+   "x_mm": 0.0,
+   "angle_deg": 0
+  },
+  {
+   "name": "membrane",
+   "kind": "membrane",
+   "position": [
+    0.059,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.004,
+   "half_axis_across": 0.0035,
+   "x_mm": 59.0,
+   "angle_deg": 0
+  },
+  {
+   "name": "h6",
+   "kind": "finger",
+   "position": [
+    0.1076,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.003575,
+   "half_axis_across": 0.003575,
+   "x_mm": 107.6,
+   "angle_deg": 0
+  },
+  {
+   "name": "h5",
+   "kind": "finger",
+   "position": [
+    0.1296,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.004125,
+   "half_axis_across": 0.004125,
+   "x_mm": 129.6,
+   "angle_deg": 0
+  },
+  {
+   "name": "h4",
+   "kind": "finger",
+   "position": [
+    0.1517,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.00415,
+   "half_axis_across": 0.00415,
+   "x_mm": 151.7,
+   "angle_deg": 0
+  },
+  {
+   "name": "h3",
+   "kind": "finger",
+   "position": [
+    0.1772,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.00375,
+   "half_axis_across": 0.00375,
+   "x_mm": 177.2,
+   "angle_deg": 0
+  },
+  {
+   "name": "h2",
+   "kind": "finger",
+   "position": [
+    0.1922,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.004675,
+   "half_axis_across": 0.004675,
+   "x_mm": 192.2,
+   "angle_deg": 0
+  },
+  {
+   "name": "h1",
+   "kind": "finger",
+   "position": [
+    0.2202,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.004425,
+   "half_axis_across": 0.004425,
+   "x_mm": 220.2,
+   "angle_deg": 0
+  },
+  {
+   "name": "back_a",
+   "kind": "vent",
+   "position": [
+    0.2602,
+    -0.006669,
+    0.007948
+   ],
+   "normal": [
+    0.0,
+    -0.642788,
+    0.766044
+   ],
+   "half_axis_along": 0.0043,
+   "half_axis_across": 0.0043,
+   "x_mm": 260.2,
+   "angle_deg": 130
+  },
+  {
+   "name": "back_b",
+   "kind": "vent",
+   "position": [
+    0.2602,
+    -0.006669,
+    -0.007948
+   ],
+   "normal": [
+    0.0,
+    -0.642788,
+    -0.766044
+   ],
+   "half_axis_along": 0.0043,
+   "half_axis_across": 0.0043,
+   "x_mm": 260.2,
+   "angle_deg": 230
+  },
+  {
+   "name": "front2",
+   "kind": "vent",
+   "position": [
+    0.2712,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.0043,
+   "half_axis_across": 0.0043,
+   "x_mm": 271.2,
+   "angle_deg": 0
+  },
+  {
+   "name": "front1",
+   "kind": "vent",
+   "position": [
+    0.2872,
+    0.010375,
+    0.0
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "half_axis_along": 0.0043,
+   "half_axis_across": 0.0043,
+   "x_mm": 287.2,
+   "angle_deg": 0
+  }
+ ]
+}
