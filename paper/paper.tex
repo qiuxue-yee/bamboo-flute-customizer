@@ -1,0 +1,345 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\pdfminorversion=7
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[letterpaper,top=0.75in,bottom=0.8in,left=0.75in,right=0.75in,columnsep=0.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{stix}                 % same family as the figures
+\renewcommand{\ttdefault}{\rmdefault}  % one family throughout
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,array,balance}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=5pt]{caption}
+\usepackage{titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{doi}
+\urlstyle{rm}
+\input{numbers.tex}
+\hypersetup{pdftitle={Intonation and Geometric Scaling in the Chinese Transverse Flute (Dizi): A Transmission-Matrix Study},
+  pdfauthor={Ray Zhou}, pdfsubject={Musical acoustics}, pdfkeywords={dizi, flute, tone hole, transmission matrix, scaling},
+  pdflang={en-US}}
+\pdfobjcompresslevel=0 % keeps the stamp readable for tests/test_paper.py
+\pdfinfo{/ResultsStamp (\nStamp)}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\normalsize\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .8ex minus .3ex}{0.9ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .6ex minus .2ex}{0.5ex plus .1ex}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}\setlength{\dbltextfloatsep}{14pt plus 2pt minus 3pt}
+\setcounter{topnumber}{3}\renewcommand{\topfraction}{.9}\renewcommand{\dbltopfraction}{.9}
+\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.8}\renewcommand{\dblfloatpagefraction}{.8}
+\newcommand{\cl}{{\small$\bullet$}}\newcommand{\op}{{\small$\circ$}}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\jj}{\mathrm{j}}\newcommand{\ee}{\mathrm{e}}
+\newcommand{\tsub}[1]{_{\mathrm{#1}}}
+\newcommand{\half}{\tfrac{1}{2}}
+\hyphenation{em-bou-chure trans-mis-sion}
+
+\begin{document}
+\twocolumn[{\centering
+{\LARGE\bfseries Intonation and Geometric Scaling in the\\[2pt] Chinese Transverse Flute (Dizi):\\[2pt] A Transmission-Matrix Study\par}\vspace{10pt}
+{\large Ray Zhou\par}\vspace{2pt}
+{Carnegie Mellon University\par}\vspace{2pt}
+{\small Manuscript of December 2026, not peer reviewed\par}\vspace{12pt}
+\begin{minipage}{0.86\textwidth}\small
+\noindent\textbf{Abstract.} The dizi is a transverse bamboo flute that is made in many keys. This paper asks why a D dizi whose lengths are shortened to G does not play in tune in G, and how the dimensions must change with key. All results are computed; no measurements were made for this work. A transmission-matrix model with wall losses, tone-hole corrections, coupling of the open holes through the outside air, the membrane and a published mouth impedance gives the pitch of each fingering. Three-dimensional finite elements, whose results are an estimated \nMeshLo\ to \nMeshHi~cents too high, differ from it by \nFELo\ to \nFEHi~cents for \nFEcount\ fingerings of six instruments. Against the one dizi for which we found both dimensions and measured resonances, the model is on average \nBangRawOne\ and \nBangRawTwo~cents low for the first two resonances. The scatter between notes is \nBangRawSdOne\ and \nBangRawSdTwo~cents. The model published with those data, rebuilt from its equations, agrees with ours, and a shift of some tens of cents remains open. When all lengths of the D design are multiplied by \nRatio, the notes come out \nShortLo\ to \nShortHi~cents flat. The reason is that an open hole lets the tube act as if it went on past the hole by up to $t\tsub{e}(a/b)^2$, where $a$ is the bore radius, $b$ the hole radius and $t\tsub{e}$ the acoustic length of the hole, and this length does not shrink when the tube is cut. If holes, wall and mouth stay the same, similarity requires the bore area to be proportional to the wavelength $\lambda$, or $a\propto\lambda^{1/2}$. In the full model the best exponent is \nPEven\ to \nPMean, or \nPEvenSealed\ to \nPMeanSealed\ with the membrane hole sealed, so most of the excess comes from the membrane; a published set of instruments has \nPPub. Designs for C, D, E, F and G are within \nFirstMax~cents of equal temperament in the first octave of the model for which they were optimised; with the finite-element difference and its estimated mesh error the worst note is about \nFirstMaxMesh~cents flat. The second octave is not in tune (\nSecondLo\ to \nSecondHi~cents).
+\end{minipage}\par}\vspace{16pt}]
+
+\section{Introduction}
+
+A dizi plays one major scale easily, so players own several, one for each key. The usual keys are C, D, E, F and G~\cite{luan2025}. A maker, or a designer of a computer model, may want to derive one key from another. The simplest idea is to shorten every length along the tube in the ratio of the wavelengths. This does not work. This paper explains why, in terms that can be checked by hand, and uses a full acoustic model to find how much each dimension has to change.
+
+The acoustics of open and closed tone holes is well understood. Wolfe and Smith~\cite{wolfe2003} summarise it for flutes and measured the standing waves in a baroque, a classical and a modern instrument: at low frequencies the bore behaves like a simple tube that ends a little beyond the first open hole, and closing holes further down, a cross-fingering, makes the standing wave longer. Wolfe \emph{et al.}~\cite{wolfe2001} measured the input impedance of classical and modern flutes, which sound near its minima. Dickens~\cite{dickens2007} measured single holes, fingers and whole flutes, and fitted the impedance that the player's mouth adds. Lefebvre \emph{et al.}~\cite{lefebvre2013} added the coupling of open holes through the outside air to the transmission-matrix method. Such models have been combined with optimisation to design woodwinds~\cite{ernoult2020}, and microtonal flutes have been designed by calculation and 3-D printed~\cite{dabin2016}.
+
+For the dizi, Tsai and Auhagen~\cite{tsai2005} described the effect of the membrane on intonation, range and timbre. Luan \emph{et al.}~\cite{luan2025} published the dimensions of an F dizi, its measured input admittance with and without membrane, and a matrix model of it. We found no published account of how the dimensions of the dizi should change with key.
+
+The paper makes three contributions: a derivation of the scaling rule from first principles, with a test of it in the full model and against published instruments (Sec.~\ref{sec:scaling}); a comparison of the model with an independent numerical method and with published measurements, including a disagreement that we can explain only in part (Sec.~\ref{sec:validation}); and dimensions for five keys with an estimate of their uncertainty (Secs.~\ref{sec:design} and~\ref{sec:uncertainty}).
+
+\section{The instrument}
+
+\begin{figure*}[t]
+\centering\includegraphics{figures/instrument.pdf}
+\caption{The dizi as modelled. (a) The D design of Table~\ref{tab:design}; the head to the left of the plug has no acoustic function and is cut off in the drawing. Dashed lines show the bore; the two dashed ovals are the back end holes, which cannot be seen from the front. (b) Cross-sections with the bore radius $a$, the hole radius $b$ and the wall thickness $t$. (c) Standard fingerings, hole 6 being the one nearest to the mouth. The note 4 is a cross-fingering.}
+\label{fig:instrument}
+\end{figure*}
+
+Figure~\ref{fig:instrument} shows the parts. A plug closes the bore just behind the embouchure hole. The membrane hole is covered by a thin wrinkled film taken from reed or bamboo. Then come six finger holes and four end holes that are never covered: two in the back at the same distance from the mouth, and two in front~\cite{luan2025}.
+
+With all finger holes closed the dizi sounds the fifth degree of its key~\cite{luan2025}, so a D dizi has the lowest note A4. We write scale degrees as numbers, as Chinese notation does. Opening the holes one after another from the far end gives 5~6~7~1~2~3~$\sharp$4 (Fig.~\ref{fig:instrument}c). The only semitone in this series, 7 to 1, falls low on the tube, where holes 3 and 2 lie \nGapSemiLo\ to \nGapSemiHi~mm apart in our designs. There is no hole for the natural~4. It would have to sit a semitone above hole 5, in the part of the tube where a semitone takes up the least length. The note is played instead with hole 6 open and holes 5 and 4 closed, \op\cl\cl\op\op\op~\cite{tsai2005}, which lowers $\sharp$4 by a semitone.
+
+\section{Model}\label{sec:model}
+
+Pressure $p$ and volume flow $u$ vary as $\ee^{\jj\omega t}$, with $\omega=2\pi f$. The air has density $\rho$, speed of sound $c$, viscosity $\mu$, ratio of specific heats $\gamma$ and Prandtl number $\mathrm{Pr}$; $k=\omega/c$ and $\lambda=c/f$. An impedance is a ratio $p/u$. For a bore of radius $a$ and a hole of radius $b$ we write
+\begin{equation}
+Z_0=\frac{\rho c}{\pi a^2},\qquad Z_b=\frac{\rho c}{\pi b^2}=Z_0\Bigl(\frac{a}{b}\Bigr)^{2}.
+\label{eq:z}
+\end{equation}
+
+\subsection{Bore}
+A cylinder of length $L$ relates the values at its two ends by
+\begin{equation}
+\begin{pmatrix}p_1\\u_1\end{pmatrix}=
+\begin{pmatrix}\cosh\Gamma L & Z\sinh\Gamma L\\ Z^{-1}\sinh\Gamma L&\cosh\Gamma L\end{pmatrix}
+\begin{pmatrix}p_2\\u_2\end{pmatrix}.
+\label{eq:line}
+\end{equation}
+With $z_v=\jj\omega\rho/[\pi a^2(1-F_v)]$ and $y_t=\jj\omega\pi a^2[1+(\gamma-1)F_t]/(\rho c^2)$ per unit length, $\Gamma=\sqrt{z_vy_t}$ and $Z=\sqrt{z_v/y_t}$. Viscosity and heat conduction enter through $F=2J_1(s)/[sJ_0(s)]$ with $s_v=a\sqrt{-\jj\omega\rho/\mu}$ and $s_t=s_v\sqrt{\mathrm{Pr}}$, the classical solution for a round tube. Without losses $\Gamma=\jj k$ and $Z=Z_0$. A bore that is not cylindrical is cut into slices of at most 12~mm.
+
+\subsection{Tone holes}
+A hole is a shunt impedance $Z\tsub{s}$ between two halves of a small series impedance $\jj k t\tsub{a}Z_0$ \cite{luan2025}. For an open hole
+\begin{equation}
+Z\tsub{s}=\jj k t\tsub{i}Z_b+Z_b\tanh[\Gamma_b(t+t\tsub{m})]+Z\tsub{r},
+\label{eq:open}
+\end{equation}
+where in the second term $Z_b$ and $\Gamma_b$ include the wall losses of the hole and $Z\tsub{r}=Z_b[\jj\tan(kt\tsub{r})+(kb)^2/4]$ is the radiation impedance. At the frequencies of interest these lengths are short compared with the wavelength, and apart from the small resistances
+\begin{equation}
+Z\tsub{s}\approx \jj k\,t\tsub{e}Z_b,\qquad t\tsub{e}=t+t\tsub{m}+t\tsub{i}+t\tsub{r}.
+\label{eq:te}
+\end{equation}
+The hole acts as a plug of air of length $t\tsub{e}$. The wall thickness $t$ is lengthened by three terms. With $\delta=b/a$,
+\begin{align}
+t\tsub{m}&=\frac{t\,b^2}{8a(a+t)},\label{eq:tm}\\
+t\tsub{i}&=(0.822-0.095\delta-1.566\delta^2+2.138\delta^3\nonumber\\[-2pt]
+&\qquad-1.640\delta^4+0.502\delta^5)\,b,\label{eq:ti}\\
+t\tsub{r}&=0.8216\,b-0.47\,b\Bigl(\frac{b}{a+t}\Bigr)^{0.8}.\label{eq:tr}
+\end{align}
+They stand for the volume between a flat and a curved hole end, the flow inside the bore, and the flow outside. The series length is $t\tsub{a}=[-0.35+0.06\tanh(2.7t/b)]\,b\delta^2$ for an open and $[-0.12-0.17\tanh(2.4t/b)]\,b\delta^2$ for a closed hole. We use all these formulas, and a weak dependence of $t\tsub{i}$ on frequency, as Luan \emph{et al.}~\cite{luan2025} list them with their origins. A closed hole is a stopped side tube,
+\begin{equation}
+Z\tsub{s}=\jj k t\tsub{i}Z_b+Z_b\coth[\Gamma_b(t+t\tsub{m}+t\tsub{f})],
+\label{eq:closed}
+\end{equation}
+shortened by the finger pad that enters it, $t\tsub{f}=-0.76\,b^2/a$ \cite{dickens2007}.
+
+Air that leaves one open hole raises the pressure at the others. For two openings at distance $d$ the mutual impedance of point sources in free space is $\jj k\rho c\,\ee^{-\jj kd}/(4\pi d)$. This is the low-frequency form; near the cutoff of the hole lattice $2\pi$ in place of $4\pi$ fits better~\cite{lefebvre2013}, and Luan \emph{et al.}\ use $2\pi$ between holes. The impedances of all openings, including the end of the tube, form a matrix that is solved together with the bore sections between them~\cite{lefebvre2013}. The two back end holes are in parallel and coupled in the same way. Their angular distance, 100 degrees, is our estimate from a published photograph~\cite{luan2025}. The open end has the usual length correction, between $0.6133a$ for a thin and $0.8216a$ for a very thick wall.
+
+\subsection{Embouchure hole and player}
+Seen from the embouchure hole, the short cavity up to the plug, of length $L\tsub{p}$, lies in parallel with the rest of the bore. With $Z\tsub{d}$ the impedance of the bore towards the open end and $Z\tsub{p}=Z\coth\Gamma L\tsub{p}$ that of the cavity, the impedance at the outer face of the hole is
+\begin{equation}
+Z\tsub{in}=\Bigl(\frac{1}{Z\tsub{p}}+\frac{1}{Z\tsub{d}}\Bigr)^{-1}+\jj kt\tsub{i}Z_b+Z_b\tanh[\Gamma_b(t+t\tsub{m})],
+\label{eq:zin}
+\end{equation}
+where $b$ now belongs to the embouchure hole and half of its series term is added to each of $Z\tsub{p}$ and $Z\tsub{d}$. The player's lips cover part of the hole. We take the note to sound where the total reactance vanishes,
+\begin{equation}
+\operatorname{Im}\bigl[Z\tsub{in}(f)+Z\tsub{m}(f)\bigr]=0,\qquad Z\tsub{m}=\kappa\,C(f)\,Z\tsub{fl}.
+\label{eq:play}
+\end{equation}
+Here $Z\tsub{fl}$ is the radiation impedance of a flanged pipe of radius $r\tsub{m}=3.9$~mm and $C=2.937\ln m-11.628$, with $m$ the MIDI number of the note. Dickens~\cite{dickens2007} fitted this function to three players of the modern flute. For the dizi it is an assumption. The factor $\kappa$ is 1 in the design; larger values mean more cover and a lower pitch.
+
+\subsection{Membrane}
+The film is a damped mass on a spring in series with its hole~\cite{luan2025},
+\begin{equation}
+Z\tsub{w}=\frac{1}{S\tsub{w}^2}\Bigl[R\tsub{w}+\jj\Bigl(\omega M-\frac{K}{\omega}\Bigr)\Bigr],\qquad K=M(2\pi f\tsub{w})^2,
+\label{eq:film}
+\end{equation}
+where $S\tsub{w}$ is the area of the hole. Luan \emph{et al.}\ give $M=8\times10^{-7}$~kg, $R\tsub{w}=3.5\times10^{-3}$~kg/s and $f\tsub{w}=\nFilmOld$~Hz for their flute. We change $f\tsub{w}$ for the reason given in Sec.~\ref{sec:validation}. For our slightly smaller hole, $M$ and $R\tsub{w}$ are scaled with the area and $K$ is kept. Below $f\tsub{w}$ the film is a spring. It yields to the pressure like an extra volume of air, and lowers the note.
+
+\subsection{Air}
+For a played flute we take the temperature $T=30.3-7.7x$ in $^\circ$C, with $x$ in metres from the embouchure hole, and 2.5~\% carbon dioxide; both are measurements of Coltman quoted by Dickens~\cite{dickens2007}. The air is saturated with water vapour. For the comparison with the measured dizi we assume uniform air at 20~$^\circ$C and 40~\% relative humidity. Luan \emph{et al.}\ use these values in their model and do not state the temperature of the measurement.
+
+\subsection{Second method}
+As a check we solve the Helmholtz equation in three dimensions for the air in the bore and the holes and around the tube, with second-order curved tetrahedra (\nFEdofLo\,000 to \nFEdofHi\,000 unknowns for half the instrument), using Gmsh~\cite{gmsh2009} and scikit-fem~\cite{skfem2020}. Wall losses enter as a boundary condition~\cite{berggren2018}. No hole or end correction is put in; Eqs.~(\ref{eq:tm}) to (\ref{eq:tr}) are not used. This model covers the passive flute with a sealed membrane hole, at uniform temperature.
+
+\section{Comparisons}\label{sec:validation}
+
+\begin{figure*}[t]
+\centering\includegraphics{figures/validation.pdf}
+\caption{Comparisons. (a) First resonance of the F dizi (bangdi) measured by Luan \emph{et al.}~\cite{luan2025}: matrix model minus measurement, with the membrane hole sealed or covered by a membrane. Stars mark results with the $-1.7$~mm embouchure correction of those authors. (b) First resonance from three-dimensional finite elements minus that from the matrix model, one dot for each fingering, for the bangdi and the five designs. (c) Predicted pitch of the instruments of Ref.~\cite{patent2014} in five keys (grey lines), their mean (red) and range (band).}
+\label{fig:validation}
+\end{figure*}
+
+\subsection{Matrix model and finite elements}
+For \nFEcount\ fingerings of six instruments the finite-element resonance lies \nFELo\ to \nFEHi~cents from that of the matrix model, with a mean absolute difference of \nFEabs~cents (Fig.~\ref{fig:validation}b). Most values are negative, and the largest belong to the cross-fingering. The pattern hardly depends on the key. A separate one-dimensional finite-element solution of the lossy tube equation agrees with Eq.~(\ref{eq:line}) within \nFEoneD~cents on the measured flute, so the difference comes from the holes and openings, not from the bore.
+
+The finite-element values have an error of their own. We repeated three fingerings with four element sizes. The mesh used here gives results \nMeshFinestLo\ to \nMeshFinestHi~cents above those of the finest mesh and, by extrapolation, \nMeshLo\ to \nMeshHi~cents above the limit of vanishing element size, most for the cross-fingering. The size of the outer air domain matters by less than \nMeshRadius~cents. For most fingerings the true difference between the methods is thus a few cents larger than stated above. The three-dimensional method also shows that oval finger holes of equal area change the pitch by at most \nFEoval~cents, in the three fingerings tried.
+
+\subsection{A measured dizi}
+Luan \emph{et al.}~\cite{luan2025} give the dimensions of an F bangdi and the admittance peaks of seven fingerings, which we read from their figure to about 1.5~Hz. No mouth is involved, since the instrument was attached to a measuring head, and closed holes were sealed with putty, which we take as flat plugs. With the published dimensions and a sealed membrane hole the matrix model is too low for every fingering, on average by \nBangRawOne~cents for the first and \nBangRawTwo~cents for the second resonance (Fig.~\ref{fig:validation}a). The standard deviation over the notes is \nBangRawSdOne\ and \nBangRawSdTwo~cents. The authors shorten the embouchure hole by a fitted 1.7~mm to account for the measuring head. With this term, offsets of \nBangTermOne\ and \nBangTermTwo~cents remain.
+
+The finite-element model of the same flute is within \nFEbangdiLo\ to \nFEbangdiHi~cents of the matrix model, so the two methods agree with each other and not with the measurement. Yet the matrix model of the authors comes closer to it in the one fingering for which they plot both (their Fig.~6, \cl\cl\cl\cl\op\op). To find out why, we rebuilt their model from the printed equations and the toolbox that they name~\cite{acmt}, without using our own code.
+
+The rebuilt model agrees with ours. With the $-1.7$~mm term in both, our peaks and minima are \nOffOurs~cents higher on average and \nOffOursMax\ at most. The peaks of the rebuilt model lie \nOffPlot~cents below those of the plotted curve and its minima \nOffPlotDips~cents, which is about our reading error. For the bore without the embouchure section, plotted for another fingering (their Fig.~10), the rebuilt and the plotted extrema agree to \nOffDuct~cent on average and \nOffDuctMax\ at most. The difference between the printed equations, as we read them, and the plotted curves is therefore located at the embouchure hole.
+
+With a correction of about $-\nOffFit$~mm the rebuilt model reproduces both plotted curves, and the peaks of the first then agree to \nOffFitPeaks~cents on average. This is our inference from the curves. The paper does not state such a value, and another change at the embouchure hole with the same effect would fit as well.
+
+The shift against the measurement remains open. The minima help here, because the length of the embouchure hole hardly moves them. In the same fingering the second measured minimum is \nOffDip~cents above ours, so part of the shift seems to come from elsewhere. This evidence is thin: the first minimum does not show it, and the third could not be read. Relative to our model with the listed dimensions, a shorter embouchure hole and a common shift of all frequencies describe the data with \nOffHoleLo\ to \nOffHoleHi~mm and \nOffShiftLo\ to \nOffShiftHi~cents, depending on the curve used, so the split is not fixed. Air five degrees warmer than assumed would raise the peaks by \nOffAir~cents, a wall half a millimetre thinner than the one rounded value given by \nOffWall, and putty reaching one millimetre into the closed holes by \nOffPutty. We cannot check any of these and have adjusted nothing. We trust intervals between notes more than absolute pitch.
+
+\subsection{Membrane}
+The same data give the pitch change caused by the membrane for \nFilmCount\ resonances. With the published $f\tsub{w}=\nFilmOld$~Hz our model gives shifts that are too small (root-mean-square error \nFilmRmsOld~cents). We refitted this one constant to this one membrane and use $f\tsub{w}=\nFilmNew$~Hz (\nFilmRmsNew~cents). As a partial check, for the fingering \cl\op\op\op\op\op\ on a D dizi the model gives a drop of \nTsaiModel~cents, and the frequencies reported by Tsai and Auhagen~\cite{tsai2005} for another D dizi give \nTsaiLo\ and \nTsaiHi~cents.
+
+\subsection{Published dimensions}
+A Chinese utility model~\cite{patent2014} lists bore, wall and all hole positions for instruments in six keys as ranges a few millimetres wide. We compute the five keys from C to G at the middle of each range, with the player, the membrane and warm air. The notes are on average \nPubMean~cents sharp (key averages \nPubKeyLo\ to \nPubKeyHi), with a standard deviation of \nPubSdLo\ to \nPubSdHi~cents within a key (Fig.~\ref{fig:validation}c). The cross-fingered 4 falls into the scale. This result is sharp and that for the measured dizi flat. A constant error of the model cannot explain both, unless the assumed mouth impedance hides it here.
+
+\section{Designs for five keys}\label{sec:design}
+
+The bore, the wall, the embouchure hole and the membrane hole are taken from the middle of the ranges in Ref.~\cite{patent2014}, as are the distances of the front end holes and the open end from the back end holes. The end holes are \nVentD~mm wide. Fourteen quantities are then found by least squares: the positions of the six finger holes and of the back end holes, the six diameters and the position of the plug. The target is equal temperament at A4~=~440~Hz for the eight notes of the first octave. Notes of the second octave enter with a weight of 0.15, and a weak term pulls the diameters towards 8.6~mm. The diameters must lie between 7.0 and 9.6~mm and the finger holes 15 to 39~mm apart.
+
+A first round showed the difference between the two methods described above. The final design aims half way between them. The agreement of the finite-element method with the designs is therefore not an independent test of the designs, although the method itself uses nothing from the matrix model.
+
+\begin{table*}[t]
+\centering\small
+\caption{Designs for a dizi played with a membrane. Lengths in mm. Positions are distances of hole centres from the centre of the embouchure hole; diameters are given in parentheses. All five have an embouchure hole of $10.25\times8.75$~mm, a membrane hole of $8\times7$~mm and four end holes of \nVentD~mm; the front end holes are in the results files.}
+\label{tab:design}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+Key & Bore & Wall & Plug & Membrane & Hole 6 & Hole 5 & Hole 4 & Hole 3 & Hole 2 & Hole 1 & Back / end \\
+\midrule
+C & \nBoreC & \nWallC & $-$\nPlugC & \nXMemC & \nXSixC\ (\nDSixC) & \nXFiveC\ (\nDFiveC) & \nXFourC\ (\nDFourC) & \nXThreeC\ (\nDThreeC) & \nXTwoC\ (\nDTwoC) & \nXOneC\ (\nDOneC) & \nXBackC\ / \nEndC\\
+D & \nBoreD & \nWallD & $-$\nPlugD & \nXMemD & \nXSixD\ (\nDSixD) & \nXFiveD\ (\nDFiveD) & \nXFourD\ (\nDFourD) & \nXThreeD\ (\nDThreeD) & \nXTwoD\ (\nDTwoD) & \nXOneD\ (\nDOneD) & \nXBackD\ / \nEndD\\
+E & \nBoreE & \nWallE & $-$\nPlugE & \nXMemE & \nXSixE\ (\nDSixE) & \nXFiveE\ (\nDFiveE) & \nXFourE\ (\nDFourE) & \nXThreeE\ (\nDThreeE) & \nXTwoE\ (\nDTwoE) & \nXOneE\ (\nDOneE) & \nXBackE\ / \nEndE\\
+F & \nBoreF & \nWallF & $-$\nPlugF & \nXMemF & \nXSixF\ (\nDSixF) & \nXFiveF\ (\nDFiveF) & \nXFourF\ (\nDFourF) & \nXThreeF\ (\nDThreeF) & \nXTwoF\ (\nDTwoF) & \nXOneF\ (\nDOneF) & \nXBackF\ / \nEndF\\
+G & \nBoreG & \nWallG & $-$\nPlugG & \nXMemG & \nXSixG\ (\nDSixG) & \nXFiveG\ (\nDFiveG) & \nXFourG\ (\nDFourG) & \nXThreeG\ (\nDThreeG) & \nXTwoG\ (\nDTwoG) & \nXOneG\ (\nDOneG) & \nXBackG\ / \nEndG\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:design} gives the result. In the matrix model every note of the first octave is within \nFirstMax~cents of its target (Fig.~\ref{fig:intonation}a). If the finite-element difference of each fingering is added, the largest error is \nFirstMaxFE~cents. With the largest estimated mesh error (Sec.~\ref{sec:validation}) allowed for as well, the worst note is the cross-fingered~4 of the C design, about \nFirstMaxMesh~cents flat. The second octave ranges from \nSecondLo\ to \nSecondHi~cents (Fig.~\ref{fig:intonation}b), and a player would have to correct it with the lips. Covering exactly half of hole 6 gives a note \nHalfLo\ to \nHalfHi~cents above~4, so for a true 4 the finger must cover more than half.
+
+The membrane is part of the design. If its hole is taped over, the notes of the D design rise by \nTapeDLo\ to \nTapeDHi~cents and those of the G design by \nTapeGLo\ to \nTapeGHi, high notes most. One set of holes cannot be in tune in both states. A tuning joint between embouchure and membrane hole, set to 4~mm in Table~\ref{tab:design}, corrects the overall pitch. On the D design, closing it raises the notes by \nJointInLo\ to \nJointInHi~cents, and opening it to 12~mm lowers them by \nJointOutLo\ to \nJointOutHi.
+
+\begin{figure}[t]
+\centering\includegraphics{figures/intonation.pdf}
+\caption{Predicted error of the five designs against equal temperament, matrix model. The grey band is $\pm10$~cents. The lines only join points of the same key.}
+\label{fig:intonation}
+\end{figure}
+
+\section{How the dimensions scale with key}\label{sec:scaling}
+
+\subsection{Why an open hole does not cut the tube}
+Leave out losses. Let the first open hole be at distance $x$ from the mouth, and let the bore go on for a length $L\tsub{d}$ to the next place where the pressure is nearly zero. By Eqs.~(\ref{eq:z}) and (\ref{eq:te}) the hole has the impedance
+\begin{equation}
+\jj k\,t\tsub{e}Z_b=\jj kL\tsub{h}\,Z_0,\qquad L\tsub{h}=t\tsub{e}\Bigl(\frac{a}{b}\Bigr)^{2}.
+\label{eq:lh}
+\end{equation}
+This is also the impedance of a short open piece of bore of length $L\tsub{h}$. The bore beyond the hole has the impedance $\jj Z_0\tan kL\tsub{d}$, in parallel. Suppose that hole and remaining bore together act like a plain tube that ends a distance $\Delta$ beyond the hole, with impedance $\jj Z_0\tan k\Delta$. Then
+\begin{equation}
+\frac{1}{\tan k\Delta}=\frac{1}{kL\tsub{h}}+\frac{1}{\tan kL\tsub{d}},\qquad
+\Delta\approx\frac{L\tsub{h}L\tsub{d}}{L\tsub{h}+L\tsub{d}},
+\label{eq:delta}
+\end{equation}
+the second form at low frequencies. As long as $L\tsub{d}<\lambda/4$, $\Delta$ is positive and smaller than both $L\tsub{h}$ and $L\tsub{d}$. The hole would cut the tube ($\Delta=0$) only if $L\tsub{h}$ were zero, that is, for a hole of no length or of unlimited width. On the D design $t\tsub{e}=\nTeD$~mm and $L\tsub{h}=\nLhD$~mm at hole 4.
+
+The same equation explains the cross-fingering. Closing the next holes increases $L\tsub{d}$, so $\Delta$ grows and the note falls. In the pressure curves of Fig.~\ref{fig:pressure} the wave of the note 4 reaches much further past hole 6 than that of $\sharp$4.
+
+\begin{figure}[t]
+\centering\includegraphics{figures/pressure.pdf}
+\caption{Computed pressure amplitude along the bore of the D design for four notes, each scaled to its maximum. Filled circles are closed finger holes, open circles open ones; the square is the membrane hole and the small circles are the end holes. The pressure is small but not zero at the first open hole.}
+\label{fig:pressure}
+\end{figure}
+
+\subsection{Shortening the lengths only}
+The step from D to G is five semitones. All wavelengths shrink by $q=2^{-5/12}=\nRatio$. The lowest note would need \nCutNeed~mm less tube. A single cut cannot remove that much without touching a hole, because only \nCutHead~mm are free between embouchure and membrane hole and \nCutFoot~mm between hole 1 and the back end holes. So we multiply every distance along the tube by $q$ and leave bore, holes and wall as they are. In the full model the notes are then \nShortLo\ to \nShortHi~cents flat in G, and by unequal amounts (Fig.~\ref{fig:scaling}a). With the factor \nTunedRatio, which puts the lowest note right, the two highest are still \nTunedLo\ and \nTunedHi~cents flat.
+
+The size of the error follows from one line of arithmetic. Write half the wavelength of a note on the D flute as $\half\lambda=x+m$. The missing length $m$ contains $\Delta$, the embouchure hole, the mouth and the closed holes. In the D design it is \nMissLo\ to \nMissHi~mm. If the distances shrink and $m$ does not, half the wavelength becomes $qx+m$ in place of $q(x+m)$, and the error in cents is
+\begin{equation}
+e=1200\log_2\frac{q(x+m)}{qx+m}<0 .
+\label{eq:estimate}
+\end{equation}
+With $x$ and $m$ of the D design this gives $-\nEstLo$ to $-\nEstHi$~cents and follows the full model from note to note (crosses in Fig.~\ref{fig:scaling}a), with a largest difference of \nEstDiff~cents. The estimate is too large for the high notes, because $m$ is not quite constant. The error grows with pitch since $m$ is a larger share of a shorter tube.
+
+\begin{figure*}[t]
+\centering\includegraphics{figures/scaling.pdf}
+\caption{From D to G. (a) Error in the key of G when the lengths of the D design are multiplied by the wavelength ratio \nRatio\ (circles; crosses: the estimate of Eq.~\ref{eq:estimate}), by \nTunedRatio\ (squares), when all dimensions are multiplied by \nRatio\ (triangles), and for the G design of Table~\ref{tab:design} (red). (b) All lengths multiplied by the wavelength ratio and the bore radius by its power $p$, with holes and wall unchanged: pitch relative to the D design transposed exactly. The dotted lines mark the rule $a\propto\lambda^{1/2}$ and the bores of Ref.~\cite{patent2014}.}
+\label{fig:scaling}
+\end{figure*}
+
+\subsection{How the bore must change}
+Two tubes play the same scale in different keys if every length in the resonance condition is the same fraction of the wavelength. The positions can be scaled at will. The other elements can be written as lengths of bore, too, by comparing their impedances with $Z_0$ as in Eq.~(\ref{eq:lh}):
+\begin{equation}
+\begin{aligned}
+\text{open hole: }& L\tsub{h}=t\tsub{e}\,(a/b)^2,\\
+\text{embouchure hole: }& L\tsub{e}=(t+t\tsub{m}+t\tsub{i})\,(a/b\tsub{e})^2,\\
+\text{mouth: }& L\tsub{m}\approx 0.82\,\kappa C\,a^2/r\tsub{m},\\
+\text{closed hole: }& L\tsub{c}=(t+t\tsub{m}+t\tsub{f})\,(b/a)^2,\\
+\text{membrane: }& L\tsub{w}\approx \rho c^2S\tsub{w}^2/(\pi a^2K),
+\end{aligned}
+\label{eq:lengths}
+\end{equation}
+where $b\tsub{e}$ is the radius of the embouchure hole. The last two act as small extra volumes, expressed as the length of bore with the same compliance.
+
+Now the fingers fix $b$, the hand and the strength of the tube fix $t$, and the lips fix $b\tsub{e}$ and $r\tsub{m}$. The first three lengths in Eq.~(\ref{eq:lengths}) are then proportional to $a^2$, if the slow change of $t\tsub{e}$ is ignored. They keep their share of the wavelength if
+\begin{equation}
+\pi a^2\propto\lambda,\qquad\text{that is}\qquad a\propto\lambda^{1/2}\propto f^{-1/2}.
+\label{eq:rule}
+\end{equation}
+The bore area must follow the wavelength. Wall losses fit this rule. The thickness of the viscous layer, $\sqrt{2\mu/(\rho\omega)}$, is itself proportional to $\lambda^{1/2}$, so its ratio to $a$, which controls both the damping and the small lowering of the pitch by the walls, stays the same.
+
+Three terms do not follow the rule, and all have the same sign. The closed holes and the membrane keep their volume, so $L\tsub{c}$ and $L\tsub{w}$ grow as $1/a^2$ when they should shrink. The factor $C$ of the mouth increases with pitch. All three lower the shorter flute, so the bore has to shrink faster than $\lambda^{1/2}$.
+
+Figure~\ref{fig:scaling}b tests this in the full model. All positions are multiplied by $q$ and the bore radius by $q^p$; holes, wall and plug distance are those of the D design. For $p=0$ the notes are flat and spread by \nSdZero~cents (standard deviation). For $p=1/2$ the spread falls to \nSdHalf~cents, but the mean is still \nMeanHalf~cents flat, in the direction expected from the three terms. The spread is smallest, about \nSdBest~cents, at $p=\nPEven$, and the mean error vanishes at $p=\nPMean$.
+
+With the membrane hole sealed, the same scan is most even at $p=\nPEvenSealed$, with a spread of \nSdHalfSealed~cents and a mean \nMeanHalfSealed~cents flat, and the mean error vanishes at $p=\nPMeanSealed$. Most of the excess over one half is therefore due to the membrane. The rest is left to the closed holes, the mouth and the neglected change of $t\tsub{e}$.
+
+\subsection{Comparison with published instruments}
+From D to G the mid-range bores in Ref.~\cite{patent2014} follow $p=\nPPub$; a fit over the five keys gives $a\propto f^{-\nBoreExp}$. Both lie close to the exponents of the full model with membrane and above one half. This is a single source, a legal document rather than a survey of instruments. A makers' table of unknown origin, kept with our data, has a steeper law, and we give it little weight. The G design is no evidence, since its bore has the same source.
+
+Table~\ref{tab:lengths} lists the first three lengths of Eq.~(\ref{eq:lengths}) for the five designs. The bore changes from \nBoreC\ to \nBoreG~mm, and the sum of the three stays between \nShareG\ and \nShareE\ of the half wavelength. In the shortened D flute $L\tsub{h}$ stays at \nLhD~mm. It should be \nLhNeedG~mm in G, and is \nLhG~mm in the G design.
+
+\begin{table}[t]
+\centering\small
+\caption{Corrections of the designs expressed as lengths of bore (mm), for degree 1, and their sum as a fraction of the half wavelength. $L\tsub{h}$ is computed for hole 4, $L\tsub{m}$ from the exact form of the mouth impedance.}
+\label{tab:lengths}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Key & $2a$ & $\lambda/2$ & $L\tsub{h}$ & $L\tsub{e}$ & $L\tsub{m}$ & Sum/($\lambda/2$)\\
+\midrule
+C & \nBoreC & \nHalfWaveC & \nLhC & \nLchC & \nLmC & \nShareC\\
+D & \nBoreD & \nHalfWaveD & \nLhD & \nLchD & \nLmD & \nShareD\\
+E & \nBoreE & \nHalfWaveE & \nLhE & \nLchE & \nLmE & \nShareE\\
+F & \nBoreF & \nHalfWaveF & \nLhF & \nLchF & \nLmF & \nShareF\\
+G & \nBoreG & \nHalfWaveG & \nLhG & \nLchG & \nLmG & \nShareG\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics{figures/positions.pdf}
+\caption{Hole positions of the five designs (dots) against the half wavelength of degree 1, taken as 347~m/s divided by $2f$, with straight-line fits. Squares are the middle of the ranges in Ref.~\cite{patent2014}, which also served as starting values.}
+\label{fig:positions}
+\end{figure}
+
+If the corrections keep their share, the positions should be nearly proportional to the wavelength, and they are (Fig.~\ref{fig:positions}). Written as powers of the frequency, the exponents are $-\nPosExpLo$ to $-\nPosExpHi$ for the designs and $-\nPatExpLo$ to $-\nPatExpHi$ for the published ones.
+
+\subsection{Shrinking everything}
+If every dimension shrinks by $q$, all lengths in a lossless tube keep their share of the wavelength and the scale is transposed exactly. The model reproduces this (error below 0.01~cents). Wall losses spoil it only a little, by \nLossLo\ to \nLossHi~cents. For a played flute the result is \nAllLo\ to \nAllHi~cents sharp (triangles in Fig.~\ref{fig:scaling}a), because mouth and membrane do not shrink with the tube. Intonation is thus not the main objection. The finger holes would be only \nSmallHoleLo\ to \nSmallHoleHi~mm wide, below the 7~mm that we allow and the smallest width in Ref.~\cite{patent2014}.
+
+\section{Uncertainty}\label{sec:uncertainty}
+
+\begin{figure*}[t]
+\centering\includegraphics{figures/uncertainty.pdf}
+\caption{Monte Carlo study of the D design with the assumed spreads of Sec.~\ref{sec:uncertainty}. (a) Error of each note, with bands that hold 68~\% and 95~\% of the samples. (b) The same after the mean error of the eight notes has been removed from each sample, which is roughly what a tuning joint does. (c) Contribution of each cause, as root mean square over the eight notes.}
+\label{fig:uncertainty}
+\end{figure*}
+
+We varied the inputs at random (20\,000 samples, pitch linearised about the design; the linear form is wrong by \nLinRms~cents rms and up to about \nLinMax~cents in a check with full solutions). The spreads are standard deviations unless stated. Every dimension has 0.1~mm, and all hole diameters share a further 0.1~mm; the plug has 0.5~mm. A workshop guide quotes about 0.1~mm as typical accuracy of filament printers and 0.15 to 0.2~mm for its own machines~\cite{ual}. The room is between 15 and 30~$^\circ$C with uniform probability, and the air column follows half to all of the change. The mouth factor $\kappa$ has 0.3, the carbon dioxide content 0.5~\%, the membrane frequency 350~Hz, and finger-pad correction and wall loss 25~\% each. Apart from the dimensions these spreads are our judgement, not measurements. The shift against the measured dizi (Sec.~\ref{sec:validation}) is not included.
+
+For the lowest note 95~\% of the samples lie within \nLowMinus\ to \nLowPlus~cents, for the highest within \nHighMinus\ to \nHighPlus\ (Fig.~\ref{fig:uncertainty}a). Most of this is a common shift that a tuning joint removes. What remains is \nRelFiveMinus\ to \nRelFivePlus~cents at the bottom of the scale, \nRelOneMinus\ to \nRelOnePlus\ at degree 1 and \nRelSharpMinus\ to \nRelSharpPlus\ at the top. Blowing is the largest cause both for absolute pitch (\nSdBlowing~cents) and between notes (\nRelBlowing~cents). If only the dimensions vary, \nYieldLo\ to \nYieldHi~\% of the simulated instruments, depending on the key, keep all eight notes within 10~cents after the common shift is removed.
+
+Among the dimensions of the D design, an error of 0.2~mm counts most for the wall thickness (up to \nSensWall~cents), the diameter of hole 6 (\nSensSix), the bore (\nSensBore) and the embouchure hole (\nSensMouth). The same error in the position of a hole moves no note by more than \nSensPos~cents. By Eq.~(\ref{eq:lh}) $L\tsub{h}$ depends on $a$, $b$ and $t$, and an error in these small lengths is multiplied by $(a/b)^2$ or more.
+
+\section{Discussion}\label{sec:discussion}
+
+The main result does not depend on fine details of the model. Equation~(\ref{eq:rule}) uses only the inertia of the air in the holes and at the mouth, and the estimate of Eq.~(\ref{eq:estimate}) comes close to the full calculation. The exact exponent is less certain. Most of its excess over one half depends on the membrane constant, which was fitted to one flute.
+
+Several limits should be kept in mind. The model has no air jet. It tells at which pitch the tube resonates with the player's mouth, not how easily a note starts, how loud it is, or how far a player can bend it. The mouth impedance comes from players of the Boehm flute. The absolute pitch is in doubt because part of the shift against the measured bangdi is unexplained; if its cause also acts on a played flute, the flute would sound some tens of cents sharper than computed. Comparing the published dimensions with equal temperament assumes that those instruments are in tune, which their source does not document. The finite-element comparison was made without player and membrane, and we carried the difference over to the played note. The designs also inherit their bore, wall and embouchure from one source.
+
+The rule of Eq.~(\ref{eq:rule}) also assumes that holes and wall stay the same. Within limits they need not. If $b$ and $t\tsub{e}$ shrink as $\lambda^s$, the condition $t\tsub{e}a^2/b^2\propto\lambda$ gives $a\propto\lambda^{(1+s)/2}$. The exponent then runs from one half, for a fixed hand, to one, when everything is scaled. This study says nothing about loudness and timbre, which also matter for the choice.
+
+Two measurements would help most: the input impedance of a dizi of simple, accurately known geometry at a recorded air temperature, to settle the remaining shift, and the mouth impedance of dizi players.
+
+\section{Conclusion}
+
+A D dizi whose lengths alone are shortened to G is \nShortLo\ to \nShortHi~cents flat in the model, more for high notes than for low ones. Each open hole adds up to $t\tsub{e}(a/b)^2$ to the tube, and embouchure hole and mouth add similar lengths. None of them shrinks with the tube. With unchanged holes, wall and mouth, the bore area must be proportional to the wavelength to first order. The membrane, and to a lesser degree the closed holes and the mouth, make the bore shrink somewhat faster, with an exponent of \nPEven\ to \nPMean\ in our model (\nPEvenSealed\ to \nPMeanSealed\ without the membrane) and \nPPub\ in one published set of instruments. With such bores the hole positions scale nearly in proportion to the wavelength. These statements concern a computed instrument, and against the one measured dizi a shift of some tens of cents remains open.
+
+\section*{Data and code availability}
+{\raggedright The code, the input data with their sources, the results, and the scripts for the figures and all computed numbers are in the folders \emph{acoustics} and \emph{paper} of \url{https://github.com/qiuxue-yee/bamboo-flute-customizer}.\par}
+
+\section*{Acknowledgement}
+An AI assistant (Claude, Anthropic) was used to write the code, run the calculations and draft the text; the author is responsible for the content.
+
+\balance
+\bibliographystyle{unsrtnat}
+{\footnotesize\setlength{\bibsep}{1.5pt plus 1pt}\def\UrlFont{\rmfamily}\raggedright\bibliography{refs}}
+\end{document}
