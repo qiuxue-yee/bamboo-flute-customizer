@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>笛子：五个调的竹笛</title>
+  <meta name="description" content="C、D、E、F、G 五个调的竹笛，孔位由声学模型算出，可以 3D 打印。">
+  <link rel="canonical" href="https://qiuxue-yee.github.io/bamboo-flute-customizer/zh/">
+  <link rel="alternate" hreflang="en" href="https://qiuxue-yee.github.io/bamboo-flute-customizer/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://qiuxue-yee.github.io/bamboo-flute-customizer/zh/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="笛子：五个调的竹笛">
+  <meta property="og:description" content="C、D、E、F、G 五个调的竹笛，孔位由声学模型算出，可以 3D 打印。">
+  <meta property="og:url" content="https://qiuxue-yee.github.io/bamboo-flute-customizer/zh/">
+  <meta property="og:image" content="https://qiuxue-yee.github.io/bamboo-flute-customizer/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="../src/main.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <header>
+      <h1 id="title">笛子</h1>
+      <a class="language" href="../" hreflang="en" lang="en">English</a>
+      <p class="lead">中国的竹笛，五个调。孔开在哪里由声学模型算出，零件可以直接 3D 打印。</p>
+    </header>
+
+    <div class="instrument">
+      <div class="stage" id="stage" title="拖动可以转动笛子">
+        <div class="still" id="still"><img id="still-image" alt="" src="../images/dizi-D.webp" vite-ignore width="2596" height="248"><svg id="still-marks" aria-hidden="true"></svg></div>
+        <div class="turning" id="turning"><div class="shadow"></div></div>
+      </div>
+      <div class="measure" aria-hidden="true"><span id="measure"></span></div>
+    </div>
+
+    <div class="keys">
+      <h2 id="key-label">调</h2>
+      <div class="choice" id="keys" role="radiogroup" aria-labelledby="key-label"></div>
+      <p id="key-text" aria-live="polite"></p>
+    </div>
+
+    <div class="play">
+      <h2 id="play-label">听一个音</h2>
+      <div class="chart" id="notes" role="radiogroup" aria-label="音"></div>
+      <p class="reading" id="reading" aria-live="polite"></p>
+      <div class="about small">
+        <p><span class="dot closed"></span> 按住 <span class="dot"></span> 放开。最上面一点是离嘴最近的孔。</p>
+        <p>声音是浏览器根据算出来的共振合成的，不是录音。</p>
+        <p><button type="button" id="scale">八个音连着听</button></p>
+      </div>
+    </div>
+  </section>
+  <noscript><p>笛子、声音和图表需要 JavaScript。下面的论文和文件不需要。</p></noscript>
+
+  <section class="found" aria-labelledby="found">
+    <h2 id="found">算出了什么</h2>
+
+    <div class="finding wide">
+      <div class="text"><h3>管子里的波</h3><p>笛子响，是因为管里的空气在来回振动。曲线画的是管里每一处气压振动得有多强。放开的孔越多，波越短，音越高。波到了第一个放开的孔并不会停，还会往前多走一小段。</p></div>
+      <figure>
+        <div class="row" id="wave-notes" role="radiogroup" aria-label="音"></div>
+        <div id="wave"></div>
+        <figcaption id="wave-text"></figcaption>
+      </figure>
+    </div>
+
+    <div class="finding">
+      <div class="text"><h3>D 调笛子截短，不等于 G 调笛子</h3><p>想要一支 G 调笛子，最省事的办法是把 D 调的按比例缩短。可是这样算出来，每个音都偏低，低 76 到 164 音分。一个半音是 100 音分。</p><p>原因就在波多走的那一小段。它有多长，由管子内径和孔的大小决定，管子截短了它也不变，所以管子越短，它占的比例越大。内径也要跟着变细：D 调是 16.25 mm，G 调是 13.25 mm。</p></div>
+      <figure><div id="shortened"></div><figcaption>按 G 调算，每个音的误差，单位是音分。</figcaption></figure>
+    </div>
+
+    <div class="finding">
+      <div class="text"><h3>这些结果有多可靠</h3><p>第一个八度里，五个调的每个音离标准音高都在 5.5 音分以内。换一种三维算法再算，最差的音大约差 9 音分。第二个八度没有这么齐，从低 34 音分到高 22 音分，要靠吹的人用气息来修正。</p></div>
+      <figure><div id="intonation"></div><figcaption>五个调算出来的误差，单位是音分。红色是上面选中的调，灰色带是 ±10 音分。</figcaption></figure>
+    </div>
+
+    <div class="finding">
+      <div class="text"><p>既公布了尺寸又公布了实测共振的笛子，只找到一支，是 F 调。模型算出来平均比实测低 62 音分，每个音低得差不多，原因只弄清了一部分。所以音和音之间的距离比较可信，整支笛子的高低没那么可信。吹孔旁边有一段可以伸缩的接口，用来调整体的高低。</p></div>
+      <figure><div id="measured"></div><figcaption>一支 F 调笛子的第一个共振：计算值减实测值，单位是音分。</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="files" aria-labelledby="files">
+    <h2 id="files">论文和文件</h2>
+    <figure class="picture close">
+      <img src="../images/dizi-D-close-2400.webp" srcset="../images/dizi-D-close-1000.webp 1000w, ../images/dizi-D-close-2400.webp 2400w" sizes="(max-width: 599px) 640px, 100vw" width="2400" height="730" loading="lazy" alt="D 调笛子的近景：缠线、竹节、吹孔、调音接口和笛膜">
+      <figcaption>笛头上刻的是李白《春夜洛城闻笛》的第一句：谁家玉笛暗飞声。</figcaption>
+    </figure>
+    <dl>
+      <dt>论文</dt>
+      <dd><a href="../paper.pdf" lang="en">Intonation and Geometric Scaling in the Chinese Transverse Flute (Dizi): A Transmission-Matrix Study</a><br>英文，PDF，8 页</dd>
+      <dt>模型</dt>
+      <dd><span class="downloads"><span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-C.zip">C</a><span class="size">31 MB</span></span> <span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-D.zip">D</a><span class="size">30 MB</span></span> <span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-E.zip">E</a><span class="size">27 MB</span></span> <span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-F.zip">F</a><span class="size">22 MB</span></span> <span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-G.zip">G</a><span class="size">18 MB</span></span></span>STL 和 3MF，每个调一个压缩包</dd>
+      <dt>打印</dt>
+      <dd><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/blob/main/models/PRINTING.zh.md">打印和组装说明</a><br><a href="../tuning-table.pdf">测音表</a></dd>
+      <dt>代码</dt>
+      <dd><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer">声学模型、笛子模型和这个网页，都在 GitHub</a></dd>
+    </dl>
+    <figure class="picture apart">
+      <picture>
+        <source media="(max-width: 599px)" srcset="../images/dizi-D-exploded-phone.webp" width="1000" height="290">
+        <img src="../images/dizi-D-exploded-2600.webp" srcset="../images/dizi-D-exploded-1000.webp 1000w, ../images/dizi-D-exploded-2600.webp 2600w" sizes="100vw" width="2600" height="251" loading="lazy" alt="拆开的 D 调笛子：笛头、带笛塞的吹孔段、上段、下段">
+      </picture>
+      <figcaption>四段笛身和笛塞。</figcaption>
+    </figure>
+  </section>
+</main>
+<footer><p>Ray Zhou，2026。代码和模型用 <a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/blob/main/LICENSE">MIT 许可证</a>，论文文字用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a>。字体是 EB Garamond 和思源宋体，笛子上刻的是马善政毛笔楷书（<a href="../fonts-licence.txt">SIL Open Font License</a>）。</p></footer>
+</body>
+</html>

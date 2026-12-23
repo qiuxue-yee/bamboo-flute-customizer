@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dizi, a bamboo flute in five keys</title>
+  <meta name="description" content="Chinese bamboo flutes in five keys, designed with an acoustic model and ready to 3D-print.">
+  <link rel="canonical" href="https://qiuxue-yee.github.io/bamboo-flute-customizer/">
+  <link rel="alternate" hreflang="en" href="https://qiuxue-yee.github.io/bamboo-flute-customizer/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://qiuxue-yee.github.io/bamboo-flute-customizer/zh/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dizi, a bamboo flute in five keys">
+  <meta property="og:description" content="Chinese bamboo flutes in five keys, designed with an acoustic model and ready to 3D-print.">
+  <meta property="og:url" content="https://qiuxue-yee.github.io/bamboo-flute-customizer/">
+  <meta property="og:image" content="https://qiuxue-yee.github.io/bamboo-flute-customizer/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <header>
+      <h1 id="title">Dizi</h1>
+      <a class="language" href="zh/" hreflang="zh" lang="zh">中文</a>
+      <p class="lead">The Chinese bamboo flute, in five keys. An acoustic model placed the holes, and the parts are ready to 3D-print.</p>
+    </header>
+
+    <div class="instrument">
+      <div class="stage" id="stage" title="Drag to turn the flute">
+        <div class="still" id="still"><img id="still-image" alt="" src="images/dizi-D.webp" vite-ignore width="2596" height="248"><svg id="still-marks" aria-hidden="true"></svg></div>
+        <div class="turning" id="turning"><div class="shadow"></div></div>
+      </div>
+      <div class="measure" aria-hidden="true"><span id="measure"></span></div>
+    </div>
+
+    <div class="keys">
+      <h2 id="key-label">Key</h2>
+      <div class="choice" id="keys" role="radiogroup" aria-labelledby="key-label"></div>
+      <p id="key-text" aria-live="polite"></p>
+    </div>
+
+    <div class="play">
+      <h2 id="play-label">Play a note</h2>
+      <div class="chart" id="notes" role="radiogroup" aria-label="Notes"></div>
+      <p class="reading" id="reading" aria-live="polite"></p>
+      <div class="about small">
+        <p><span class="dot closed"></span> closed <span class="dot"></span> open. The top dot is the hole nearest the mouth.</p>
+        <p>The sound is synthesised in your browser from the computed resonances of the tube. It is not a recording.</p>
+        <p><button type="button" id="scale">Play all eight</button></p>
+      </div>
+    </div>
+  </section>
+  <noscript><p>This page needs JavaScript for the flute, the sound and the charts. The paper and the files below work without it.</p></noscript>
+
+  <section class="found" aria-labelledby="found">
+    <h2 id="found">What the model shows</h2>
+
+    <div class="finding wide">
+      <div class="text"><h3>The wave in the tube</h3><p>A flute sounds when the air inside it swings to and fro. The curve shows how strongly the pressure swings at each point of the tube. With more holes open, the wave is shorter and the note higher. It does not stop at the first open hole. It runs on a little way past it.</p></div>
+      <figure>
+        <div class="row" id="wave-notes" role="radiogroup" aria-label="Notes"></div>
+        <div id="wave"></div>
+        <figcaption id="wave-text"></figcaption>
+      </figure>
+    </div>
+
+    <div class="finding">
+      <div class="text"><h3>A short D flute is not a G flute</h3><p>The simple way to make a G flute would be to shorten a D flute. The computed notes then come out flat, by 76 to 164 cents. A semitone is 100 cents.</p><p>The reason is the piece of wave that runs on past the open hole. Its length depends on the width of the bore and of the hole, so it stays the same when the tube is cut, and on a short tube it counts for more. The bore has to become narrower too: 16.25 mm in D, 13.25 mm in G.</p></div>
+      <figure><div id="shortened"></div><figcaption>Computed error of each note in the key of G, in cents.</figcaption></figure>
+    </div>
+
+    <div class="finding">
+      <div class="text"><h3>How far to trust it</h3><p>In the first octave every note of the five designs is computed within 5.5 cents of equal temperament. A second, three-dimensional calculation puts the worst note at about 9. The second octave is less even, from 34 cents flat to 22 sharp, and the player has to correct it with the breath.</p></div>
+      <figure><div id="intonation"></div><figcaption>Computed error in cents, all five keys. The key chosen above is red. The grey band is ±10 cents.</figcaption></figure>
+    </div>
+
+    <div class="finding">
+      <div class="text"><p>I found one dizi, in F, for which both the dimensions and the measured resonances are published. The model reads it 62 cents too low on average, by nearly the same amount for every note, and the cause is only partly known. The steps between notes are therefore more certain than the pitch of the whole flute. A tuning slide near the mouth hole can move that.</p></div>
+      <figure><div id="measured"></div><figcaption>Computed minus measured first resonance of a published F dizi, in cents.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="files" aria-labelledby="files">
+    <h2 id="files">Paper and files</h2>
+    <figure class="picture close">
+      <img src="images/dizi-D-close-2400.webp" srcset="images/dizi-D-close-1000.webp 1000w, images/dizi-D-close-2400.webp 2400w" sizes="(max-width: 599px) 640px, 100vw" width="2400" height="730" loading="lazy" alt="Close view of the D flute: thread bindings, a bamboo node, the mouth hole, the tuning slide and the membrane">
+      <figcaption>The line engraved on the head is by Li Bai (701–762): <span lang="zh">谁家玉笛暗飞声</span>, “From whose house does the sound of a jade flute fly in the dark?”</figcaption>
+    </figure>
+    <dl>
+      <dt>Paper</dt>
+      <dd><a href="paper.pdf">Intonation and Geometric Scaling in the Chinese Transverse Flute (Dizi): A Transmission-Matrix Study</a><br>PDF, 8 pages</dd>
+      <dt>Models</dt>
+      <dd><span class="downloads"><span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-C.zip">C</a><span class="size">31 MB</span></span> <span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-D.zip">D</a><span class="size">30 MB</span></span> <span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-E.zip">E</a><span class="size">27 MB</span></span> <span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-F.zip">F</a><span class="size">22 MB</span></span> <span class="file"><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-G.zip">G</a><span class="size">18 MB</span></span></span>STL and 3MF files, one archive for each key</dd>
+      <dt>Printing</dt>
+      <dd><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/blob/main/models/PRINTING.md">Print and assembly guide</a><br><a href="tuning-table.pdf">Tuning table</a></dd>
+      <dt>Code</dt>
+      <dd><a href="https://github.com/qiuxue-yee/bamboo-flute-customizer">Acoustic model, flute models and this page on GitHub</a></dd>
+    </dl>
+    <figure class="picture apart">
+      <picture>
+        <source media="(max-width: 599px)" srcset="images/dizi-D-exploded-phone.webp" width="1000" height="290">
+        <img src="images/dizi-D-exploded-2600.webp" srcset="images/dizi-D-exploded-1000.webp 1000w, images/dizi-D-exploded-2600.webp 2600w" sizes="100vw" width="2600" height="251" loading="lazy" alt="The D flute taken apart: head, mouth section with plug, upper body and lower body">
+      </picture>
+      <figcaption>The four sections and the plug.</figcaption>
+    </figure>
+  </section>
+</main>
+<footer><p>Ray Zhou, 2026. Code and models are under the <a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/blob/main/LICENSE">MIT licence</a>, the text of the paper under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Typefaces: EB Garamond, Noto Serif SC and, on the flute, Ma Shan Zheng (<a href="fonts-licence.txt">SIL Open Font License</a>).</p></footer>
+</body>
+</html>

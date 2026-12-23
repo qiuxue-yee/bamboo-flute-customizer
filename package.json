@@ -1,36 +1,25 @@
 {
   "name": "bamboo-flute-customizer",
-  "version": "1.0.0",
-  "description": "Interactive 3D bamboo flute customizer",
-  "engines": {
-    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
-  },
-  "type": "module",
-  "scripts": {
-    "start": "vite --host 127.0.0.1 --port 9999",
-    "dev": "vite --host 127.0.0.1 --port 9999",
-    "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1",
-    "test": "vitest run",
-    "test:e2e": "playwright test"
-  },
-  "keywords": [
-    "3d",
-    "bamboo-flute",
-    "customizer",
-    "three.js",
-    "testing",
-    "playwright"
-  ],
-  "author": "Bamboo Flute Team",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Chinese bamboo flutes in five keys, designed with an acoustic model and ready to 3D-print.",
   "license": "MIT",
+  "author": "Ray Zhou",
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test tests/unit.test.js",
+    "test:browser": "vite build && playwright test"
+  },
   "dependencies": {
-    "jszip": "3.10.2",
-    "three": "0.128.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.64.1",
-    "vite": "8.3.5",
-    "vitest": "5.0.5"
+    "@playwright/test": "^1.66.1",
+    "vite": "^8.4.5"
   }
 }
