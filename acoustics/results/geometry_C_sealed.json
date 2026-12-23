@@ -1,0 +1,124 @@
+{
+ "key": "C",
+ "all_closed_note": "G4",
+ "three_open_note": "C5",
+ "units": "mm, degrees",
+ "convention": "x = 0 at the embouchure-hole centre, +x towards the open end. angle_deg is measured about the bore axis from the line of the embouchure and finger holes (0 = front, 180 = back), looking from the head towards the open end, clockwise. Hole axes are radial and meet the bore axis. size_axial / size_around are the hole's full axes along the tube and across it, straight through the wall with no undercut.",
+ "bore_diameter": 17.25,
+ "outer_diameter": 25.25,
+ "wall": 4.0,
+ "plug_face_x": -7.0,
+ "open_end_x": 448.3,
+ "head_end_x_suggested": -231.7,
+ "total_length_suggested": 680,
+ "holes": [
+  {
+   "name": "embouchure",
+   "kind": "embouchure",
+   "x": 0.0,
+   "angle_deg": 0,
+   "size_axial": 10.25,
+   "size_around": 8.75
+  },
+  {
+   "name": "membrane",
+   "kind": "membrane",
+   "x": 88.0,
+   "angle_deg": 0,
+   "size_axial": 8.0,
+   "size_around": 7.0
+  },
+  {
+   "name": "h6",
+   "kind": "finger",
+   "x": 169.7,
+   "angle_deg": 0,
+   "size_axial": 8.0,
+   "size_around": 8.0
+  },
+  {
+   "name": "h5",
+   "kind": "finger",
+   "x": 203.0,
+   "angle_deg": 0,
+   "size_axial": 9.45,
+   "size_around": 9.45
+  },
+  {
+   "name": "h4",
+   "kind": "finger",
+   "x": 235.2,
+   "angle_deg": 0,
+   "size_axial": 9.4,
+   "size_around": 9.4
+  },
+  {
+   "name": "h3",
+   "kind": "finger",
+   "x": 272.9,
+   "angle_deg": 0,
+   "size_axial": 8.55,
+   "size_around": 8.55
+  },
+  {
+   "name": "h2",
+   "kind": "finger",
+   "x": 290.9,
+   "angle_deg": 0,
+   "size_axial": 9.45,
+   "size_around": 9.45
+  },
+  {
+   "name": "h1",
+   "kind": "finger",
+   "x": 329.8,
+   "angle_deg": 0,
+   "size_axial": 8.45,
+   "size_around": 8.45
+  },
+  {
+   "name": "back_a",
+   "kind": "vent",
+   "x": 392.3,
+   "angle_deg": 130,
+   "size_axial": 8.6,
+   "size_around": 8.6
+  },
+  {
+   "name": "back_b",
+   "kind": "vent",
+   "x": 392.3,
+   "angle_deg": 230,
+   "size_axial": 8.6,
+   "size_around": 8.6
+  },
+  {
+   "name": "front2",
+   "kind": "vent",
+   "x": 408.3,
+   "angle_deg": 0,
+   "size_axial": 8.6,
+   "size_around": 8.6
+  },
+  {
+   "name": "front1",
+   "kind": "vent",
+   "x": 428.3,
+   "angle_deg": 0,
+   "size_axial": 8.6,
+   "size_around": 8.6
+  }
+ ],
+ "tuning_joint": {
+  "x_min": 14.0,
+  "x_max": 80.0,
+  "nominal_opening": 4.0,
+  "range": [
+   0.0,
+   12.0
+  ],
+  "note": "Every x downstream of the joint already includes the nominal 4 mm opening. Pushing the joint home raises the pitch, pulling it out lowers it."
+ },
+ "design_state": "membrane hole sealed flat with tape",
+ "role": "variant for a flute that will always be played with the membrane hole taped over; not the final design"
+}

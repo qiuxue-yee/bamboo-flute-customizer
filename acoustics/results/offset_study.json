@@ -1,0 +1,385 @@
+{
+ "measured_quantity": "input admittance at the outer face of the embouchure hole, through a printed coupler; its maxima are compared; no radiation or mouth term belongs there",
+ "measured_air_temperature": "not stated in the paper; 20 C, 40 % humidity is the default of the authors' model",
+ "switches": {
+  "fingering": "XXXXOO",
+  "unit": "cents; hz lists dip, peak, dip, peak, dip, peak",
+  "rows": [
+   {
+    "model": "this work (tmm.py) with -1.7 mm",
+    "hz": [
+     342.5,
+     691.4,
+     1038.6,
+     1369.3,
+     1727.7,
+     2030.5
+    ],
+    "change_peaks": 3.9,
+    "change_dips": 3.8,
+    "minus_authors_curve_peaks": -24.5,
+    "minus_authors_curve_dips": -4.5,
+    "minus_measured_peaks": -33.7,
+    "minus_measured_dip2": -23.7
+   },
+   {
+    "model": "authors' model as printed",
+    "hz": [
+     341.7,
+     689.3,
+     1036.0,
+     1365.4,
+     1724.9,
+     2028.9
+    ],
+    "change_peaks": 0.0,
+    "change_dips": 0.0,
+    "minus_authors_curve_peaks": -28.4,
+    "minus_authors_curve_dips": -8.3,
+    "minus_measured_peaks": -37.6,
+    "minus_measured_dip2": -28.0
+   },
+   {
+    "model": "embouchure correction 0 instead of -1.7 mm",
+    "hz": [
+     341.7,
+     677.9,
+     1036.1,
+     1342.7,
+     1725.1,
+     1998.3
+    ],
+    "change_peaks": -28.0,
+    "change_dips": 0.1,
+    "minus_authors_curve_peaks": -56.4,
+    "minus_authors_curve_dips": -8.2,
+    "minus_measured_peaks": -65.6,
+    "minus_measured_dip2": -27.9
+   },
+   {
+    "model": "embouchure correction -3.4 mm (twice the printed value)",
+    "hz": [
+     341.7,
+     701.0,
+     1036.0,
+     1389.2,
+     1724.6,
+     2061.0
+    ],
+    "change_peaks": 28.8,
+    "change_dips": -0.1,
+    "minus_authors_curve_peaks": 0.4,
+    "minus_authors_curve_dips": -8.4,
+    "minus_measured_peaks": -8.9,
+    "minus_measured_dip2": -28.0
+   },
+   {
+    "model": "no inner length correction at the embouchure",
+    "hz": [
+     341.7,
+     704.4,
+     1036.0,
+     1397.0,
+     1724.6,
+     2073.0
+    ],
+    "change_peaks": 38.1,
+    "change_dips": -0.1,
+    "minus_authors_curve_peaks": 9.7,
+    "minus_authors_curve_dips": -8.4,
+    "minus_measured_peaks": 0.5,
+    "minus_measured_dip2": -28.0
+   },
+   {
+    "model": "no series length at the embouchure",
+    "hz": [
+     341.7,
+     688.4,
+     1035.9,
+     1363.9,
+     1724.4,
+     2027.3
+    ],
+    "change_peaks": -1.8,
+    "change_dips": -0.2,
+    "minus_authors_curve_peaks": -30.2,
+    "minus_authors_curve_dips": -8.5,
+    "minus_measured_peaks": -39.4,
+    "minus_measured_dip2": -28.1
+   },
+   {
+    "model": "flanged radiation added at the embouchure",
+    "hz": [
+     341.7,
+     664.2,
+     1036.1,
+     1316.0,
+     1725.3,
+     1963.2
+    ],
+    "change_peaks": -61.7,
+    "change_dips": 0.2,
+    "minus_authors_curve_peaks": -90.0,
+    "minus_authors_curve_dips": -8.1,
+    "minus_measured_peaks": -99.3,
+    "minus_measured_dip2": -27.8
+   },
+   {
+    "model": "matching volume of a flush hole",
+    "hz": [
+     341.0,
+     685.8,
+     1033.3,
+     1358.1,
+     1720.2,
+     2016.8
+    ],
+    "change_peaks": -9.5,
+    "change_dips": -4.1,
+    "minus_authors_curve_peaks": -37.9,
+    "minus_authors_curve_dips": -12.4,
+    "minus_measured_peaks": -47.1,
+    "minus_measured_dip2": -32.4
+   },
+   {
+    "model": "plug 1 mm nearer the embouchure",
+    "hz": [
+     343.0,
+     689.3,
+     1040.1,
+     1365.8,
+     1731.9,
+     2030.3
+    ],
+    "change_peaks": 0.6,
+    "change_dips": 7.0,
+    "minus_authors_curve_peaks": -27.7,
+    "minus_authors_curve_dips": -1.3,
+    "minus_measured_peaks": -37.0,
+    "minus_measured_dip2": -21.2
+   },
+   {
+    "model": "no coupling between open holes",
+    "hz": [
+     342.3,
+     690.5,
+     1037.8,
+     1367.5,
+     1726.6,
+     2028.3
+    ],
+    "change_peaks": 1.7,
+    "change_dips": 2.6,
+    "minus_authors_curve_peaks": -26.7,
+    "minus_authors_curve_dips": -5.7,
+    "minus_measured_peaks": -35.9,
+    "minus_measured_dip2": -24.9
+   },
+   {
+    "model": "coupling factor 4 everywhere",
+    "hz": [
+     342.0,
+     690.0,
+     1037.0,
+     1366.5,
+     1725.4,
+     2027.2
+    ],
+    "change_peaks": 0.5,
+    "change_dips": 1.3,
+    "minus_authors_curve_peaks": -27.8,
+    "minus_authors_curve_dips": -7.0,
+    "minus_measured_peaks": -37.1,
+    "minus_measured_dip2": -26.3
+   },
+   {
+    "model": "back holes 1/2 instead of 1/2.2",
+    "hz": [
+     341.7,
+     689.2,
+     1036.0,
+     1365.3,
+     1724.5,
+     2027.7
+    ],
+    "change_peaks": -0.4,
+    "change_dips": -0.1,
+    "minus_authors_curve_peaks": -28.8,
+    "minus_authors_curve_dips": -8.4,
+    "minus_measured_peaks": -38.0,
+    "minus_measured_dip2": -28.0
+   },
+   {
+    "model": "unflanged instead of flanged open end",
+    "hz": [
+     341.7,
+     689.3,
+     1036.0,
+     1365.4,
+     1724.9,
+     2028.9
+    ],
+    "change_peaks": -0.0,
+    "change_dips": -0.0,
+    "minus_authors_curve_peaks": -28.4,
+    "minus_authors_curve_dips": -8.3,
+    "minus_measured_peaks": -37.6,
+    "minus_measured_dip2": -28.0
+   },
+   {
+    "model": "sound speed from the line commented out in the source (347.6 m/s)",
+    "hz": [
+     346.0,
+     698.0,
+     1049.2,
+     1382.7,
+     1746.7,
+     2054.7
+    ],
+    "change_peaks": 21.8,
+    "change_dips": 21.9,
+    "minus_authors_curve_peaks": -6.5,
+    "minus_authors_curve_dips": 13.6,
+    "minus_measured_peaks": -15.8,
+    "minus_measured_dip2": -6.1
+   },
+   {
+    "model": "air at 25 C instead of 20 C",
+    "hz": [
+     344.5,
+     695.0,
+     1044.7,
+     1376.7,
+     1739.2,
+     2045.8
+    ],
+    "change_peaks": 14.3,
+    "change_dips": 14.3,
+    "minus_authors_curve_peaks": -14.0,
+    "minus_authors_curve_dips": 6.0,
+    "minus_measured_peaks": -23.3,
+    "minus_measured_dip2": -13.6
+   },
+   {
+    "model": "wall 3.5 mm instead of 4 mm at every hole",
+    "hz": [
+     343.0,
+     696.6,
+     1041.9,
+     1380.6,
+     1735.3,
+     2054.7
+    ],
+    "change_peaks": 19.8,
+    "change_dips": 9.1,
+    "minus_authors_curve_peaks": -8.6,
+    "minus_authors_curve_dips": 0.8,
+    "minus_measured_peaks": -17.9,
+    "minus_measured_dip2": -18.1
+   },
+   {
+    "model": "putty 1 mm deep in every closed hole",
+    "hz": [
+     342.4,
+     692.4,
+     1041.0,
+     1371.7,
+     1731.2,
+     2034.8
+    ],
+    "change_peaks": 7.0,
+    "change_dips": 6.1,
+    "minus_authors_curve_peaks": -21.4,
+    "minus_authors_curve_dips": -2.2,
+    "minus_measured_peaks": -30.7,
+    "minus_measured_dip2": -19.7
+   },
+   {
+    "model": "listed positions taken as near edges of the holes",
+    "hz": [
+     335.3,
+     677.0,
+     1017.3,
+     1341.8,
+     1695.1,
+     1999.1
+    ],
+    "change_peaks": -29.0,
+    "change_dips": -31.4,
+    "minus_authors_curve_peaks": -57.4,
+    "minus_authors_curve_dips": -39.7,
+    "minus_measured_peaks": -66.6,
+    "minus_measured_dip2": -59.6
+   }
+  ]
+ },
+ "authors_plotted_curve": {
+  "best_embouchure_correction_mm": -3.37,
+  "vertical_offset_db": -0.1,
+  "rms_db_best": 0.89,
+  "rms_db_at_fixed_correction_mm": {
+   "0.0": 3.47,
+   "-1.7": 2.07,
+   "-3.4": 0.89
+  },
+  "printed_mm": -1.7,
+  "main_duct_only_rebuilt_minus_plotted_cents": {
+   "mean": -0.9,
+   "max_abs": 6.4,
+   "n": 13
+  }
+ },
+ "measured_offset_split": {
+  "XXXXXX curve, 200 to 2300 Hz": {
+   "chimney and shift": {
+    "chimney_mm": -2.66,
+    "shift_cents": 22.8,
+    "rms_db": 1.36
+   },
+   "chimney only": {
+    "chimney_mm": -4.45,
+    "shift_cents": 0.0,
+    "rms_db": 2.03
+   },
+   "shift only": {
+    "chimney_mm": 0.0,
+    "shift_cents": 46.2,
+    "rms_db": 2.26
+   }
+  },
+  "XXXXOO curve, 200 to 2300 Hz": {
+   "chimney and shift": {
+    "chimney_mm": -2.8,
+    "shift_cents": 14.7,
+    "rms_db": 1.1
+   },
+   "chimney only": {
+    "chimney_mm": -3.85,
+    "shift_cents": 0.0,
+    "rms_db": 1.41
+   },
+   "shift only": {
+    "chimney_mm": 0.0,
+    "shift_cents": 41.3,
+    "rms_db": 2.02
+   }
+  },
+  "21 measured peaks, all fingerings": {
+   "chimney and shift": {
+    "chimney_mm": -0.93,
+    "shift_cents": 46.7,
+    "rms_cents": 6.3
+   },
+   "chimney only": {
+    "chimney_mm": -3.36,
+    "shift_cents": 0.0,
+    "rms_cents": 11.3
+   },
+   "shift only": {
+    "chimney_mm": 0.0,
+    "shift_cents": 63.2,
+    "rms_cents": 7.1
+   }
+  }
+ }
+}

@@ -1,0 +1,472 @@
+[
+ {
+  "instrument": "bangdi",
+  "fingering": "XXXXXX",
+  "tmm": 533.6261187252682,
+  "tmm_no_interaction": 534.4697679103339,
+  "fem": 534.793455426881,
+  "ndof": 46808,
+  "cents": -3.7830341143193476,
+  "cents_no_interaction": -1.0481588719995623
+ },
+ {
+  "instrument": "bangdi",
+  "fingering": "XXXXXO",
+  "tmm": 612.3238649938301,
+  "tmm_no_interaction": 612.6328695415244,
+  "fem": 611.94199904721,
+  "ndof": 54905,
+  "cents": 1.079993112321665,
+  "cents_no_interaction": 1.9534267456083567
+ },
+ {
+  "instrument": "bangdi",
+  "fingering": "XXXXOO",
+  "tmm": 682.9096505448516,
+  "tmm_no_interaction": 683.4403101756864,
+  "fem": 682.2583344261373,
+  "ndof": 60948,
+  "cents": 1.6519296370722547,
+  "cents_no_interaction": 2.996674532549755
+ },
+ {
+  "instrument": "bangdi",
+  "fingering": "XXXOOO",
+  "tmm": 737.3688861892158,
+  "tmm_no_interaction": 738.3767384670756,
+  "fem": 736.537167485872,
+  "ndof": 64978,
+  "cents": 1.9538557260412963,
+  "cents_no_interaction": 4.318529450264116
+ },
+ {
+  "instrument": "bangdi",
+  "fingering": "XXOOOO",
+  "tmm": 830.6086396082394,
+  "tmm_no_interaction": 831.4773041542434,
+  "fem": 829.5495437867119,
+  "ndof": 70000,
+  "cents": 2.2088774606294326,
+  "cents_no_interaction": 4.01848517896464
+ },
+ {
+  "instrument": "bangdi",
+  "fingering": "XOOOOO",
+  "tmm": 937.5838179433792,
+  "tmm_no_interaction": 938.7788887113485,
+  "fem": 936.3719496790949,
+  "ndof": 73340,
+  "cents": 2.2391434534710304,
+  "cents_no_interaction": 4.444418027488874
+ },
+ {
+  "instrument": "bangdi",
+  "fingering": "OOOOOO",
+  "tmm": 1045.9803285721525,
+  "tmm_no_interaction": 1047.8687419614128,
+  "fem": 1044.288440410257,
+  "ndof": 78030,
+  "cents": 2.802563073424268,
+  "cents_no_interaction": 5.925315797696484
+ },
+ {
+  "instrument": "C",
+  "fingering": "XXXXXX",
+  "tmm": 398.357589637415,
+  "tmm_no_interaction": 398.93355196532104,
+  "fem": 398.6409200099467,
+  "ndof": 54983,
+  "cents": -1.230896175557194,
+  "cents_no_interaction": 1.270387770730576
+ },
+ {
+  "instrument": "C",
+  "fingering": "XXXXXO",
+  "tmm": 451.54216621374,
+  "tmm_no_interaction": 451.77879698837273,
+  "fem": 450.7756087781113,
+  "ndof": 64440,
+  "cents": 2.9415150386495634,
+  "cents_no_interaction": 3.8485309945719477
+ },
+ {
+  "instrument": "C",
+  "fingering": "XXXXOO",
+  "tmm": 511.47952592047625,
+  "tmm_no_interaction": 511.7766956199943,
+  "fem": 510.28467068521246,
+  "ndof": 70866,
+  "cents": 4.049026217195947,
+  "cents_no_interaction": 5.054581435508119
+ },
+ {
+  "instrument": "C",
+  "fingering": "XXXOOO",
+  "tmm": 545.2442930984096,
+  "tmm_no_interaction": 546.0368789690065,
+  "fem": 543.7880709213591,
+  "ndof": 74635,
+  "cents": 4.629913677102883,
+  "cents_no_interaction": 7.144667752178802
+ },
+ {
+  "instrument": "C",
+  "fingering": "XXOOOO",
+  "tmm": 619.028879091066,
+  "tmm_no_interaction": 619.5860062616562,
+  "fem": 617.3016752443973,
+  "ndof": 81352,
+  "cents": 4.837211284459498,
+  "cents_no_interaction": 6.3946244947132165
+ },
+ {
+  "instrument": "C",
+  "fingering": "XOOOOO",
+  "tmm": 703.8451548854796,
+  "tmm_no_interaction": 704.5920693067816,
+  "fem": 701.608195435351,
+  "ndof": 86042,
+  "cents": 5.510967170525963,
+  "cents_no_interaction": 7.347163739184398
+ },
+ {
+  "instrument": "C",
+  "fingering": "OXXOOO",
+  "tmm": 745.0804519772795,
+  "tmm_no_interaction": 745.4408731364132,
+  "fem": 741.38224379284,
+  "ndof": 84448,
+  "cents": 8.614379839653663,
+  "cents_no_interaction": 9.451635079608343
+ },
+ {
+  "instrument": "C",
+  "fingering": "OOOOOO",
+  "tmm": 799.6079328899806,
+  "tmm_no_interaction": 800.660974521452,
+  "fem": 796.8159033881163,
+  "ndof": 89320,
+  "cents": 6.0556117468349555,
+  "cents_no_interaction": 8.334056053518635
+ },
+ {
+  "instrument": "D",
+  "fingering": "XXXXXX",
+  "tmm": 448.5370183416625,
+  "tmm_no_interaction": 449.1866266154366,
+  "fem": 448.9672740353108,
+  "ndof": 52330,
+  "cents": -1.6598769945430465,
+  "cents_no_interaction": 0.8456249262837445
+ },
+ {
+  "instrument": "D",
+  "fingering": "XXXXXO",
+  "tmm": 508.9778251311646,
+  "tmm_no_interaction": 509.2473957105654,
+  "fem": 508.1747042384104,
+  "ndof": 61328,
+  "cents": 2.733887954549356,
+  "cents_no_interaction": 3.6505609401249406
+ },
+ {
+  "instrument": "D",
+  "fingering": "XXXXOO",
+  "tmm": 577.3232345157907,
+  "tmm_no_interaction": 577.6761474714248,
+  "fem": 576.0521487527991,
+  "ndof": 67762,
+  "cents": 3.815839795048123,
+  "cents_no_interaction": 4.87380563242104
+ },
+ {
+  "instrument": "D",
+  "fingering": "XXXOOO",
+  "tmm": 615.7202389387292,
+  "tmm_no_interaction": 616.7211329663019,
+  "fem": 614.0799767806834,
+  "ndof": 71155,
+  "cents": 4.618114950649941,
+  "cents_no_interaction": 7.430065669752587
+ },
+ {
+  "instrument": "D",
+  "fingering": "XXOOOO",
+  "tmm": 699.843521368726,
+  "tmm_no_interaction": 700.5497533505,
+  "fem": 697.9119593403531,
+  "ndof": 77974,
+  "cents": 4.784796949362855,
+  "cents_no_interaction": 6.530953517108288
+ },
+ {
+  "instrument": "D",
+  "fingering": "XOOOOO",
+  "tmm": 796.947166772662,
+  "tmm_no_interaction": 797.8951616052057,
+  "fem": 794.4952383051755,
+  "ndof": 81845,
+  "cents": 5.334613925061812,
+  "cents_no_interaction": 7.392749825432256
+ },
+ {
+  "instrument": "D",
+  "fingering": "OXXOOO",
+  "tmm": 843.1645486716809,
+  "tmm_no_interaction": 843.6189614606312,
+  "fem": 838.9801898583642,
+  "ndof": 80559,
+  "cents": 8.61295609915812,
+  "cents_no_interaction": 9.545731297478449
+ },
+ {
+  "instrument": "D",
+  "fingering": "OOOOOO",
+  "tmm": 906.2321748609334,
+  "tmm_no_interaction": 907.575172257068,
+  "fem": 903.1984698883217,
+  "ndof": 85583,
+  "cents": 5.805205388616249,
+  "cents_no_interaction": 8.368921153228007
+ },
+ {
+  "instrument": "E",
+  "fingering": "XXXXXX",
+  "tmm": 505.1982532903381,
+  "tmm_no_interaction": 506.09956173062,
+  "fem": 505.9740534370924,
+  "ndof": 48467,
+  "cents": -2.656504502602904,
+  "cents_no_interaction": 0.4293842444910404
+ },
+ {
+  "instrument": "E",
+  "fingering": "XXXXXO",
+  "tmm": 573.7532509946822,
+  "tmm_no_interaction": 574.1031657206815,
+  "fem": 572.9919129159049,
+  "ndof": 56631,
+  "cents": 2.2987750722097076,
+  "cents_no_interaction": 3.3542804435493836
+ },
+ {
+  "instrument": "E",
+  "fingering": "XXXXOO",
+  "tmm": 651.7033932816554,
+  "tmm_no_interaction": 652.1478046213748,
+  "fem": 650.4637711801994,
+  "ndof": 63020,
+  "cents": 3.2961615019574158,
+  "cents_no_interaction": 4.476326959711159
+ },
+ {
+  "instrument": "E",
+  "fingering": "XXXOOO",
+  "tmm": 695.6109624814404,
+  "tmm_no_interaction": 696.8317584100221,
+  "fem": 693.8658960532681,
+  "ndof": 67023,
+  "cents": 4.348571893383992,
+  "cents_no_interaction": 7.384221386646883
+ },
+ {
+  "instrument": "E",
+  "fingering": "XXOOOO",
+  "tmm": 791.9634093291517,
+  "tmm_no_interaction": 792.851853830628,
+  "fem": 790.0370960197987,
+  "ndof": 72561,
+  "cents": 4.216055339070097,
+  "cents_no_interaction": 6.157108745790009
+ },
+ {
+  "instrument": "E",
+  "fingering": "XOOOOO",
+  "tmm": 903.164260286612,
+  "tmm_no_interaction": 904.366572120515,
+  "fem": 900.6425229827757,
+  "ndof": 75697,
+  "cents": 4.840563155499046,
+  "cents_no_interaction": 7.143686791470323
+ },
+ {
+  "instrument": "E",
+  "fingering": "OXXOOO",
+  "tmm": 955.0963025542169,
+  "tmm_no_interaction": 955.6533320083726,
+  "fem": 950.4962147956479,
+  "ndof": 75521,
+  "cents": 8.35839136987761,
+  "cents_no_interaction": 9.367784089093762
+ },
+ {
+  "instrument": "E",
+  "fingering": "OOOOOO",
+  "tmm": 1028.8122737112594,
+  "tmm_no_interaction": 1030.5208178789605,
+  "fem": 1025.6089323363963,
+  "ndof": 80449,
+  "cents": 5.398832660957358,
+  "cents_no_interaction": 8.271501029382366
+ },
+ {
+  "instrument": "F",
+  "fingering": "XXXXXX",
+  "tmm": 535.3504585483536,
+  "tmm_no_interaction": 536.2295989108322,
+  "fem": 536.3223514458372,
+  "ndof": 45585,
+  "cents": -3.1400900009021386,
+  "cents_no_interaction": -0.2994285676972525
+ },
+ {
+  "instrument": "F",
+  "fingering": "XXXXXO",
+  "tmm": 608.2566982542944,
+  "tmm_no_interaction": 608.6012971811256,
+  "fem": 607.6924291849368,
+  "ndof": 53362,
+  "cents": 1.6067808657219897,
+  "cents_no_interaction": 2.587308443446595
+ },
+ {
+  "instrument": "F",
+  "fingering": "XXXXOO",
+  "tmm": 691.7770904180325,
+  "tmm_no_interaction": 692.2247578725069,
+  "fem": 690.7879293137289,
+  "ndof": 59683,
+  "cents": 2.477235647556628,
+  "cents_no_interaction": 3.5972011560294286
+ },
+ {
+  "instrument": "F",
+  "fingering": "XXXOOO",
+  "tmm": 738.66967451277,
+  "tmm_no_interaction": 739.8924816445382,
+  "fem": 737.2773344250909,
+  "ndof": 63657,
+  "cents": 3.2663330974781064,
+  "cents_no_interaction": 6.129879706986297
+ },
+ {
+  "instrument": "F",
+  "fingering": "XXOOOO",
+  "tmm": 841.3333275436705,
+  "tmm_no_interaction": 842.2351075233764,
+  "fem": 839.7774275618759,
+  "ndof": 68877,
+  "cents": 3.2045810025929415,
+  "cents_no_interaction": 5.059203983661504
+ },
+ {
+  "instrument": "F",
+  "fingering": "XOOOOO",
+  "tmm": 960.0226921238298,
+  "tmm_no_interaction": 961.2567979161506,
+  "fem": 958.0039397046934,
+  "ndof": 72753,
+  "cents": 3.644302072972578,
+  "cents_no_interaction": 5.868368142205988
+ },
+ {
+  "instrument": "F",
+  "fingering": "OXXOOO",
+  "tmm": 1014.9932690608791,
+  "tmm_no_interaction": 1015.540354465875,
+  "fem": 1011.0145232955223,
+  "ndof": 71675,
+  "cents": 6.799726064845951,
+  "cents_no_interaction": 7.732616702873863
+ },
+ {
+  "instrument": "F",
+  "fingering": "OOOOOO",
+  "tmm": 1094.0910648795143,
+  "tmm_no_interaction": 1095.8391456062957,
+  "fem": 1091.5873680862853,
+  "ndof": 76671,
+  "cents": 3.966262344421316,
+  "cents_no_interaction": 6.730128976339478
+ },
+ {
+  "instrument": "G",
+  "fingering": "XXXXXX",
+  "tmm": 602.8513427132335,
+  "tmm_no_interaction": 603.9468692685782,
+  "fem": 604.1464714919247,
+  "ndof": 43628,
+  "cents": -3.7152874242649014,
+  "cents_no_interaction": -0.5720719696271981
+ },
+ {
+  "instrument": "G",
+  "fingering": "XXXXXO",
+  "tmm": 686.4997374413722,
+  "tmm_no_interaction": 686.9091551963547,
+  "fem": 685.8353222352961,
+  "ndof": 51048,
+  "cents": 1.6763520092847612,
+  "cents_no_interaction": 2.7085252863237654
+ },
+ {
+  "instrument": "G",
+  "fingering": "XXXXOO",
+  "tmm": 781.8580713605855,
+  "tmm_no_interaction": 782.3942346984362,
+  "fem": 780.7444968719445,
+  "ndof": 57235,
+  "cents": 2.467496772959956,
+  "cents_no_interaction": 3.654292866024464
+ },
+ {
+  "instrument": "G",
+  "fingering": "XXXOOO",
+  "tmm": 835.9746056119247,
+  "tmm_no_interaction": 837.3706994660914,
+  "fem": 834.529847733924,
+  "ndof": 60737,
+  "cents": 2.994562091312343,
+  "cents_no_interaction": 5.883345141040099
+ },
+ {
+  "instrument": "G",
+  "fingering": "XXOOOO",
+  "tmm": 954.7686900795135,
+  "tmm_no_interaction": 955.8485618925367,
+  "fem": 953.2261156002529,
+  "ndof": 65613,
+  "cents": 2.799334710585009,
+  "cents_no_interaction": 4.756305473277409
+ },
+ {
+  "instrument": "G",
+  "fingering": "XOOOOO",
+  "tmm": 1092.6034556105842,
+  "tmm_no_interaction": 1094.1120921203,
+  "fem": 1090.5144787021961,
+  "ndof": 69078,
+  "cents": 3.3131595856098146,
+  "cents_no_interaction": 5.701950674949681
+ },
+ {
+  "instrument": "G",
+  "fingering": "OXXOOO",
+  "tmm": 1154.3079587159748,
+  "tmm_no_interaction": 1154.911063811774,
+  "fem": 1149.6859341947932,
+  "ndof": 68558,
+  "cents": 6.946040078935701,
+  "cents_no_interaction": 7.850342434465798
+ },
+ {
+  "instrument": "G",
+  "fingering": "OOOOOO",
+  "tmm": 1248.7172627568216,
+  "tmm_no_interaction": 1250.8862098300156,
+  "fem": 1245.9525409279256,
+  "ndof": 73369,
+  "cents": 3.8372874188747783,
+  "cents_no_interaction": 6.841728729127729
+ }
+]

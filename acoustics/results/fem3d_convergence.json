@@ -1,0 +1,225 @@
+{
+ "rows": [
+  {
+   "instrument": "D",
+   "fingering": "XXXXXX",
+   "element_size_factor": 1.3,
+   "factor_meshed": 1.3,
+   "outer_radius_mm": 60.0,
+   "ndof": 27304,
+   "hz": 449.11889904226365,
+   "minus_finest_cents": 1.19,
+   "minus_used_cents": 0.58
+  },
+  {
+   "instrument": "D",
+   "fingering": "XXXXXX",
+   "element_size_factor": 1.0,
+   "factor_meshed": 1.0,
+   "outer_radius_mm": 60.0,
+   "ndof": 52330,
+   "hz": 448.96727403533436,
+   "minus_finest_cents": 0.61,
+   "minus_used_cents": 0.0
+  },
+  {
+   "instrument": "D",
+   "fingering": "XXXXXX",
+   "element_size_factor": 0.8,
+   "factor_meshed": 0.8,
+   "outer_radius_mm": 60.0,
+   "ndof": 94183,
+   "hz": 448.886679159123,
+   "minus_finest_cents": 0.29,
+   "minus_used_cents": -0.31
+  },
+  {
+   "instrument": "D",
+   "fingering": "XXXXXX",
+   "element_size_factor": 0.65,
+   "factor_meshed": 0.65,
+   "outer_radius_mm": 60.0,
+   "ndof": 164236,
+   "hz": 448.810332163992,
+   "minus_finest_cents": 0.0,
+   "minus_used_cents": -0.61
+  },
+  {
+   "instrument": "D",
+   "fingering": "OXXOOO",
+   "element_size_factor": 1.3,
+   "factor_meshed": 1.3,
+   "outer_radius_mm": 60.0,
+   "ndof": 41211,
+   "hz": 839.9368945977225,
+   "minus_finest_cents": 3.87,
+   "minus_used_cents": 1.97
+  },
+  {
+   "instrument": "D",
+   "fingering": "OXXOOO",
+   "element_size_factor": 1.0,
+   "factor_meshed": 1.0,
+   "outer_radius_mm": 60.0,
+   "ndof": 80609,
+   "hz": 838.980210601112,
+   "minus_finest_cents": 1.9,
+   "minus_used_cents": 0.0
+  },
+  {
+   "instrument": "D",
+   "fingering": "OXXOOO",
+   "element_size_factor": 0.8,
+   "factor_meshed": 0.824,
+   "outer_radius_mm": 60.0,
+   "ndof": 134806,
+   "hz": 838.5792853676082,
+   "minus_finest_cents": 1.07,
+   "minus_used_cents": -0.83
+  },
+  {
+   "instrument": "D",
+   "fingering": "OXXOOO",
+   "element_size_factor": 0.65,
+   "factor_meshed": 0.65,
+   "outer_radius_mm": 60.0,
+   "ndof": 257332,
+   "hz": 838.0606603810014,
+   "minus_finest_cents": 0.0,
+   "minus_used_cents": -1.9
+  },
+  {
+   "instrument": "G",
+   "fingering": "OOOOOO",
+   "element_size_factor": 1.3,
+   "factor_meshed": 1.3,
+   "outer_radius_mm": 60.0,
+   "ndof": 37054,
+   "hz": 1247.1894630139682,
+   "minus_finest_cents": 2.94,
+   "minus_used_cents": 1.72
+  },
+  {
+   "instrument": "G",
+   "fingering": "OOOOOO",
+   "element_size_factor": 1.0,
+   "factor_meshed": 1.0,
+   "outer_radius_mm": 60.0,
+   "ndof": 73369,
+   "hz": 1245.9525409279256,
+   "minus_finest_cents": 1.23,
+   "minus_used_cents": 0.0
+  },
+  {
+   "instrument": "G",
+   "fingering": "OOOOOO",
+   "element_size_factor": 0.8,
+   "factor_meshed": 0.8,
+   "outer_radius_mm": 60.0,
+   "ndof": 132760,
+   "hz": 1245.557317558913,
+   "minus_finest_cents": 0.68,
+   "minus_used_cents": -0.55
+  },
+  {
+   "instrument": "G",
+   "fingering": "OOOOOO",
+   "element_size_factor": 0.65,
+   "factor_meshed": 0.65,
+   "outer_radius_mm": 60.0,
+   "ndof": 234551,
+   "hz": 1245.0710975512488,
+   "minus_finest_cents": 0.0,
+   "minus_used_cents": -1.23
+  },
+  {
+   "instrument": "D",
+   "fingering": "XXXXXX",
+   "element_size_factor": 1.0,
+   "factor_meshed": 1.0,
+   "outer_radius_mm": 45.0,
+   "ndof": 42271,
+   "hz": 449.0073072631058,
+   "minus_finest_cents": 0.76,
+   "minus_used_cents": 0.15
+  },
+  {
+   "instrument": "D",
+   "fingering": "XXXXXX",
+   "element_size_factor": 1.0,
+   "factor_meshed": 1.0,
+   "outer_radius_mm": 80.0,
+   "ndof": 68859,
+   "hz": 448.9548753560947,
+   "minus_finest_cents": 0.56,
+   "minus_used_cents": -0.05
+  },
+  {
+   "instrument": "D",
+   "fingering": "OXXOOO",
+   "element_size_factor": 1.0,
+   "factor_meshed": 1.0,
+   "outer_radius_mm": 45.0,
+   "ndof": 63068,
+   "hz": 839.1193299626399,
+   "minus_finest_cents": 2.19,
+   "minus_used_cents": 0.29
+  },
+  {
+   "instrument": "D",
+   "fingering": "OXXOOO",
+   "element_size_factor": 1.0,
+   "factor_meshed": 1.0,
+   "outer_radius_mm": 80.0,
+   "ndof": 111661,
+   "hz": 838.8568976674114,
+   "minus_finest_cents": 1.64,
+   "minus_used_cents": -0.25
+  },
+  {
+   "instrument": "G",
+   "fingering": "OOOOOO",
+   "element_size_factor": 1.0,
+   "factor_meshed": 1.0,
+   "outer_radius_mm": 45.0,
+   "ndof": 56349,
+   "hz": 1246.354070293801,
+   "minus_finest_cents": 1.78,
+   "minus_used_cents": 0.56
+  },
+  {
+   "instrument": "G",
+   "fingering": "OOOOOO",
+   "element_size_factor": 1.0,
+   "factor_meshed": 1.0,
+   "outer_radius_mm": 80.0,
+   "ndof": 100252,
+   "hz": 1246.3124863964338,
+   "minus_finest_cents": 1.73,
+   "minus_used_cents": 0.5
+  }
+ ],
+ "extrapolation": [
+  {
+   "instrument": "D",
+   "fingering": "XXXXXX",
+   "order": 1.2,
+   "used_mesh_reads_high_by_cents": 1.5
+  },
+  {
+   "instrument": "D",
+   "fingering": "OXXOOO",
+   "order": 1.3,
+   "used_mesh_reads_high_by_cents": 4.4
+  },
+  {
+   "instrument": "G",
+   "fingering": "OOOOOO",
+   "order": 2.2,
+   "used_mesh_reads_high_by_cents": 2.0
+  }
+ ],
+ "elements": "mm at factor 1: 1.6 near holes, 3.0 in the bore, 16 outside",
+ "largest_used_minus_finest_cents": 1.8985307251238033,
+ "largest_change_with_outer_radius_cents": 0.56
+}

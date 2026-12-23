@@ -1,0 +1,24 @@
+{
+  "source": "Luan, Wang, Scavone & Li, J. Acoust. Soc. Am. 157(5), 3836 (2025); arXiv:2409.04853v2, Appendix A Table I and Fig. 13",
+  "units": "mm for lengths, Hz for frequencies",
+  "bore_x": [-10.6, 0, 17.4, 42.5, 57.3, 82.5, 98.2, 120.3, 163.9, 187.4, 232.0, 257.8, 330.4, 334.3, 334.3, 344.8],
+  "bore_radius": [7.2, 7.2, 7.2, 7.3, 7.3, 7.1, 7.1, 7.1, 7.0, 7.0, 6.8, 6.6, 5.8, 6.2, 5.8, 5.9],
+  "hole_x": [0, 74.4, 132.1, 150.5, 173.5, 200.1, 217.3, 242.5, 287.6, 299.0, 314.9],
+  "hole_radius": [4.7, 3.9, 4.4, 4.4, 4.4, 4.3, 4.5, 4.3, 4.4, 4.3, 4.4],
+  "hole_order": "embouchure, membrane, six finger holes from the mouth, back end-hole pair, two front end-holes",
+  "hole_height": 4.0,
+  "measurement_air": "not stated in the paper; 20 degC and 40 % relative humidity are the defaults of the authors' model",
+  "fingerings": ["XXXXXX", "XXXXXO", "XXXXOO", "XXXOOO", "XXOOOO", "XOOOOO", "OOOOOO"],
+  "notes": ["C5", "D5", "E5", "F5", "G5", "A5", "B5"],
+  "digitising": "Marker centroids in the embedded 4583 x 1667 px image of Fig. 13, middle panels; axis 400 Hz at px 1925 and 3300 Hz at px 3071, so 1 px = 2.53 Hz. Reading uncertainty about 1.5 Hz (5 cents at 550 Hz). Sealed f1 for D5, E5, F5 come from three overlapping markers separated by their common outline.",
+  "peaks_sealed": {
+    "f1": [552.6, 631.0, 699.9, 761.1, 855.6, 969.1, 1090.8],
+    "f2": [1113.6, 1262.9, 1394.5, 1513.4, 1695.6, 1913.2, 2143.5],
+    "f3": [1675.4, 1875.3, 2062.6, 2227.1, 2553.6, 2702.8, 3203.8]
+  },
+  "peaks_membrane": {
+    "f1": [543.9, 618.4, 683.3, 743.4, 835.5, 941.5, 1050.4],
+    "f2": [1093.4, 1237.6, 1371.7, 1485.6, 1675.4, 1895.5, 2113.2],
+    "f3": [1662.7, 1860.1, 2049.9, 2209.3, 2505.4, 2621.8, 2710.4]
+  }
+}

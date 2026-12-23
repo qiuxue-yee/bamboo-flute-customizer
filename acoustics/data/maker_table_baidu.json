@@ -1,0 +1,11 @@
+{
+  "source": "Baidu Zhidao question 2147258805980234028 (hobby makers' table, no author or measurement method given)",
+  "units": "mm, embouchure centre to centre",
+  "order": ["membrane", "h6", "h5", "h4", "h3", "h2", "h1", "back"],
+  "keys": {
+    "D": {"bore": 16, "x": [80, 155, 177, 205, 236, 256, 290, 341]},
+    "E": {"bore": 15, "x": [74, 142, 160, 185, 212.5, 230, 258, 300]},
+    "F": {"bore": 14, "x": [69, 130, 147.5, 171, 196, 213, 238, 280]},
+    "G": {"bore": 12.5, "x": [58, 116, 132.5, 153.5, 176, 191.5, 214.5, 251]}
+  }
+}

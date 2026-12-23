@@ -1,0 +1,79 @@
+{
+ "source": "Dickens, P. (2007) Flute acoustics: measurement, modelling and design, PhD thesis, UNSW, Figs. 4.5-4.7 ; https://unsworks.unsw.edu.au/server/api/core/bitstreams/a48b3773-a12c-4c46-881e-736958618fd8/content",
+ "what": "Measured outer length correction delta_cyl / b of open finger holes in a 15 mm bore PVC tube, against b / (a + t). Obtained by the author after subtracting the wall thickness, the matching volume (his eq. 2.34) and the inner correction (his eq. 2.39).",
+ "digitising": "Marker centres in the page rendered at 200 dpi; reading uncertainty about 0.002. The author states that the scatter is largest for the small holes.",
+ "bore_radius_mm": 7.5,
+ "sets": [
+  {
+   "t_mm": 1.0,
+   "b_mm": [
+    1.5,
+    2.25,
+    3.0,
+    3.75,
+    4.5,
+    5.25,
+    6.0,
+    6.75,
+    7.5
+   ],
+   "delta_over_b": [
+    0.714,
+    0.765,
+    0.609,
+    0.605,
+    0.569,
+    0.567,
+    0.523,
+    0.414,
+    0.374
+   ]
+  },
+  {
+   "t_mm": 2.5,
+   "b_mm": [
+    0.75,
+    1.5,
+    2.25,
+    3.0,
+    3.75,
+    4.5,
+    5.25,
+    6.0,
+    6.75,
+    7.5
+   ],
+   "delta_over_b": [
+    0.643,
+    0.533,
+    0.705,
+    0.525,
+    0.63,
+    0.589,
+    0.566,
+    0.528,
+    0.457,
+    0.425
+   ]
+  },
+  {
+   "t_mm": 5.0,
+   "b_mm": [
+    2.25,
+    4.5,
+    5.25,
+    6.0,
+    6.75,
+    7.5
+   ],
+   "delta_over_b": [
+    0.858,
+    0.666,
+    0.696,
+    0.635,
+    0.565,
+    0.526
+   ]
+  }
+ ]
+}

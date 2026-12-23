@@ -1,0 +1,1084 @@
+{
+ "D_to_G": {
+  "single_cut": {
+   "needed_mm": 99.2,
+   "room_between_mouth_and_membrane_mm": 69.5,
+   "room_between_hole1_and_back_hole_mm": 45.1,
+   "how": "length that must disappear for the lowest note, against the free tube that could be cut out"
+  },
+  "scale_axial": {
+   "cents": [
+    -75.5,
+    -91.3,
+    -103.5,
+    -105.7,
+    -121.2,
+    -133.8,
+    -164.0,
+    -151.1
+   ],
+   "after_retuning_to_5": [
+    0.0,
+    -15.8,
+    -28.0,
+    -30.3,
+    -45.7,
+    -58.3,
+    -88.5,
+    -75.6
+   ],
+   "how": "every distance along the tube times 0.7492; bore, holes and wall unchanged",
+   "h_x_mm": [
+    109.6,
+    131.0,
+    152.5,
+    178.5,
+    190.5,
+    218.8
+   ]
+  },
+  "scale_axial_tuned": {
+   "cents": [
+    -0.0,
+    -19.4,
+    -33.9,
+    -36.9,
+    -55.1,
+    -70.2,
+    -105.8,
+    -90.4
+   ],
+   "after_retuning_to_5": [
+    0.0,
+    -19.4,
+    -33.9,
+    -36.9,
+    -55.1,
+    -70.2,
+    -105.8,
+    -90.4
+   ],
+   "how": "every distance along the tube times 0.7107, chosen to tune the lowest note",
+   "h_x_mm": [
+    104.0,
+    124.3,
+    144.7,
+    169.3,
+    180.7,
+    207.5
+   ]
+  },
+  "scale_all": {
+   "cents": [
+    2.9,
+    9.1,
+    12.2,
+    15.0,
+    18.5,
+    23.5,
+    25.2,
+    26.7
+   ],
+   "after_retuning_to_5": [
+    0.0,
+    6.2,
+    9.3,
+    12.1,
+    15.6,
+    20.6,
+    22.3,
+    23.8
+   ],
+   "how": "every dimension of the tube times 0.7492; lips and membrane material unchanged",
+   "h_x_mm": [
+    109.6,
+    131.0,
+    152.5,
+    178.5,
+    190.5,
+    218.8
+   ]
+  },
+  "target": {
+   "cents": [
+    -1.2,
+    2.2,
+    1.8,
+    3.2,
+    2.4,
+    2.7,
+    5.5,
+    3.1
+   ],
+   "how": "the G design of this work",
+   "h_x_mm": [
+    107.6,
+    129.6,
+    151.7,
+    177.2,
+    192.2,
+    220.2
+   ]
+  },
+  "ratio": 0.7491535384383409,
+  "degrees": [
+   "5",
+   "6",
+   "7",
+   "1",
+   "2",
+   "3",
+   "4",
+   "#4"
+  ]
+ },
+ "similarity": {
+  "cents_departure_from_exact_transposition": {
+   "lossless": [
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "with wall losses": [
+    -2.56,
+    -2.39,
+    -2.24,
+    -2.18,
+    -2.04,
+    -1.91,
+    -1.85,
+    -1.8
+   ]
+  },
+  "degrees": [
+   "5",
+   "6",
+   "7",
+   "1",
+   "2",
+   "3",
+   "4",
+   "#4"
+  ],
+  "note": "embouchure hole open to the measuring plane, no player term"
+ },
+ "corrections": {
+  "C": {
+   "rows": [
+    {
+     "degree": "5",
+     "half_wave_mm": 444.5,
+     "first_open_x_mm": 390.1,
+     "missing_mm": 54.4
+    },
+    {
+     "degree": "6",
+     "half_wave_mm": 395.3,
+     "first_open_x_mm": 326.0,
+     "missing_mm": 69.3
+    },
+    {
+     "degree": "7",
+     "half_wave_mm": 352.3,
+     "first_open_x_mm": 287.1,
+     "missing_mm": 65.2
+    },
+    {
+     "degree": "1",
+     "half_wave_mm": 332.3,
+     "first_open_x_mm": 269.1,
+     "missing_mm": 63.2
+    },
+    {
+     "degree": "2",
+     "half_wave_mm": 296.1,
+     "first_open_x_mm": 230.2,
+     "missing_mm": 65.9
+    },
+    {
+     "degree": "3",
+     "half_wave_mm": 263.7,
+     "first_open_x_mm": 198.1,
+     "missing_mm": 65.6
+    },
+    {
+     "degree": "4",
+     "half_wave_mm": 248.7,
+     "first_open_x_mm": 166.0,
+     "missing_mm": 82.7
+    },
+    {
+     "degree": "#4",
+     "half_wave_mm": 235.0,
+     "first_open_x_mm": 166.0,
+     "missing_mm": 69.0
+    }
+   ],
+   "hole_te_mm": 9.33,
+   "hole_te_as_bore_mm": 34.3,
+   "mouth_player_as_bore_mm": 14.5,
+   "mouth_chimney_as_bore_mm": 21.9
+  },
+  "D": {
+   "rows": [
+    {
+     "degree": "5",
+     "half_wave_mm": 396.1,
+     "first_open_x_mm": 345.9,
+     "missing_mm": 50.2
+    },
+    {
+     "degree": "6",
+     "half_wave_mm": 352.2,
+     "first_open_x_mm": 292.0,
+     "missing_mm": 60.2
+    },
+    {
+     "degree": "7",
+     "half_wave_mm": 313.8,
+     "first_open_x_mm": 254.3,
+     "missing_mm": 59.5
+    },
+    {
+     "degree": "1",
+     "half_wave_mm": 296.0,
+     "first_open_x_mm": 238.3,
+     "missing_mm": 57.7
+    },
+    {
+     "degree": "2",
+     "half_wave_mm": 263.8,
+     "first_open_x_mm": 203.6,
+     "missing_mm": 60.2
+    },
+    {
+     "degree": "3",
+     "half_wave_mm": 234.9,
+     "first_open_x_mm": 174.9,
+     "missing_mm": 60.0
+    },
+    {
+     "degree": "4",
+     "half_wave_mm": 221.5,
+     "first_open_x_mm": 146.3,
+     "missing_mm": 75.2
+    },
+    {
+     "degree": "#4",
+     "half_wave_mm": 209.4,
+     "first_open_x_mm": 146.3,
+     "missing_mm": 63.1
+    }
+   ],
+   "hole_te_mm": 9.19,
+   "hole_te_as_bore_mm": 30.3,
+   "mouth_player_as_bore_mm": 13.9,
+   "mouth_chimney_as_bore_mm": 19.1
+  },
+  "E": {
+   "rows": [
+    {
+     "degree": "5",
+     "half_wave_mm": 352.8,
+     "first_open_x_mm": 307.3,
+     "missing_mm": 45.5
+    },
+    {
+     "degree": "6",
+     "half_wave_mm": 313.8,
+     "first_open_x_mm": 259.1,
+     "missing_mm": 54.7
+    },
+    {
+     "degree": "7",
+     "half_wave_mm": 279.6,
+     "first_open_x_mm": 225.4,
+     "missing_mm": 54.2
+    },
+    {
+     "degree": "1",
+     "half_wave_mm": 263.7,
+     "first_open_x_mm": 210.4,
+     "missing_mm": 53.3
+    },
+    {
+     "degree": "2",
+     "half_wave_mm": 235.0,
+     "first_open_x_mm": 179.8,
+     "missing_mm": 55.2
+    },
+    {
+     "degree": "3",
+     "half_wave_mm": 209.3,
+     "first_open_x_mm": 154.1,
+     "missing_mm": 55.2
+    },
+    {
+     "degree": "4",
+     "half_wave_mm": 197.3,
+     "first_open_x_mm": 128.7,
+     "missing_mm": 68.6
+    },
+    {
+     "degree": "#4",
+     "half_wave_mm": 186.5,
+     "first_open_x_mm": 128.7,
+     "missing_mm": 57.8
+    }
+   ],
+   "hole_te_mm": 9.0,
+   "hole_te_as_bore_mm": 27.0,
+   "mouth_player_as_bore_mm": 13.2,
+   "mouth_chimney_as_bore_mm": 16.5
+  },
+  "F": {
+   "rows": [
+    {
+     "degree": "5",
+     "half_wave_mm": 333.1,
+     "first_open_x_mm": 291.5,
+     "missing_mm": 41.6
+    },
+    {
+     "degree": "6",
+     "half_wave_mm": 296.3,
+     "first_open_x_mm": 246.5,
+     "missing_mm": 49.8
+    },
+    {
+     "degree": "7",
+     "half_wave_mm": 263.9,
+     "first_open_x_mm": 214.8,
+     "missing_mm": 49.1
+    },
+    {
+     "degree": "1",
+     "half_wave_mm": 248.9,
+     "first_open_x_mm": 199.8,
+     "missing_mm": 49.1
+    },
+    {
+     "degree": "2",
+     "half_wave_mm": 221.9,
+     "first_open_x_mm": 171.0,
+     "missing_mm": 50.9
+    },
+    {
+     "degree": "3",
+     "half_wave_mm": 197.7,
+     "first_open_x_mm": 146.7,
+     "missing_mm": 51.0
+    },
+    {
+     "degree": "4",
+     "half_wave_mm": 186.4,
+     "first_open_x_mm": 122.2,
+     "missing_mm": 64.2
+    },
+    {
+     "degree": "#4",
+     "half_wave_mm": 176.1,
+     "first_open_x_mm": 122.2,
+     "missing_mm": 53.9
+    }
+   ],
+   "hole_te_mm": 8.79,
+   "hole_te_as_bore_mm": 24.4,
+   "mouth_player_as_bore_mm": 11.9,
+   "mouth_chimney_as_bore_mm": 14.1
+  },
+  "G": {
+   "rows": [
+    {
+     "degree": "5",
+     "half_wave_mm": 296.7,
+     "first_open_x_mm": 260.2,
+     "missing_mm": 36.5
+    },
+    {
+     "degree": "6",
+     "half_wave_mm": 263.8,
+     "first_open_x_mm": 220.2,
+     "missing_mm": 43.6
+    },
+    {
+     "degree": "7",
+     "half_wave_mm": 235.1,
+     "first_open_x_mm": 192.2,
+     "missing_mm": 42.9
+    },
+    {
+     "degree": "1",
+     "half_wave_mm": 221.7,
+     "first_open_x_mm": 177.2,
+     "missing_mm": 44.5
+    },
+    {
+     "degree": "2",
+     "half_wave_mm": 197.6,
+     "first_open_x_mm": 151.7,
+     "missing_mm": 45.9
+    },
+    {
+     "degree": "3",
+     "half_wave_mm": 176.0,
+     "first_open_x_mm": 129.6,
+     "missing_mm": 46.4
+    },
+    {
+     "degree": "4",
+     "half_wave_mm": 165.9,
+     "first_open_x_mm": 107.6,
+     "missing_mm": 58.3
+    },
+    {
+     "degree": "#4",
+     "half_wave_mm": 156.8,
+     "first_open_x_mm": 107.6,
+     "missing_mm": 49.2
+    }
+   ],
+   "hole_te_mm": 8.29,
+   "hole_te_as_bore_mm": 21.1,
+   "mouth_player_as_bore_mm": 11.0,
+   "mouth_chimney_as_bore_mm": 11.4
+  }
+ },
+ "bore_exponent": {
+  "exponents": [
+   0.0,
+   0.125,
+   0.25,
+   0.375,
+   0.5,
+   0.625,
+   0.75,
+   0.875,
+   1.0,
+   1.125,
+   1.25,
+   1.375,
+   1.5
+  ],
+  "cents": [
+   [
+    -74.4,
+    -93.4,
+    -105.4,
+    -108.6,
+    -123.6,
+    -136.9,
+    -168.6,
+    -153.5
+   ],
+   [
+    -59.5,
+    -74.0,
+    -83.6,
+    -86.9,
+    -99.1,
+    -110.5,
+    -133.7,
+    -124.3
+   ],
+   [
+    -45.4,
+    -55.5,
+    -62.9,
+    -66.4,
+    -75.8,
+    -85.2,
+    -100.0,
+    -96.4
+   ],
+   [
+    -32.2,
+    -37.9,
+    -43.2,
+    -46.9,
+    -53.6,
+    -61.1,
+    -67.5,
+    -69.7
+   ],
+   [
+    -19.7,
+    -21.3,
+    -24.6,
+    -28.6,
+    -32.6,
+    -38.4,
+    -36.3,
+    -44.4
+   ],
+   [
+    -8.1,
+    -5.5,
+    -7.0,
+    -11.4,
+    -12.8,
+    -17.1,
+    -6.5,
+    -20.5
+   ],
+   [
+    2.9,
+    9.4,
+    9.5,
+    4.7,
+    5.7,
+    2.9,
+    21.7,
+    1.9
+   ],
+   [
+    13.1,
+    23.5,
+    24.9,
+    19.7,
+    22.9,
+    21.4,
+    48.3,
+    22.6
+   ],
+   [
+    22.6,
+    36.6,
+    39.3,
+    33.6,
+    38.9,
+    38.5,
+    73.2,
+    41.8
+   ],
+   [
+    31.4,
+    48.9,
+    52.7,
+    46.4,
+    53.6,
+    54.0,
+    96.2,
+    59.3
+   ],
+   [
+    39.7,
+    60.4,
+    65.1,
+    58.1,
+    67.0,
+    68.0,
+    117.4,
+    75.0
+   ],
+   [
+    47.3,
+    71.1,
+    76.4,
+    68.7,
+    79.0,
+    80.4,
+    136.5,
+    89.0
+   ],
+   [
+    54.4,
+    80.9,
+    86.8,
+    78.2,
+    89.8,
+    91.3,
+    153.7,
+    101.1
+   ]
+  ],
+  "mean": [
+   -120.6,
+   -96.5,
+   -73.4,
+   -51.5,
+   -30.7,
+   -11.1,
+   7.3,
+   24.6,
+   40.6,
+   55.3,
+   68.8,
+   81.1,
+   92.0
+  ],
+  "sd": [
+   29.4,
+   23.7,
+   18.2,
+   12.9,
+   8.2,
+   5.1,
+   6.1,
+   9.6,
+   13.5,
+   17.3,
+   20.8,
+   23.9,
+   26.6
+  ],
+  "best_even_scale_exponent": 0.62,
+  "zero_mean_exponent": 0.7,
+  "exponent_of_published_bores": 0.71,
+  "degrees": [
+   "5",
+   "6",
+   "7",
+   "1",
+   "2",
+   "3",
+   "4",
+   "#4"
+  ]
+ },
+ "bore_exponent_membrane_sealed": {
+  "exponents": [
+   0.0,
+   0.125,
+   0.25,
+   0.375,
+   0.5,
+   0.625,
+   0.75,
+   0.875,
+   1.0,
+   1.125,
+   1.25,
+   1.375,
+   1.5
+  ],
+  "cents": [
+   [
+    -69.7,
+    -87.9,
+    -98.8,
+    -101.3,
+    -115.3,
+    -127.9,
+    -160.6,
+    -144.0
+   ],
+   [
+    -53.9,
+    -67.0,
+    -74.9,
+    -77.2,
+    -87.7,
+    -97.4,
+    -121.5,
+    -110.2
+   ],
+   [
+    -38.7,
+    -46.9,
+    -51.9,
+    -54.1,
+    -60.9,
+    -67.8,
+    -83.2,
+    -77.3
+   ],
+   [
+    -24.4,
+    -27.6,
+    -29.8,
+    -31.8,
+    -34.9,
+    -39.1,
+    -45.6,
+    -45.1
+   ],
+   [
+    -10.7,
+    -9.1,
+    -8.6,
+    -10.5,
+    -9.9,
+    -11.2,
+    -8.8,
+    -13.7
+   ],
+   [
+    2.3,
+    8.7,
+    11.8,
+    10.0,
+    14.3,
+    15.7,
+    27.2,
+    16.7
+   ],
+   [
+    14.6,
+    25.8,
+    31.4,
+    29.6,
+    37.6,
+    41.8,
+    62.3,
+    46.3
+   ],
+   [
+    26.3,
+    42.1,
+    50.1,
+    48.4,
+    60.0,
+    66.9,
+    96.5,
+    75.0
+   ],
+   [
+    37.4,
+    57.8,
+    68.1,
+    66.4,
+    81.6,
+    91.2,
+    129.7,
+    102.8
+   ],
+   [
+    48.0,
+    72.8,
+    85.3,
+    83.5,
+    102.4,
+    114.5,
+    161.9,
+    129.6
+   ],
+   [
+    58.1,
+    87.2,
+    101.8,
+    99.9,
+    122.3,
+    136.9,
+    193.0,
+    155.5
+   ],
+   [
+    67.8,
+    101.1,
+    117.6,
+    115.7,
+    141.4,
+    158.4,
+    223.1,
+    180.5
+   ],
+   [
+    77.1,
+    114.4,
+    132.9,
+    130.7,
+    159.8,
+    179.0,
+    252.1,
+    204.5
+   ]
+  ],
+  "mean": [
+   -113.2,
+   -86.2,
+   -60.1,
+   -34.8,
+   -10.3,
+   13.4,
+   36.2,
+   58.2,
+   79.4,
+   99.8,
+   119.4,
+   138.2,
+   156.3
+  ],
+  "sd": [
+   28.0,
+   21.1,
+   14.2,
+   7.4,
+   1.6,
+   6.8,
+   13.5,
+   20.2,
+   26.8,
+   33.3,
+   39.6,
+   45.7,
+   51.5
+  ],
+  "best_even_scale_exponent": 0.5,
+  "zero_mean_exponent": 0.56,
+  "exponent_of_published_bores": 0.71,
+  "degrees": [
+   "5",
+   "6",
+   "7",
+   "1",
+   "2",
+   "3",
+   "4",
+   "#4"
+  ]
+ },
+ "positions": {
+  "this work": {
+   "h6": {
+    "alpha": 0.5283,
+    "beta_mm": 9.5,
+    "rms_mm": 0.47,
+    "exponent_of_frequency": -1.069
+   },
+   "h5": {
+    "alpha": 0.6198,
+    "beta_mm": 7.9,
+    "rms_mm": 0.65,
+    "exponent_of_frequency": -1.046
+   },
+   "h4": {
+    "alpha": 0.7112,
+    "beta_mm": 6.2,
+    "rms_mm": 0.68,
+    "exponent_of_frequency": -1.03
+   },
+   "h3": {
+    "alpha": 0.8333,
+    "beta_mm": 7.7,
+    "rms_mm": 0.66,
+    "exponent_of_frequency": -1.032
+   },
+   "h2": {
+    "alpha": 0.861,
+    "beta_mm": -0.6,
+    "rms_mm": 1.08,
+    "exponent_of_frequency": -0.992
+   },
+   "h1": {
+    "alpha": 0.9622,
+    "beta_mm": -7.1,
+    "rms_mm": 0.65,
+    "exponent_of_frequency": -0.973
+   },
+   "back": {
+    "alpha": 1.1775,
+    "beta_mm": 1.3,
+    "rms_mm": 0.89,
+    "exponent_of_frequency": -1.001
+   },
+   "bore_diameter_exponent": -0.663,
+   "positions_mm": {
+    "C": [
+     166.0,
+     198.1,
+     230.2,
+     269.1,
+     287.1,
+     326.0,
+     390.1
+    ],
+    "D": [
+     146.3,
+     174.9,
+     203.6,
+     238.3,
+     254.3,
+     292.0,
+     345.9
+    ],
+    "E": [
+     128.7,
+     154.1,
+     179.8,
+     210.4,
+     225.4,
+     259.1,
+     307.3
+    ],
+    "F": [
+     122.2,
+     146.7,
+     171.0,
+     199.8,
+     214.8,
+     246.5,
+     291.5
+    ],
+    "G": [
+     107.6,
+     129.6,
+     151.7,
+     177.2,
+     192.2,
+     220.2,
+     260.2
+    ]
+   }
+  },
+  "CN203480822U mid-range": {
+   "h6": {
+    "alpha": 0.54,
+    "beta_mm": 7.3,
+    "rms_mm": 0.66,
+    "exponent_of_frequency": -1.052
+   },
+   "h5": {
+    "alpha": 0.6139,
+    "beta_mm": 8.4,
+    "rms_mm": 0.75,
+    "exponent_of_frequency": -1.051
+   },
+   "h4": {
+    "alpha": 0.7041,
+    "beta_mm": 7.1,
+    "rms_mm": 0.52,
+    "exponent_of_frequency": -1.036
+   },
+   "h3": {
+    "alpha": 0.8347,
+    "beta_mm": 11.2,
+    "rms_mm": 0.4,
+    "exponent_of_frequency": -1.05
+   },
+   "h2": {
+    "alpha": 0.8763,
+    "beta_mm": 5.1,
+    "rms_mm": 0.52,
+    "exponent_of_frequency": -1.02
+   },
+   "h1": {
+    "alpha": 0.9968,
+    "beta_mm": 7.1,
+    "rms_mm": 0.7,
+    "exponent_of_frequency": -1.024
+   },
+   "back": {
+    "alpha": 1.1625,
+    "beta_mm": 4.5,
+    "rms_mm": 0.56,
+    "exponent_of_frequency": -1.013
+   },
+   "bore_diameter_exponent": -0.663,
+   "positions_mm": {
+    "C": [
+     172.0,
+     195.0,
+     227.0,
+     266.0,
+     286.0,
+     324.0,
+     381.5
+    ],
+    "D": [
+     152.0,
+     174.0,
+     200.0,
+     235.0,
+     253.0,
+     287.0,
+     338.0
+    ],
+    "E": [
+     134.0,
+     152.0,
+     178.0,
+     208.0,
+     225.0,
+     254.0,
+     302.0
+    ],
+    "F": [
+     128.0,
+     144.0,
+     168.0,
+     196.0,
+     213.0,
+     241.0,
+     284.0
+    ],
+    "G": [
+     112.0,
+     128.0,
+     149.0,
+     174.0,
+     189.0,
+     214.0,
+     253.0
+    ]
+   }
+  },
+  "half_wavelength_definition": "half_wave = 347 m/s / (2 f), f = frequency of degree 1 of the key, in mm"
+ },
+ "maker_ratios": {
+  "rule": [
+   0.84,
+   0.74,
+   0.69,
+   0.59,
+   0.51,
+   0.44
+  ],
+  "holes": [
+   "h1",
+   "h2",
+   "h3",
+   "h4",
+   "h5",
+   "h6"
+  ],
+  "designs": {
+   "C": [
+    0.836,
+    0.736,
+    0.69,
+    0.59,
+    0.508,
+    0.426
+   ],
+   "D": [
+    0.844,
+    0.735,
+    0.689,
+    0.589,
+    0.506,
+    0.423
+   ],
+   "E": [
+    0.843,
+    0.733,
+    0.685,
+    0.585,
+    0.501,
+    0.419
+   ],
+   "F": [
+    0.846,
+    0.737,
+    0.685,
+    0.587,
+    0.503,
+    0.419
+   ],
+   "G": [
+    0.846,
+    0.739,
+    0.681,
+    0.583,
+    0.498,
+    0.414
+   ]
+  },
+  "largest_difference": 0.026
+ }
+}

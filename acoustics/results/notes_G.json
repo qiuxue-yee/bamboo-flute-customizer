@@ -1,0 +1,982 @@
+{
+ "key": "G",
+ "a4_hz": 440.0,
+ "columns_note": "fingering is written from the mouth: hole 6 ... hole 1, X closed, O open",
+ "air": "30.3 - 7.7 x degC along the bore (x in m), saturated, 2.5 % CO2: a warmed-up flute in a room near 22 degC",
+ "notes": [
+  {
+   "degree": "5",
+   "note": "D5",
+   "octave": "first",
+   "fingering": "XXXXXX",
+   "target_hz": 587.33,
+   "model_hz": 586.94,
+   "cents": -1.2,
+   "resonances": [
+    {
+     "hz": 586.0,
+     "Q": 43.5,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1152.0,
+     "Q": 45.2,
+     "relative_admittance": 0.4267
+    },
+    {
+     "hz": 1754.0,
+     "Q": 49.0,
+     "relative_admittance": 0.2231
+    },
+    {
+     "hz": 2328.0,
+     "Q": 31.9,
+     "relative_admittance": 0.1445
+    },
+    {
+     "hz": 2734.0,
+     "Q": 2.7,
+     "relative_admittance": 0.0279
+    },
+    {
+     "hz": 3134.0,
+     "Q": 2.9,
+     "relative_admittance": 0.0222
+    },
+    {
+     "hz": 3624.0,
+     "Q": 17.8,
+     "relative_admittance": 0.0292
+    },
+    {
+     "hz": 4048.0,
+     "Q": 3.5,
+     "relative_admittance": 0.018
+    },
+    {
+     "hz": 4358.0,
+     "Q": 14.5,
+     "relative_admittance": 0.0217
+    },
+    {
+     "hz": 4886.0,
+     "Q": 19.5,
+     "relative_admittance": 0.0187
+    },
+    {
+     "hz": 5446.0,
+     "Q": 17.1,
+     "relative_admittance": 0.0153
+    }
+   ],
+   "fem3d_minus_matrix_cents": 3.7
+  },
+  {
+   "degree": "6",
+   "note": "E5",
+   "octave": "first",
+   "fingering": "XXXXXO",
+   "target_hz": 659.26,
+   "model_hz": 660.1,
+   "cents": 2.2,
+   "resonances": [
+    {
+     "hz": 660.0,
+     "Q": 44.9,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1294.0,
+     "Q": 43.2,
+     "relative_admittance": 0.3645
+    },
+    {
+     "hz": 1960.0,
+     "Q": 45.7,
+     "relative_admittance": 0.1983
+    },
+    {
+     "hz": 2470.0,
+     "Q": 17.3,
+     "relative_admittance": 0.0752
+    },
+    {
+     "hz": 3160.0,
+     "Q": 3.2,
+     "relative_admittance": 0.0205
+    },
+    {
+     "hz": 3624.0,
+     "Q": 18.6,
+     "relative_admittance": 0.0311
+    },
+    {
+     "hz": 4140.0,
+     "Q": 3.5,
+     "relative_admittance": 0.0175
+    },
+    {
+     "hz": 4354.0,
+     "Q": 8.5,
+     "relative_admittance": 0.0214
+    },
+    {
+     "hz": 4928.0,
+     "Q": 23.6,
+     "relative_admittance": 0.0199
+    },
+    {
+     "hz": 5548.0,
+     "Q": 15.5,
+     "relative_admittance": 0.0141
+    }
+   ],
+   "fem3d_minus_matrix_cents": -1.7
+  },
+  {
+   "degree": "7",
+   "note": "F#5",
+   "octave": "first",
+   "fingering": "XXXXOO",
+   "target_hz": 739.99,
+   "model_hz": 740.74,
+   "cents": 1.8,
+   "resonances": [
+    {
+     "hz": 740.0,
+     "Q": 44.0,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1460.0,
+     "Q": 41.2,
+     "relative_admittance": 0.3238
+    },
+    {
+     "hz": 2186.0,
+     "Q": 35.2,
+     "relative_admittance": 0.1663
+    },
+    {
+     "hz": 2570.0,
+     "Q": 12.7,
+     "relative_admittance": 0.045
+    },
+    {
+     "hz": 3274.0,
+     "Q": 2.4,
+     "relative_admittance": 0.0233
+    },
+    {
+     "hz": 3744.0,
+     "Q": 17.0,
+     "relative_admittance": 0.0278
+    },
+    {
+     "hz": 4102.0,
+     "Q": 4.0,
+     "relative_admittance": 0.0196
+    },
+    {
+     "hz": 4452.0,
+     "Q": 4.3,
+     "relative_admittance": 0.0197
+    },
+    {
+     "hz": 4932.0,
+     "Q": 21.6,
+     "relative_admittance": 0.02
+    },
+    {
+     "hz": 5588.0,
+     "Q": 16.9,
+     "relative_admittance": 0.0153
+    }
+   ],
+   "fem3d_minus_matrix_cents": -2.5
+  },
+  {
+   "degree": "1",
+   "note": "G5",
+   "octave": "first",
+   "fingering": "XXXOOO",
+   "target_hz": 783.99,
+   "model_hz": 785.43,
+   "cents": 3.2,
+   "resonances": [
+    {
+     "hz": 786.0,
+     "Q": 43.4,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1558.0,
+     "Q": 40.3,
+     "relative_admittance": 0.3114
+    },
+    {
+     "hz": 2306.0,
+     "Q": 26.6,
+     "relative_admittance": 0.138
+    },
+    {
+     "hz": 2598.0,
+     "Q": 4.6,
+     "relative_admittance": 0.0415
+    },
+    {
+     "hz": 3382.0,
+     "Q": 13.9,
+     "relative_admittance": 0.0251
+    },
+    {
+     "hz": 3790.0,
+     "Q": 13.7,
+     "relative_admittance": 0.0221
+    },
+    {
+     "hz": 4152.0,
+     "Q": 4.3,
+     "relative_admittance": 0.0216
+    },
+    {
+     "hz": 4450.0,
+     "Q": 4.4,
+     "relative_admittance": 0.0203
+    },
+    {
+     "hz": 5012.0,
+     "Q": 22.6,
+     "relative_admittance": 0.0207
+    }
+   ],
+   "fem3d_minus_matrix_cents": -3.0
+  },
+  {
+   "degree": "2",
+   "note": "A5",
+   "octave": "first",
+   "fingering": "XXOOOO",
+   "target_hz": 880.0,
+   "model_hz": 881.21,
+   "cents": 2.4,
+   "resonances": [
+    {
+     "hz": 882.0,
+     "Q": 41.4,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1764.0,
+     "Q": 38.4,
+     "relative_admittance": 0.2958
+    },
+    {
+     "hz": 2436.0,
+     "Q": 10.6,
+     "relative_admittance": 0.0732
+    },
+    {
+     "hz": 2582.0,
+     "Q": 6.2,
+     "relative_admittance": 0.0525
+    },
+    {
+     "hz": 3412.0,
+     "Q": 14.5,
+     "relative_admittance": 0.0239
+    },
+    {
+     "hz": 3824.0,
+     "Q": 13.8,
+     "relative_admittance": 0.0295
+    },
+    {
+     "hz": 4148.0,
+     "Q": 4.2,
+     "relative_admittance": 0.0223
+    },
+    {
+     "hz": 4526.0,
+     "Q": 4.4,
+     "relative_admittance": 0.0206
+    },
+    {
+     "hz": 5012.0,
+     "Q": 23.8,
+     "relative_admittance": 0.0233
+    }
+   ],
+   "fem3d_minus_matrix_cents": -2.8
+  },
+  {
+   "degree": "3",
+   "note": "B5",
+   "octave": "first",
+   "fingering": "XOOOOO",
+   "target_hz": 987.77,
+   "model_hz": 989.28,
+   "cents": 2.7,
+   "resonances": [
+    {
+     "hz": 990.0,
+     "Q": 38.6,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 2002.0,
+     "Q": 35.1,
+     "relative_admittance": 0.2986
+    },
+    {
+     "hz": 2494.0,
+     "Q": 4.2,
+     "relative_admittance": 0.0387
+    },
+    {
+     "hz": 2660.0,
+     "Q": 5.6,
+     "relative_admittance": 0.0438
+    },
+    {
+     "hz": 3458.0,
+     "Q": 13.7,
+     "relative_admittance": 0.0331
+    },
+    {
+     "hz": 3888.0,
+     "Q": 2.6,
+     "relative_admittance": 0.0239
+    },
+    {
+     "hz": 4226.0,
+     "Q": 2.8,
+     "relative_admittance": 0.0244
+    },
+    {
+     "hz": 4522.0,
+     "Q": 4.7,
+     "relative_admittance": 0.0261
+    },
+    {
+     "hz": 5116.0,
+     "Q": 16.5,
+     "relative_admittance": 0.0216
+    }
+   ],
+   "fem3d_minus_matrix_cents": -3.3
+  },
+  {
+   "degree": "4",
+   "note": "C6",
+   "octave": "first",
+   "fingering": "OXXOOO",
+   "target_hz": 1046.5,
+   "model_hz": 1049.86,
+   "cents": 5.5,
+   "resonances": [
+    {
+     "hz": 1050.0,
+     "Q": 36.7,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1698.0,
+     "Q": 38.2,
+     "relative_admittance": 0.1862
+    },
+    {
+     "hz": 2340.0,
+     "Q": 23.5,
+     "relative_admittance": 0.2076
+    },
+    {
+     "hz": 3438.0,
+     "Q": 16.7,
+     "relative_admittance": 0.0313
+    },
+    {
+     "hz": 3810.0,
+     "Q": 14.1,
+     "relative_admittance": 0.038
+    },
+    {
+     "hz": 4148.0,
+     "Q": 4.4,
+     "relative_admittance": 0.0313
+    },
+    {
+     "hz": 4486.0,
+     "Q": 4.2,
+     "relative_admittance": 0.027
+    },
+    {
+     "hz": 5082.0,
+     "Q": 23.4,
+     "relative_admittance": 0.03
+    }
+   ],
+   "fem3d_minus_matrix_cents": -6.9
+  },
+  {
+   "degree": "#4",
+   "note": "C#6",
+   "octave": "first",
+   "fingering": "OOOOOO",
+   "target_hz": 1108.73,
+   "model_hz": 1110.74,
+   "cents": 3.1,
+   "resonances": [
+    {
+     "hz": 1110.0,
+     "Q": 35.1,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 2214.0,
+     "Q": 26.7,
+     "relative_admittance": 0.2577
+    },
+    {
+     "hz": 2472.0,
+     "Q": 4.4,
+     "relative_admittance": 0.0613
+    },
+    {
+     "hz": 2744.0,
+     "Q": 2.6,
+     "relative_admittance": 0.0405
+    },
+    {
+     "hz": 3536.0,
+     "Q": 15.8,
+     "relative_admittance": 0.0358
+    },
+    {
+     "hz": 3892.0,
+     "Q": 6.9,
+     "relative_admittance": 0.0344
+    },
+    {
+     "hz": 4224.0,
+     "Q": 3.0,
+     "relative_admittance": 0.028
+    },
+    {
+     "hz": 4580.0,
+     "Q": 3.3,
+     "relative_admittance": 0.0278
+    },
+    {
+     "hz": 5158.0,
+     "Q": 18.9,
+     "relative_admittance": 0.027
+    }
+   ],
+   "fem3d_minus_matrix_cents": -3.8
+  },
+  {
+   "degree": "5'",
+   "note": "D6",
+   "octave": "second",
+   "fingering": "OXXXXX",
+   "target_hz": 1174.66,
+   "model_hz": 1168.18,
+   "cents": -9.6,
+   "resonances": [
+    {
+     "hz": 876.0,
+     "Q": 44.4,
+     "relative_admittance": 0.611
+    },
+    {
+     "hz": 1168.0,
+     "Q": 41.6,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1904.0,
+     "Q": 49.7,
+     "relative_admittance": 0.2167
+    },
+    {
+     "hz": 2354.0,
+     "Q": 25.8,
+     "relative_admittance": 0.2758
+    },
+    {
+     "hz": 3142.0,
+     "Q": 2.8,
+     "relative_admittance": 0.0412
+    },
+    {
+     "hz": 3692.0,
+     "Q": 18.9,
+     "relative_admittance": 0.0592
+    },
+    {
+     "hz": 4034.0,
+     "Q": 4.0,
+     "relative_admittance": 0.0393
+    },
+    {
+     "hz": 4396.0,
+     "Q": 4.2,
+     "relative_admittance": 0.0371
+    },
+    {
+     "hz": 4960.0,
+     "Q": 21.1,
+     "relative_admittance": 0.0344
+    },
+    {
+     "hz": 5446.0,
+     "Q": 16.7,
+     "relative_admittance": 0.0301
+    }
+   ]
+  },
+  {
+   "degree": "6'",
+   "note": "E6",
+   "octave": "second",
+   "fingering": "XXXXXO",
+   "target_hz": 1318.51,
+   "model_hz": 1292.76,
+   "cents": -34.1,
+   "resonances": [
+    {
+     "hz": 660.0,
+     "Q": 44.9,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1294.0,
+     "Q": 43.2,
+     "relative_admittance": 0.3645
+    },
+    {
+     "hz": 1960.0,
+     "Q": 45.7,
+     "relative_admittance": 0.1983
+    },
+    {
+     "hz": 2470.0,
+     "Q": 17.3,
+     "relative_admittance": 0.0752
+    },
+    {
+     "hz": 3160.0,
+     "Q": 3.2,
+     "relative_admittance": 0.0205
+    },
+    {
+     "hz": 3624.0,
+     "Q": 18.6,
+     "relative_admittance": 0.0311
+    },
+    {
+     "hz": 4140.0,
+     "Q": 3.5,
+     "relative_admittance": 0.0175
+    },
+    {
+     "hz": 4354.0,
+     "Q": 8.5,
+     "relative_admittance": 0.0214
+    },
+    {
+     "hz": 4928.0,
+     "Q": 23.6,
+     "relative_admittance": 0.0199
+    },
+    {
+     "hz": 5548.0,
+     "Q": 15.5,
+     "relative_admittance": 0.0141
+    }
+   ]
+  },
+  {
+   "degree": "7'",
+   "note": "F#6",
+   "octave": "second",
+   "fingering": "XXXXOO",
+   "target_hz": 1479.98,
+   "model_hz": 1459.21,
+   "cents": -24.5,
+   "resonances": [
+    {
+     "hz": 740.0,
+     "Q": 44.0,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1460.0,
+     "Q": 41.2,
+     "relative_admittance": 0.3238
+    },
+    {
+     "hz": 2186.0,
+     "Q": 35.2,
+     "relative_admittance": 0.1663
+    },
+    {
+     "hz": 2570.0,
+     "Q": 12.7,
+     "relative_admittance": 0.045
+    },
+    {
+     "hz": 3274.0,
+     "Q": 2.4,
+     "relative_admittance": 0.0233
+    },
+    {
+     "hz": 3744.0,
+     "Q": 17.0,
+     "relative_admittance": 0.0278
+    },
+    {
+     "hz": 4102.0,
+     "Q": 4.0,
+     "relative_admittance": 0.0196
+    },
+    {
+     "hz": 4452.0,
+     "Q": 4.3,
+     "relative_admittance": 0.0197
+    },
+    {
+     "hz": 4932.0,
+     "Q": 21.6,
+     "relative_admittance": 0.02
+    },
+    {
+     "hz": 5588.0,
+     "Q": 16.9,
+     "relative_admittance": 0.0153
+    }
+   ]
+  },
+  {
+   "degree": "1'",
+   "note": "G6",
+   "octave": "second",
+   "fingering": "XXXOOO",
+   "target_hz": 1567.98,
+   "model_hz": 1557.63,
+   "cents": -11.5,
+   "resonances": [
+    {
+     "hz": 786.0,
+     "Q": 43.4,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1558.0,
+     "Q": 40.3,
+     "relative_admittance": 0.3114
+    },
+    {
+     "hz": 2306.0,
+     "Q": 26.6,
+     "relative_admittance": 0.138
+    },
+    {
+     "hz": 2598.0,
+     "Q": 4.6,
+     "relative_admittance": 0.0415
+    },
+    {
+     "hz": 3382.0,
+     "Q": 13.9,
+     "relative_admittance": 0.0251
+    },
+    {
+     "hz": 3790.0,
+     "Q": 13.7,
+     "relative_admittance": 0.0221
+    },
+    {
+     "hz": 4152.0,
+     "Q": 4.3,
+     "relative_admittance": 0.0216
+    },
+    {
+     "hz": 4450.0,
+     "Q": 4.4,
+     "relative_admittance": 0.0203
+    },
+    {
+     "hz": 5012.0,
+     "Q": 22.6,
+     "relative_admittance": 0.0207
+    }
+   ]
+  },
+  {
+   "degree": "2'",
+   "note": "A6",
+   "octave": "second",
+   "fingering": "XXOOOO",
+   "target_hz": 1760.0,
+   "model_hz": 1764.36,
+   "cents": 4.3,
+   "resonances": [
+    {
+     "hz": 882.0,
+     "Q": 41.4,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 1764.0,
+     "Q": 38.4,
+     "relative_admittance": 0.2958
+    },
+    {
+     "hz": 2436.0,
+     "Q": 10.6,
+     "relative_admittance": 0.0732
+    },
+    {
+     "hz": 2582.0,
+     "Q": 6.2,
+     "relative_admittance": 0.0525
+    },
+    {
+     "hz": 3412.0,
+     "Q": 14.5,
+     "relative_admittance": 0.0239
+    },
+    {
+     "hz": 3824.0,
+     "Q": 13.8,
+     "relative_admittance": 0.0295
+    },
+    {
+     "hz": 4148.0,
+     "Q": 4.2,
+     "relative_admittance": 0.0223
+    },
+    {
+     "hz": 4526.0,
+     "Q": 4.4,
+     "relative_admittance": 0.0206
+    },
+    {
+     "hz": 5012.0,
+     "Q": 23.8,
+     "relative_admittance": 0.0233
+    }
+   ]
+  },
+  {
+   "degree": "3'",
+   "note": "B6",
+   "octave": "second",
+   "fingering": "XOOOOO",
+   "target_hz": 1975.53,
+   "model_hz": 2001.22,
+   "cents": 22.4,
+   "resonances": [
+    {
+     "hz": 990.0,
+     "Q": 38.6,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 2002.0,
+     "Q": 35.1,
+     "relative_admittance": 0.2986
+    },
+    {
+     "hz": 2494.0,
+     "Q": 4.2,
+     "relative_admittance": 0.0387
+    },
+    {
+     "hz": 2660.0,
+     "Q": 5.6,
+     "relative_admittance": 0.0438
+    },
+    {
+     "hz": 3458.0,
+     "Q": 13.7,
+     "relative_admittance": 0.0331
+    },
+    {
+     "hz": 3888.0,
+     "Q": 2.6,
+     "relative_admittance": 0.0239
+    },
+    {
+     "hz": 4226.0,
+     "Q": 2.8,
+     "relative_admittance": 0.0244
+    },
+    {
+     "hz": 4522.0,
+     "Q": 4.7,
+     "relative_admittance": 0.0261
+    },
+    {
+     "hz": 5116.0,
+     "Q": 16.5,
+     "relative_admittance": 0.0216
+    }
+   ]
+  },
+  {
+   "degree": "#4'",
+   "note": "C#7",
+   "octave": "second",
+   "fingering": "OOOOOO",
+   "target_hz": 2217.46,
+   "model_hz": 2210.59,
+   "cents": -5.4,
+   "resonances": [
+    {
+     "hz": 1110.0,
+     "Q": 35.1,
+     "relative_admittance": 1.0
+    },
+    {
+     "hz": 2214.0,
+     "Q": 26.7,
+     "relative_admittance": 0.2577
+    },
+    {
+     "hz": 2472.0,
+     "Q": 4.4,
+     "relative_admittance": 0.0613
+    },
+    {
+     "hz": 2744.0,
+     "Q": 2.6,
+     "relative_admittance": 0.0405
+    },
+    {
+     "hz": 3536.0,
+     "Q": 15.8,
+     "relative_admittance": 0.0358
+    },
+    {
+     "hz": 3892.0,
+     "Q": 6.9,
+     "relative_admittance": 0.0344
+    },
+    {
+     "hz": 4224.0,
+     "Q": 3.0,
+     "relative_admittance": 0.028
+    },
+    {
+     "hz": 4580.0,
+     "Q": 3.3,
+     "relative_admittance": 0.0278
+    },
+    {
+     "hz": 5158.0,
+     "Q": 18.9,
+     "relative_admittance": 0.027
+    }
+   ]
+  }
+ ],
+ "first_octave_degrees": [
+  "5",
+  "6",
+  "7",
+  "1",
+  "2",
+  "3",
+  "4",
+  "#4"
+ ],
+ "same_flute_with_membrane_hole_taped_cents": [
+  20.7,
+  32.0,
+  41.2,
+  48.2,
+  59.1,
+  70.9,
+  72.6,
+  79.7
+ ],
+ "tuning_joint_opening_mm_to_cents": {
+  "0": [
+   23.3,
+   29.5,
+   32.2,
+   35.2,
+   37.6,
+   41.1,
+   42.4,
+   44.7
+  ],
+  "2": [
+   11.0,
+   15.8,
+   16.9,
+   19.1,
+   19.9,
+   21.7,
+   23.9,
+   23.8
+  ],
+  "4": [
+   -1.2,
+   2.2,
+   1.8,
+   3.2,
+   2.4,
+   2.7,
+   5.5,
+   3.1
+  ],
+  "6": [
+   -13.3,
+   -11.3,
+   -13.2,
+   -12.6,
+   -14.9,
+   -16.2,
+   -12.7,
+   -17.2
+  ],
+  "8": [
+   -25.2,
+   -24.6,
+   -28.0,
+   -28.2,
+   -32.0,
+   -34.8,
+   -30.7,
+   -37.4
+  ],
+  "10": [
+   -37.1,
+   -37.8,
+   -42.7,
+   -43.6,
+   -48.9,
+   -53.2,
+   -48.7,
+   -57.3
+  ],
+  "12": [
+   -48.9,
+   -51.0,
+   -57.2,
+   -58.8,
+   -65.6,
+   -71.4,
+   -66.4,
+   -77.0
+  ]
+ },
+ "half_hole_4": {
+  "fingering": "hole 6 half covered, others open",
+  "cents": 44.4
+ }
+}
