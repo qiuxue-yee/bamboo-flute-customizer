@@ -1,49 +1,72 @@
-# Bamboo Flute Customizer · 竹笛定制工具
+# Dizi
 
-Explore a bamboo flute in 3D, try a pattern or upload your own image, and
-export the result. The interface is available in English and Chinese.
+Chinese bamboo flutes in five keys, designed with an acoustic model and ready to 3D-print.
 
-**[Open Dizi Studio →](https://qiuxue-yee.github.io/bamboo-flute-customizer/)**
+[**Open the page**](https://qiuxue-yee.github.io/bamboo-flute-customizer/) · [Paper (PDF)](paper/paper.pdf) · [Print guide](models/PRINTING.md) · [中文说明](README.zh.md)
 
-![Dizi Studio with a bamboo-leaf pattern on the model](docs/workbench-preview.png)
+![The five flutes, from C (680 mm) to G (480 mm)](models/renders/dizi-all-keys.jpg)
 
-## What you can do
+## What it is
 
-- Rotate and zoom the 3D model, or switch to a close-up view.
-- Choose from four patterns or upload a PNG, JPEG, or WebP image (up to 5 MB).
-- Adjust the image position and undo or redo changes.
-- Export the customized part as GLB or STL, or download a ZIP with all three parts.
+A dizi is a transverse bamboo flute that plays one major scale easily, so players own several. This repository holds designs in C, D, E, F and G:
 
-Your image stays in the browser and is not uploaded. It is cleared when the page
-is reloaded.
+- hole positions and sizes computed with an acoustic model,
+- printable parts made from them, in STL and 3MF: [C](https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-C.zip), [D](https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-D.zip), [E](https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-E.zip), [F](https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-F.zip), [G](https://github.com/qiuxue-yee/bamboo-flute-customizer/releases/download/models-v1/dizi-G.zip),
+- a paper on one question: why does a D flute that is shortened to G not play in tune in G?
+- a page where you can turn the flutes, see the fingerings and hear each note. The sound is synthesised from the computed resonances.
 
-## Export and model notes
+## How it works
 
-GLB keeps the model's appearance and uses metres. STL contains geometry only;
-its numeric coordinates are in millimetres, so select millimetres when opening
-it in other software. Physical assembly, printing, and tuning have not yet been
-tested. See the [model report](docs/model-report.md) for details.
+1. **Pitch.** A transmission-matrix model follows the sound wave through bore, holes, membrane and mouth and gives the pitch of each fingering. A separate three-dimensional finite-element calculation checks it. ([acoustics](acoustics/README.md))
+2. **Design.** An optimiser moves and sizes the holes until the first octave is in tune and the fingers can reach.
+3. **Shape.** A generator builds the bamboo, joints, plug and engraving round those holes. The finished meshes are measured and put back into the model. ([models](models/README.md))
 
-## 中文说明
+## Results
 
-在三维视图中查看竹笛，选择预设图案或上传自己的图片，调整位置后导出模型。
-界面支持中英文；图片仅在浏览器中使用，刷新后不会保存。
+All values are computed. 100 cents are one semitone.
 
-GLB 保留模型外观，使用米；STL 仅包含几何形状，数值按毫米解释。实体装配、
-打印效果和音准尚未实测。
+| Question | Answer | Source |
+|---|---|---|
+| Is the first octave in tune? | Within 5.5 cents in all five keys; with the 3-D calculation and its mesh error, the worst note is about 9 cents flat | [notes_*.json](acoustics/results), [checks](acoustics/README.md#checks) |
+| And the second? | Not everywhere: from 34 cents flat to 22 sharp | [notes_*.json](acoustics/results) |
+| Do two methods agree? | Matrix model and 3-D elements differ by −8.6 to +3.8 cents over 47 fingerings | [fem3d_check.json](acoustics/results/fem3d_check.json) |
+| What if a D flute is shortened to G? | Its notes come out 76 to 164 cents flat. The bore has to become narrower too, roughly as frequency to the power −0.6 to −0.7 | [scaling.json](acoustics/results/scaling.json), [paper](paper/paper.pdf) |
+| Does the printable shape keep the pitch? | It moves by 1.0 to 2.5 cents in the first octave | [models](models/README.md#pitch-of-the-finished-shape) |
+| Does it fit a printer? | Tallest part 218 mm; every part sliced for 220 × 220 × 250 mm | [slicing.json](models/results/slicing.json) |
 
-## Run locally
+## Limits
 
-Use Node.js 22.12+ on the 22.x release line, Node.js 24, or Node.js 26+:
+- Against the one dizi for which I found both dimensions and measured resonances, the model is 62 and 68 cents low on average for the first two resonances. The error is nearly the same for every note, with a scatter of 8 and 5 cents. [The cause is only partly known.](acoustics/README.md#where-the-offset-against-the-measured-bangdi-comes-from) The steps between notes are more certain than the pitch of the whole flute, which the tuning slide can move.
+- The effect of the player's mouth comes from published data for the Western flute. Lips and breath alone shift the pitch by about 26 cents (one standard deviation).
+- The model gives pitch. It does not say how easily a note starts, or how the membrane colours the sound.
+
+## Run it
+
+The page needs [Node.js](https://nodejs.org) 22 or newer:
 
 ```sh
 npm ci
-npm start
+npm run dev            # http://127.0.0.1:18173
+npm test               # data, fingerings, sound: a few seconds
+npm run test:browser   # builds the page and tests it in a browser: about a minute
 ```
 
-Open <http://127.0.0.1:9999>. For development and model checks, see
-[Developer notes](docs/development.md).
+On Windows the browser tests use Microsoft Edge. Elsewhere run `npx playwright install chromium` first. The Python commands for the model and the shapes are in [acoustics](acoustics/README.md#run-it) and [models](models/README.md#build-it).
 
-## License
+After a change in `acoustics/results`, run `acoustics/.venv/Scripts/python site/build_data.py`; it collects the numbers and pressure curves for the page.
 
-[MIT](LICENSE)
+## Folders
+
+| Folder | Content |
+|---|---|
+| [`acoustics`](acoustics) | Acoustic model, sources, results, figures |
+| [`models`](models) | Shape generator, display models, pictures, print guide |
+| [`paper`](paper) | *Intonation and Geometric Scaling in the Chinese Transverse Flute (Dizi)*, LaTeX and PDF |
+| [`site`](site) | The web page: HTML, CSS and plain JavaScript with three.js |
+| [`tests`](tests) | Tests of the page |
+
+An earlier version of this repository was a tool for putting patterns on a flute model. It is in the Git history.
+
+## Licence
+
+Code and models: [MIT](LICENSE). Text of the paper: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The characters engraved on the flutes come from Ma Shan Zheng, the page is set in EB Garamond and Noto Serif SC; all three are under the [SIL Open Font License](site/public/fonts-licence.txt).
