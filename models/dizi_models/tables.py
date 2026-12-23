@@ -6,13 +6,20 @@ MARK = ("<!-- {}: made by dizi_models tables -->", "<!-- end {} -->")
 
 
 def notes(key): return json.loads((ACOUSTICS / "results" / f"notes_{key}.json").read_text(encoding="utf8"))
+
+
+def spelled(key, degree, name):
+    """The note under the name it has in this key: G#5 in D, where the results write Ab5."""
+    tone = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11); pitch = lambda n: (tone[n[0]] + n.count("#") - n[1:].count("b")) % 12
+    letter = "CDEFGAB"["CDEFGAB".index(key) + int(degree.strip("#'")) - 1 - 7]
+    return next(letter + s + name[-1] for s in ("", "#", "b") if pitch(letter + s) == pitch(name))
 def built(key): return json.loads((ROOT / "results" / f"asbuilt_{key}.json").read_text())
 
 
 def tuning_rows(key):
     N = notes(key)["notes"]; B = built(key)["cents"]["as built, spacer ring fitted"]; first = [n for n in N if n["octave"] == "first"]
     add = B["change_first"] + B["change_second"]
-    return [dict(degree=n["degree"], note=n["note"], fingering=n["fingering"].replace("X", "●").replace("O", "○"), hz=n["target_hz"], cents=round(n["cents"] + d)) for n, d in zip(N, add)]
+    return [dict(degree=n["degree"], note=spelled(key, n["degree"], n["note"]), fingering=n["fingering"].replace("X", "●").replace("O", "○"), hz=n["target_hz"], cents=round(n["cents"] + d)) for n, d in zip(N, add)]
 
 
 def tuning(lang):

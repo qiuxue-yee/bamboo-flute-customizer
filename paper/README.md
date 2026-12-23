@@ -29,3 +29,7 @@ latexmk
 ```
 
 The tests take a few seconds. They fail if `numbers.tex`, the figures or the PDF do not belong to the current results, if a result is typed into the text by hand, or if a printed equation or constant differs from the code.
+
+## Licence
+
+Text and figures of the paper: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code in this folder: [MIT](../LICENSE).
