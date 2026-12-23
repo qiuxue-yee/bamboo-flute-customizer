@@ -1,28 +1,12 @@
 import { defineConfig } from '@playwright/test';
-import { existsSync } from 'node:fs';
 
-const localChrome = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
-  || (process.platform === 'win32' && existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe')
-    ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined);
-
+// Edge on Windows, the Chromium of Playwright elsewhere. The built site runs at its public path.
 export default defineConfig({
-  testDir: './tests/e2e',
-  timeout: 60000,
-  workers: 1,
-  reporter: 'list',
+  testDir: 'tests', testMatch: 'browser.spec.js', timeout: 60_000, expect: { timeout: 10_000 }, fullyParallel: true, workers: process.env.CI ? 2 : 4, reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4173',
-    headless: true,
-    acceptDownloads: true,
-    launchOptions: {
-      ...(localChrome ? { executablePath: localChrome } : {}),
-      args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
-    },
+    baseURL: 'http://127.0.0.1:18174/bamboo-flute-customizer/', viewport: { width: 1280, height: 850 },
+    channel: process.platform === 'win32' ? 'msedge' : undefined,
+    launchOptions: { args: ['--mute-audio', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }
   },
-  webServer: {
-    command: 'npm run dev -- --port 4173 --strictPort',
-    url: 'http://127.0.0.1:4173',
-    reuseExistingServer: !process.env.CI,
-    timeout: 30000,
-  },
+  webServer: { command: 'node tests/serve.js', url: 'http://127.0.0.1:18174/bamboo-flute-customizer/', reuseExistingServer: false }
 });

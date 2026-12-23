@@ -1,4 +1,4 @@
-name: Test and publish Dizi Studio
+name: Test and publish the page
 
 on:
   push:
@@ -27,9 +27,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
-      - run: npm run test:e2e
-      - run: npm run build
-      - run: npx playwright test -c playwright.production.config.js
+      # Builds dist/ and tests it at its public path; the same dist/ is published below.
+      - run: npm run test:browser
       - name: Configure Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/configure-pages@v6
