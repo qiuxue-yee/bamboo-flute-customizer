@@ -3,7 +3,7 @@
     pip install pillow fonttools brotli
     python site/build_assets.py pictures
     python site/build_assets.py social
-    python site/build_assets.py fonts <EBGaramond latin.woff2> <EBGaramond italic.woff2> <NotoSerifSC-VF.ttf>
+    python site/build_assets.py fonts <EBGaramond latin.woff2> <EBGaramond italic.woff2> <NotoSerifSC-VF.ttf> <EBGaramond-Regular.otf>
 
 The Chinese font holds only the characters used on the pages. Run "fonts" again after a change of text;
 tests/unit.test.js fails if a character is missing.
@@ -90,7 +90,7 @@ def han(*files):
     return "".join(sorted(set(re.findall(r"[\u2e80-\u9fff\uff00-\uffef\u3000-\u303f\u266f]", text))))
 
 
-def fonts(roman, italic, noto):
+def fonts(roman, italic, noto, greek):
     from fontTools.subset import Options, Subsetter
     from fontTools.ttLib import TTFont
     from fontTools.varLib.instancer import instantiateVariableFont
@@ -105,7 +105,7 @@ def fonts(roman, italic, noto):
         s = Subsetter(o)
         s.populate(unicodes=[ord(c) for c in text] if text else list(f.getBestCmap()))
         s.subset(f)
-        for sign in filter(None, (f.getBestCmap().get(c) for c in (0x266d, 0x266f))):   # signs as narrow as Latin letters
+        for sign in () if "glyf" not in f else filter(None, (f.getBestCmap().get(c) for c in (0x266d, 0x266f))):   # signs as narrow as Latin letters
             g, side = f["glyf"][sign], 40
             f["glyf"][sign].coordinates.translate((side - g.xMin, 0)) if hasattr(g, "coordinates") else None
             g.recalcBounds(f["glyf"])
@@ -115,6 +115,7 @@ def fonts(roman, italic, noto):
 
     make(roman, "eb-garamond.woff2")
     make(italic, "eb-garamond-italic.woff2")
+    make(greek, "eb-garamond-greek.woff2", "ΓΔλ")
     text = dict(en=han("index.html"), zh=han("zh/index.html", "src/text.js"))
     for page, characters in text.items():
         make(noto, f"noto-serif-sc-{page}.woff2", characters + "\u266d\u266f")

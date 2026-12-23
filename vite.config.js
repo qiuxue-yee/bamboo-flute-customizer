@@ -6,7 +6,9 @@ import { defineConfig } from 'vite';
 const FILES = {
   'paper.pdf': 'paper/paper.pdf',
   'tuning-table.pdf': 'models/tuning-table.pdf',
-  ...Object.fromEntries([...'CDEFG'].map(k => [`models/dizi_${k}.glb`, `models/display/dizi_${k}.glb`]))
+  'manifold-licence.txt': 'node_modules/manifold-3d/LICENSE',
+  ...Object.fromEntries([...'CDEFG'].map(k => [`models/dizi_${k}.glb`, `models/display/dizi_${k}.glb`])),
+  ...Object.fromEntries([...'CDEFG'].flatMap(k => [`engraving_${k}.json`, `head_${k}.bin`]).map(f => [`models/${f}`, `models/display/${f}`]))
 };
 
 const files = {

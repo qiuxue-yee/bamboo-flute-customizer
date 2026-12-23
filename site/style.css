@@ -1,5 +1,6 @@
 @font-face { font-family: Text; src: url(fonts/eb-garamond.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Text; src: url(fonts/eb-garamond-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: Text; src: url(fonts/eb-garamond-greek.woff2) format("woff2"); font-display: swap; unicode-range: U+0370-03FF; }
 @font-face { font-family: Han; src: url(fonts/noto-serif-sc-en.woff2) format("woff2"); font-display: swap; unicode-range: U+266D-266F, U+2E80-9FFF, U+FF00-FFEF; }
 @font-face { font-family: HanPage; src: url(fonts/noto-serif-sc-zh.woff2) format("woff2"); font-display: swap; unicode-range: U+266D-266F, U+2E80-9FFF, U+FF00-FFEF; }
 
@@ -106,6 +107,56 @@ svg text { font-family: inherit; font-size: 16px; fill: var(--ink); font-variant
 svg .grey { fill: var(--grey); }
 svg .red { fill: var(--red); }
 
+/* ---------- text of the acoustics */
+.finding.wide .text > div, .finding.wide .text > ul, .finding.wide .text > ol, .finding.wide .text > .caption, .finding.wide .text > .scroll { grid-column: 2; }
+.finding .text p.eq { display: flex; align-items: center; gap: 1.5em; max-width: 36em; margin: 1.1em 0; }
+.eq img { max-width: calc(100% - 3.2em); height: auto; }
+.eq span { margin-left: auto; }
+.scroll { overflow-x: auto; }
+#dimensions tr > :first-child { position: sticky; left: 0; background: #fff; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; line-height: 1.4; border-block: 1.25px solid var(--ink); }
+caption, .caption { text-align: left; font-size: 0.82rem; color: var(--grey); padding-bottom: 0.6rem; }
+caption { caption-side: top; }
+b { font-weight: 400; color: var(--ink); }
+th { font-weight: 400; text-align: left; }
+th, td { padding: 0.28rem 1.2rem 0.28rem 0; vertical-align: baseline; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { border-bottom: 1px solid var(--ink); }
+#parts { margin-top: 1.8rem; border-block: 0; }
+#parts thead th { border-top: 1.25px solid var(--ink); }
+#parts tbody tr:last-child > * { border-bottom: 1.25px solid var(--ink); }
+#parts th { white-space: nowrap; }
+#dimensions { font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.finding ul, .finding ol { margin: 0; padding-left: 1.2em; max-width: 36em; }
+.finding li + li { margin-top: 0.45em; }
+.finding .refs { max-width: 48em; }
+sub, sup { font-size: 0.72em; line-height: 0; }
+
+/* ---------- the customizer */
+.studio { margin-top: clamp(96px, 15vh, 176px); }
+.studio > h2 { font-size: clamp(40px, 3.6vw, 60px); letter-spacing: -0.01em; }
+.intro { max-width: 36em; margin-top: 1.2rem; }
+#close { display: none; left: calc(50% - 50vw); width: 100vw; height: clamp(150px, 25vw, 430px); margin-top: 1rem; --px: calc(clamp(150px, 25vw, 430px) / 50); }
+.three #close { display: block; }
+#close .turning { overflow: hidden; }
+#close .shadow { left: var(--from, 0); width: 120%; top: calc(25 * var(--px)); height: calc(11 * var(--px)); filter: blur(calc(4.5 * var(--px))); }
+.drawings { flex-wrap: wrap; gap: 0 0.9em; margin: 1.4rem 0 0; }
+.drawings [role=radio] { min-width: 0; }
+.bench { display: grid; grid-template-columns: 7fr 4fr; column-gap: clamp(32px, 6vw, 104px); margin-top: 1.4rem; align-items: start; }
+#flat { display: block; width: 100%; max-height: 640px; border: 1px solid var(--line); }
+#flat.moves { cursor: grab; touch-action: none; }
+#flat.moves:active { cursor: grabbing; }
+.tools p { margin-bottom: 0.7rem; }
+.tools input[type=range] { display: block; width: 100%; height: 28px; margin: 0; accent-color: var(--red); }
+.tools input[type=checkbox] { width: 1em; height: 1em; margin: 0 0.35em 0 0; accent-color: var(--red); vertical-align: -0.08em; }
+.tools output { float: right; color: var(--grey); }
+.links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4em; }
+.links.get { flex-direction: column; align-items: start; margin-top: 1.4rem; }
+.links button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0.15em 0; text-align: left; text-decoration: underline 1px var(--red); text-underline-offset: 0.18em; cursor: pointer; }
+.links button:disabled { color: var(--grey); text-decoration-color: var(--line); cursor: default; }
+@media (hover: hover) { .links button:enabled:hover { color: var(--red); } }
+html:not(.three) #glb { display: none; }
+
 /* ---------- files */
 .picture { margin: clamp(32px, 6vh, 64px) calc(50% - 50vw) 0; }
 .picture img { display: block; width: 100%; height: auto; }
@@ -120,6 +171,7 @@ footer { margin-block: clamp(64px, 12vh, 128px) 48px; padding-top: 20px; border-
 footer p { max-width: 60em; }
 
 @media (max-width: 1150px) {
+  .finding.data .text > .caption, .finding.data .text > .scroll { grid-column: 1 / -1; }
   .chart { margin-left: -0.2rem; }
   .chart [role=radio] { padding-inline: 0.2rem; }
 }
@@ -136,7 +188,8 @@ footer p { max-width: 60em; }
   .language { position: absolute; left: 0; top: 14px; }
   header { padding-top: 60px; }
   .instrument { position: absolute; margin: 0; top: 18px; right: calc(-12.6 * var(--mm) + var(--stand) * 0); width: var(--stand); height: calc(699 * var(--mm)); }
-  .stage { left: 0; transform-origin: 0 0; transform: translateX(var(--stand)) rotate(90deg); }
+  #stage { left: 0; transform-origin: 0 0; transform: translateX(var(--stand)) rotate(90deg); }
+  #close { height: clamp(150px, 34vw, 280px); --px: calc(clamp(150px, 34vw, 280px) / 50); }
   .measure { display: none; }
   .keys, .play { display: block; margin-top: 30px; }
   .play .about { margin-top: 1rem; }
@@ -149,9 +202,16 @@ footer p { max-width: 60em; }
   .chart .holes { grid-auto-flow: column; justify-content: start; padding: 0; gap: 4px; }
   .chart .hz { display: none; }
   .finding, .finding.wide .text { display: block; }
+  .finding.wide .text p.caption { margin-top: 0; }
+  .bench { display: block; }
+  .tools { margin-top: 1.6rem; }
+  .links button { min-height: 44px; }
+  .refs { overflow-wrap: anywhere; }
   .finding figure { margin-top: 1.8rem; }
   .row { justify-content: space-between; margin-inline: -0.45em -0.1em; }
   .row [role=radio] { flex: 1; min-width: 0; min-height: 44px; }
+  .drawings { justify-content: start; margin-inline: 0; font-size: 1.2rem; }
+  .drawings [role=radio] { flex: none; }
   .play .about p { max-width: 34em; }
   dl { display: block; }
   dd + dt { margin-top: 1.6rem; }

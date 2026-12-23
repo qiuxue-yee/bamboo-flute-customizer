@@ -26,7 +26,7 @@
     <header>
       <h1 id="title">笛子</h1>
       <a class="language" href="../" hreflang="en" lang="en">English</a>
-      <p class="lead">中国的竹笛，五个调。孔开在哪里由声学模型算出，零件可以直接 3D 打印。</p>
+      <p class="lead">中国的竹笛，五个调。孔开在哪里由声学模型算出，零件可以 3D 打印，还能刻上自己的图案。</p>
     </header>
 
     <div class="instrument">
@@ -56,32 +56,74 @@
   </section>
   <noscript><p>笛子、声音和图表需要 JavaScript。下面的论文和文件不需要。</p></noscript>
 
+  <section class="studio" id="studio" aria-labelledby="engraving">
+    <h2 id="engraving">刻上自己的图案</h2>
+    <p class="intro">笛头可以刻图案。它在笛塞后面，不属于振动的空气柱，所以在模型里不影响音高。选一种图案，或者用自己的图片。</p>
+    <div class="stage" id="close" title="拖动可以转动笛子"><div class="turning"><div class="shadow"></div></div></div>
+    <div class="row drawings" id="drawings" role="radiogroup" aria-labelledby="engraving"></div>
+    <div class="bench">
+      <figure><canvas id="flat" width="10" height="10" role="img" aria-label="展开的表面上的图案"></canvas><figcaption id="flat-text"></figcaption></figure>
+      <div class="tools">
+        <input type="file" id="picture" accept="image/*" hidden>
+        <div id="own" hidden>
+          <p><label for="size">大小</label> <output id="size-value" for="size"></output><input type="range" id="size" min="8" max="150" step="1"></p>
+          <p><label for="level">深浅</label><input type="range" id="level" min="0.05" max="0.95" step="0.01"></p>
+          <p><label><input type="checkbox" id="invert"> 刻浅色的部分</label></p>
+          <p><label><input type="checkbox" id="colour"> 显示彩色（只在屏幕上）</label></p>
+          <p class="links"><button type="button" id="turn">转 90°</button> <button type="button" id="replace">换一张图片</button></p>
+        </div>
+        <p class="links"><button type="button" id="undo">撤销</button> <button type="button" id="redo">重做</button></p>
+        <p class="links get"><button type="button" id="stl">打印用的笛头（STL）</button><button type="button" id="glb">看效果的整支笛子（GLB）</button></p>
+        <p class="small" id="file-text" aria-live="polite"></p>
+        <p class="small">STL 文件里，图案刻入 0.6 mm 深。线条最好不细于 0.5 mm。它代替同一个调的 1 号部件，其他部件在<a href="#files">论文和文件</a>里。图片只留在这个浏览器里。</p>
+      </div>
+    </div>
+  </section>
+
   <section class="found" aria-labelledby="found">
-    <h2 id="found">算出了什么</h2>
+    <h2 id="found">声学</h2>
+
+    <div class="finding wide"><div class="text"><h3>问题</h3><div><p>一支笛子只适合吹一个调，所以演奏者每个调各有一支。把 D 调笛子的长度全部缩短到 G 调，为什么吹不准？换调时，每个尺寸应该怎样变？</p><p>本页的结果都是计算出来的，我没有做测量；用来比较的实测值来自已发表的论文 [<a href="#ref1">1</a>]。推导和完整的误差分析见<a href="../paper.pdf">论文</a>（英文）。</p></div></div></div>
+
+    <div class="finding wide model"><div class="text"><h3>模型</h3><div>
+      <p>管内空气用声压 <i>p</i> 和体积流 <i>u</i> 描述。一段长度为 <i>L</i> 的圆管，两端的数值由传输矩阵联系起来。管壁的摩擦和导热包含在传播常数 Γ 和特性阻抗 <i>Z</i> 里：</p><p class="eq"><img src="../equations/eq1.svg" alt="(p1, u1) equals the matrix with rows cosh ΓL, Z sinh ΓL and sinh ΓL / Z, cosh ΓL, times (p2, u2)" style="width:15.51em" width="248" height="39"><span>(1)</span></p>
+      <p>半径为 <i>b</i> 的开孔相当于并联在管路上的阻抗。在这个频率范围，孔里的空气像一小段塞子一样整体运动。它的等效长度 <i>t</i><sub>e</sub> 等于壁厚 <i>t</i> 加上三项修正，分别来自弯曲的孔边（<i>t</i><sub>m</sub>）、管内的流动（<i>t</i><sub>i</sub>）和管外的流动（<i>t</i><sub>r</sub>）。<i>Z</i><sub>b</sub> 是与孔同样粗细的管子的特性阻抗：</p><p class="eq"><img src="../equations/eq2.svg" alt="Zs is about j k te Zb, with Zb = ρc / (π b²)" style="width:11.41em" width="183" height="30"><span>(2)</span></p>
+      <p>从管尾到吹孔把矩阵依次相乘，得到输入阻抗 <i>Z</i><sub>in</sub>。再串联上嘴的阻抗 <i>Z</i><sub>m</sub>，总电抗为零的频率就是这个音的音高：</p><p class="eq"><img src="../equations/eq3.svg" alt="The imaginary part of Zin(f) + Zm(f) is zero" style="width:10.23em" width="164" height="19"><span>(3)</span></p>
+      <div class="scroll"><table id="parts"><caption><b>表 1.</b> 模型包含的部分。</caption><thead><tr><th scope="col">部分</th><th scope="col">处理方法</th><th scope="col">来源</th></tr></thead><tbody><tr><th scope="row">内管</th><td>传输矩阵，含管壁的黏性损耗和热损耗</td><td>[<a href="#ref3">3</a>]</td></tr><tr><th scope="row">开孔</th><td>并联和串联阻抗，各孔通过管外空气互相耦合</td><td>[<a href="#ref1">1</a>, <a href="#ref4">4</a>]</td></tr><tr><th scope="row">按住的孔</th><td>封闭的侧管，长度因指垫而变短</td><td>[<a href="#ref3">3</a>]</td></tr><tr><th scope="row">笛膜</th><td>弹簧上的有阻尼质量。共振频率重新拟合为 3300 Hz，文献值是 4000 Hz</td><td>[<a href="#ref1">1</a>]</td></tr><tr><th scope="row">嘴</th><td>由三位西洋长笛演奏者拟合的阻抗；用在笛子上是一个假设</td><td>[<a href="#ref3">3</a>]</td></tr><tr><th scope="row">空气</th><td>吹孔处 30.3 °C，每米降低 7.7 °C，水汽饱和，CO<sub>2</sub> 占 2.5 %</td><td>[<a href="#ref3">3</a>]</td></tr><tr><th scope="row">核对</th><td>三维 Helmholtz 方程，二阶有限元，不加入任何孔的修正</td><td>[<a href="#ref5">5</a>, <a href="#ref6">6</a>]</td></tr></tbody></table></div>
+    </div></div></div>
 
     <div class="finding wide">
-      <div class="text"><h3>管子里的波</h3><p>笛子响，是因为管里的空气在来回振动。曲线画的是管里每一处气压振动得有多强。放开的孔越多，波越短，音越高。波到了第一个放开的孔并不会停，还会往前多走一小段。</p></div>
+      <div class="text"><h3>管内的声压</h3><div><p>在第一个放开的孔，声压很小，但不是零，因为孔的阻抗不是零 [<a href="#ref2">2</a>]。这个孔相当于一段长度为 <i>L</i><sub>h</sub> 的内管。如果它后面的管子还有 <i>L</i><sub>d</sub> 长，波就在孔后面 Δ 处结束：</p><p class="eq"><img src="../equations/eq4.svg" alt="Lh = te (a/b)², and Δ is about Lh Ld / (Lh + Ld)" style="width:12.87em" width="206" height="36"><span>(4)</span></p><p>式中 <i>a</i> 是内管半径。D 调笛子的第 4 孔，壁厚 4 mm，而 <i>t</i><sub>e</sub> = 9.2 mm，<i>L</i><sub>h</sub> = 30.3 mm。放开第 6 孔、按住第 5 和第 4 孔时，<i>L</i><sub>d</sub> 变长，Δ 也变长，♯4 就降成了 4。这就是叉口指法。</p></div></div>
       <figure>
         <div class="row" id="wave-notes" role="radiogroup" aria-label="音"></div>
         <div id="wave"></div>
-        <figcaption id="wave-text"></figcaption>
+        <figcaption><b>图 1.</b> <span id="wave-text"></span></figcaption>
       </figure>
     </div>
 
     <div class="finding">
-      <div class="text"><h3>D 调笛子截短，不等于 G 调笛子</h3><p>想要一支 G 调笛子，最省事的办法是把 D 调的按比例缩短。可是这样算出来，每个音都偏低，低 76 到 164 音分。一个半音是 100 音分。</p><p>原因就在波多走的那一小段。它有多长，由管子内径和孔的大小决定，管子截短了它也不变，所以管子越短，它占的比例越大。内径也要跟着变细：D 调是 16.25 mm，G 调是 13.25 mm。</p></div>
-      <figure><div id="shortened"></div><figcaption>按 G 调算，每个音的误差，单位是音分。</figcaption></figure>
+      <div class="text"><h3>从 D 调到 G 调</h3><p>G 比 D 高五个半音，所有波长都要乘以 2<sup>−5/12</sup> = 0.749。如果只把 D 调笛子沿管的距离乘以这个数，内径、孔和壁厚不变，各音会偏低 76 到 164 音分（图 2；一个半音是 100 音分）。</p><p>原因是式 (4) 里的 <i>L</i><sub>h</sub>。它不随管子缩短，在较短的波长里占的比例就更大。孔的大小由手指决定，壁厚由强度决定，能改的只有内径。孔和嘴的修正都与 <i>a</i><sup>2</sup> 成正比，要让它们占波长的比例不变，就需要</p><p class="eq"><img src="../equations/eq5.svg" alt="π a² is proportional to λ, so a is proportional to the square root of λ and to f to the power −1/2" style="width:13.97em" width="223" height="20"><span>(5)</span></p><p>在完整的模型里，λ 的最佳指数是 0.62（音阶最均匀）和 0.70（平均音高正确）；封住膜孔时是 0.50 和 0.56。一组已公布的尺寸里，内径的指数是 0.71 [<a href="#ref7">7</a>]。这里的设计，内径从 D 调的 16.25 mm 变到 G 调的 13.25 mm。</p></div>
+      <figure><div id="shortened"></div><figcaption><b>图 2.</b> 按 G 调计算，各音与十二平均律的偏差。黑色：D 调设计，长度乘以 0.749。红色：G 调设计。</figcaption></figure>
     </div>
 
     <div class="finding">
-      <div class="text"><h3>这些结果有多可靠</h3><p>第一个八度里，五个调的每个音离标准音高都在 5.5 音分以内。换一种三维算法再算，最差的音大约差 9 音分。第二个八度没有这么齐，从低 34 音分到高 22 音分，要靠吹的人用气息来修正。</p></div>
-      <figure><div id="intonation"></div><figcaption>五个调算出来的误差，单位是音分。红色是上面选中的调，灰色带是 ±10 音分。</figcaption></figure>
+      <div class="text"><h3>五支设计</h3><p>每支笛子有十四个尺寸用最小二乘法拟合到十二平均律（A4 = 440 Hz）：六个指孔的位置和直径、背面尾孔的位置和笛塞的位置。在矩阵模型里，第一个八度的每个音都在 5.5 音分以内。</p><p>有限元与矩阵模型在 47 个指法上相差 −8.6 到 +3.8 音分，有限元自身的网格误差估计为 1.5 到 4.4 音分。两者都算进去，最差的音大约偏低 9 音分。第二个八度在拟合中权重很小，偏差从 −34 到 +22 音分。</p></div>
+      <figure><div id="intonation"></div><figcaption><b>图 3.</b> 与十二平均律的偏差（计算值），五个调。红色：页面顶部选中的调。灰色带：±10 音分。</figcaption></figure>
+    </div>
+    <div class="finding wide data"><div class="text"><p class="caption"><b>表 2.</b> 五支设计的尺寸。距离从吹孔中心算起，括号里是指孔直径，单位都是 mm。</p><div class="scroll" tabindex="0" role="region" aria-label="表 2"><table id="dimensions"><thead><tr><th scope="col">mm</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th></tr></thead><tbody></tbody></table></div></div></div>
+
+    <div class="finding">
+      <div class="text"><h3>和一支实测过的笛子比较</h3><p>既公布了尺寸、又公布了实测共振的笛子，我只找到一支，是 F 调 [<a href="#ref1">1</a>]。第一个共振，模型平均低 62 音分，各音之间的标准差是 8 音分；第二个共振平均低 68 音分，标准差是 5。</p><p>按那篇论文印出的公式重新搭建它的模型，结果与我的模型相差不超过 5 音分，所以这个偏差不只是本程序的问题。测量时空气更暖、管壁更薄，或者封孔的方式，都会朝这个方向影响结果，但都无法核对，因此没有作任何调整。音与音之间的距离，比绝对音高更可信。</p></div>
+      <figure><div id="measured"></div><figcaption><b>图 4.</b> F 调笛子第一个共振的计算值减实测值，膜孔封住。虚线是平均值。</figcaption></figure>
     </div>
 
     <div class="finding">
-      <div class="text"><p>既公布了尺寸又公布了实测共振的笛子，只找到一支，是 F 调。模型算出来平均比实测低 62 音分，每个音低得差不多，原因只弄清了一部分。所以音和音之间的距离比较可信，整支笛子的高低没那么可信。吹孔旁边有一段可以伸缩的接口，用来调整体的高低。</p></div>
-      <figure><div id="measured"></div><figcaption>一支 F 调笛子的第一个共振：计算值减实测值，单位是音分。</figcaption></figure>
+      <div class="text"><h3>不确定度</h3><p>把所有输入随机变化，计算 20 000 次。除了尺寸，其余的变化范围是我的估计。D 调笛子最低的音，95 % 的结果在 −37 到 +38 音分之间；最高的音在 −69 到 +78 音分之间。其中大部分是所有音共同的偏移，可以用调音接口消除。</p><p>影响最大的是吹法。尺寸里最要紧的是壁厚：差 0.2 mm，音高最多变 10 音分。孔的位置差同样多，最多只变 1.3 音分。</p></div>
+      <figure><div id="causes"></div><figcaption><b>图 5.</b> <span id="causes-text"></span></figcaption></figure>
     </div>
+
+    <div class="finding wide"><div class="text"><h3>局限</h3><ul><li>模型里没有气流。它给出管子共振的音高，不能说明起音是否容易、声音多大、音色如何。</li><li>嘴的阻抗来自西洋长笛演奏者，笛膜的常数来自一支笛子。</li><li>已公布的尺寸只来自一份专利，不是对很多乐器的统计。</li><li>设计的目标取在两种方法的中间，所以有限元不能算对这些设计的独立检验。</li></ul></div></div>
+    <div class="finding wide"><div class="text"><h3>参考文献</h3><ol class="refs small"><li id="ref1">X. Luan, S. Wang, G. Scavone, Z. Li. Acoustic characterization of the resonator in the Chinese transverse flute (dizi). <i>J. Acoust. Soc. Am.</i> 157(5), 3836–3847, 2025. <a href="https://doi.org/10.1121/10.0036742">doi:10.1121/10.0036742</a></li><li id="ref2">J. Wolfe, J. Smith. Cutoff frequencies and cross fingerings in baroque, classical, and modern flutes. <i>J. Acoust. Soc. Am.</i> 114(4), 2263–2272, 2003. <a href="https://doi.org/10.1121/1.1612487">doi:10.1121/1.1612487</a></li><li id="ref3">P. Dickens. <i>Flute acoustics: measurement, modelling and design.</i> PhD thesis, University of New South Wales, 2007.</li><li id="ref4">A. Lefebvre, G. P. Scavone, J. Kergomard. External tonehole interactions in woodwind instruments. <i>Acta Acust. united Acust.</i> 99(6), 975–985, 2013. <a href="https://doi.org/10.3813/AAA.918676">doi:10.3813/AAA.918676</a></li><li id="ref5">C. Geuzaine, J.-F. Remacle. Gmsh: a 3-D finite element mesh generator with built-in pre- and post-processing facilities. <i>Int. J. Numer. Methods Eng.</i> 79(11), 1309–1331, 2009. <a href="https://doi.org/10.1002/nme.2579">doi:10.1002/nme.2579</a></li><li id="ref6">T. Gustafsson, G. D. McBain. scikit-fem: a Python package for finite element assembly. <i>J. Open Source Softw.</i> 5(52), 2369, 2020. <a href="https://doi.org/10.21105/joss.02369">doi:10.21105/joss.02369</a></li><li id="ref7">M. Bao, L. Bao. Nan bamboo flute. Chinese utility model CN203480822U, 2014. <a href="https://patents.google.com/patent/CN203480822U/zh">patents.google.com</a></li></ol></div></div>
   </section>
 
   <section class="files" aria-labelledby="files">
@@ -109,6 +151,6 @@
     </figure>
   </section>
 </main>
-<footer><p>Ray Zhou，2026。代码和模型用 <a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/blob/main/LICENSE">MIT 许可证</a>，论文文字用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a>。字体是 EB Garamond 和思源宋体，笛子上刻的是马善政毛笔楷书（<a href="../fonts-licence.txt">SIL Open Font License</a>）。</p></footer>
+<footer><p>Ray Zhou，2026。代码和模型用 <a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/blob/main/LICENSE">MIT 许可证</a>，论文文字用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a>。字体是 EB Garamond 和思源宋体，笛子上刻的是马善政毛笔楷书（<a href="../fonts-licence.txt">SIL Open Font License</a>）。图案用 <a href="https://github.com/elalish/manifold">Manifold</a>（<a href="../manifold-licence.txt">Apache 2.0</a>）刻入模型。</p></footer>
 </body>
 </html>

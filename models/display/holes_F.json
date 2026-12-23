@@ -1,6 +1,6 @@
 {
  "key": "F",
- "engraving": "fret",
+ "usual_engraving": "fret",
  "file": "dizi_F.glb",
  "units": "metres; +X to the open end, +Y out of the front holes, origin on the bore axis under the embouchure",
  "head_x": -0.1925,

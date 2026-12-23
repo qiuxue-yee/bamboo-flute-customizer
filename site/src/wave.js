@@ -17,7 +17,7 @@ export function wave(box, words) {
 
   const draw = atWidth(box, w => {
     const s = w / (TO - FROM), small = w < 640; X = x => (x - FROM) * s;
-    H = small ? 58 : Math.min(112, w * 0.085); mid = H + (small ? 28 : 30);
+    H = small ? 58 : Math.min(112, w * 0.085); mid = H + 34;
     const R = Math.max(flute.outer / 2 * s, 9), top = mid + H + (small ? 22 : 34), axis = top + R, open = firstOpen(flute, note);
     const parts = [];
     const hole = h => {
@@ -36,11 +36,17 @@ export function wave(box, words) {
     parts.push(make('path', { d: `M${X(0)},${mid}H${X(flute.end)}`, stroke: LINE }));
     area = make('path', { fill: RED, 'fill-opacity': 0.1 }); line = make('path', { fill: 'none', stroke: RED, 'stroke-width': 1.75, 'stroke-linejoin': 'round' });
     parts.push(area, line);
+    // axes
+    const foot = axis + R + 44;
+    for (let v = 0; v <= 400; v += 100) parts.push(make('path', { d: `M${X(v)},${foot - 6}v6`, stroke: INK }), make('text', { x: X(v), y: foot + 18, 'text-anchor': 'middle' }, String(v)));
+    parts.push(make('path', { d: `M${X(0)},${foot}H${X(FROM + (TO - FROM))}`, stroke: INK }), make('text', { x: X(222), y: foot + 42, 'text-anchor': 'middle', class: 'grey' }, words.distance));
+    parts.push(make('text', { x: 0, y: mid - H - 12, class: 'grey' }, words.pressure));
+    if (!small) for (const [v, t] of [[1, '1'], [0, '0'], [-1, '−1']]) parts.push(make('text', { x: X(0) - 9, y: mid - v * H + 5, 'text-anchor': 'end' }, t));
     const x = n => flute.holes.find(h => h.name === n).x, label = (at, t, anchor = 'middle') => make('text', { x: X(at), y: axis + R + 24, 'text-anchor': anchor, class: 'grey' }, t);
     parts.push(X(0) < 40 ? label(FROM + 1, words.mouth, 'start') : label(0, words.mouth));
     if (!small) parts.push(label(x('membrane'), words.membrane));
     parts.push(label((x('h6') + x('h1')) / 2, words.fingers), label((x('front2') + x('front1')) / 2 - 6, words.ends));
-    box.replaceChildren(make('svg', { width: w, height: axis + R + 32, role: 'img', 'aria-labelledby': 'wave-text' }, ...parts));
+    box.replaceChildren(make('svg', { width: w, height: axis + R + 92, role: 'img', 'aria-labelledby': 'wave-text' }, ...parts));
     put(1);
   });
 

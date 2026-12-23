@@ -1,6 +1,6 @@
 {
  "key": "D",
- "engraving": "plum",
+ "usual_engraving": "plum",
  "file": "dizi_D.glb",
  "units": "metres; +X to the open end, +Y out of the front holes, origin on the bore axis under the embouchure",
  "head_x": -0.2291,

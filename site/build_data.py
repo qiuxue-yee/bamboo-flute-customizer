@@ -51,8 +51,18 @@ def key_data(key):
 
 scaling = read(RES / "scaling.json")["D_to_G"]
 bangdi = read(RES / "validation.json")["bangdi"]
+spread = read(RES / "uncertainty.json")
+
+
+def causes(key):
+    """Standard deviation in cents by cause, root mean square over the eight notes: of the pitch, and between the notes."""
+    rms = lambda v: round((sum(x * x for x in v) / len(v)) ** 0.5, 1)
+    c = spread[key]["summary"]["by_cause"]
+    return {n: [rms(c[n]["sd"]), rms(c[n]["sd_relative"])] for n in ("blowing", "temperature", "printing", "membrane", "finger and loss")}
+
+
 out = dict(
-    keys={k: key_data(k) for k in KEYS},
+    keys={k: dict(key_data(k), causes=causes(k)) for k in KEYS},
     shortened=dict(ratio=round(scaling["ratio"], 3), cents=scaling["scale_axial"]["cents"], redesigned=scaling["target"]["cents"]),
     measured=dict(notes=bangdi["note"], cents=[row[0] for row in bangdi["sealed_as_dimensioned"]["error_cents"]]))
 path = ROOT / "site" / "data" / "dizi.json"

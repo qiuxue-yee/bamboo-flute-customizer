@@ -22,8 +22,8 @@ def do_build(key):
 
 def do_display(key):
     from . import display, export
-    SHOW.mkdir(exist_ok=True); size, tris = display.build(key, export.DECOR[key], SHOW / f"dizi_{key}.glb"); L = layout(key)
-    info = dict(key=key, engraving=export.DECOR[key], file=f"dizi_{key}.glb", units="metres; +X to the open end, +Y out of the front holes, origin on the bore axis under the embouchure",
+    SHOW.mkdir(exist_ok=True); size, tris = display.build(key, "plain", SHOW / f"dizi_{key}.glb"); display.engraving(key, SHOW); L = layout(key)
+    info = dict(key=key, usual_engraving=export.DECOR[key], file=f"dizi_{key}.glb", units="metres; +X to the open end, +Y out of the front holes, origin on the bore axis under the embouchure",
                 head_x=L.head / 1e3, end_x=L.end / 1e3, radius=L.R / 1e3, joints_x=dict(head=L.j0 / 1e3, tuning=L.j1 / 1e3, middle=L.j2 / 1e3), holes=display.hole_table(L))
     (SHOW / f"holes_{key}.json").write_text(json.dumps(info, indent=1)); return f"{key}: GLB {size / 1e6:.2f} MB, {tris} triangles"
 

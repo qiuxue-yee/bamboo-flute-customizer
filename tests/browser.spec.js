@@ -84,6 +84,40 @@ test('dragging turns the flute, the wheel scrolls the page', async ({ page }) =>
   expect(await page.locator('#stage').evaluate(e => getComputedStyle(e).touchAction)).toBe('pan-y');
 });
 
+const PICTURE = { name: 'ring.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="300" height="200" fill="#fff"/><circle cx="100" cy="100" r="70" fill="none" stroke="#234" stroke-width="24"/><path d="M200 30h70v140h-70z" fill="#c33"/></svg>') };
+const ink = page => page.locator('#flat').evaluate(c => { const p = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0, x = 0, y = 0; for (let i = 0; i < p.length; i += 4) if (p[i] < 80) { n++; x += i / 4 % c.width; y += Math.floor(i / 4 / c.width); } return { share: n / (p.length / 4), x: x / n / c.width, y: y / n / c.height }; });
+
+test('a drawing and an own picture go onto the flute and into the files', async ({ page }) => {
+  await page.goto('./'); await live(page); await page.locator('#studio').scrollIntoViewIfNeeded(); await page.locator('#drawings').evaluate(e => e.scrollIntoView({ block: 'center' }));
+  await expect(page.locator('#close')).toHaveClass(/live/); await expect(page.locator('#stage')).not.toHaveClass(/live/);
+  await expect(page.locator('#drawings [aria-checked=true]')).toHaveText('Plum blossom');
+  const plum = await ink(page); expect(plum.share).toBeGreaterThan(0.04);
+  await page.getByRole('radio', { name: 'Plain' }).click(); await expect.poll(async () => (await ink(page)).share).toBe(0);
+  await page.locator('#picture').setInputFiles(PICTURE);
+  await expect(page.locator('#drawings [aria-checked=true]')).toHaveText('Your picture'); await expect(page.locator('#own')).toBeVisible();
+  await expect.poll(async () => (await ink(page)).share).toBeGreaterThan(0.08);
+  await page.locator('#flat').hover();                              // scrolls it into view first
+  const first = await ink(page), box = await page.locator('#flat').boundingBox();
+  await page.mouse.down(); await page.mouse.move(box.x + box.width / 2 - 80, box.y + box.height / 2 - 60, { steps: 5 }); await page.mouse.up();
+  await expect.poll(async () => { const now = await ink(page); return now.x < first.x - 0.05 && now.y < first.y - 0.05; }).toBe(true);
+  await page.locator('#size').fill('30'); await expect(page.locator('#size-value')).toHaveText('30 mm'); await expect.poll(async () => (await ink(page)).share).toBeLessThan(first.share / 2);
+  await page.locator('#undo').click(); await expect(page.locator('#size-value')).not.toHaveText('30 mm');
+  await page.locator('#redo').click(); await expect(page.locator('#size-value')).toHaveText('30 mm');
+  for (const [id, name, size] of [['stl', 'dizi-D-1-head-custom.stl', 2e6], ['glb', 'dizi-D-custom.glb', 1.5e6]]) {
+    const [file] = await Promise.all([page.waitForEvent('download'), page.locator(`#${id}`).click()]); expect(file.suggestedFilename()).toBe(name);
+    const data = readFileSync(await file.path()); expect(data.length).toBeGreaterThan(size); await expect(page.locator('#file-text')).toContainText(name);
+    if (id === 'stl') expect(data.length).toBe(84 + 50 * data.readUInt32LE(80)); else expect(data.toString('latin1', 0, 4)).toBe('glTF');
+  }
+  await page.getByRole('radio', { name: 'G', exact: true }).click(); await expect(page.locator('#flat-text')).toContainText('65');
+  await expect(page.locator('#drawings [aria-checked=true]')).toHaveText('Your picture');
+  await page.evaluate(() => scrollTo(0, 0)); await live(page); await expect(page.locator('#close')).not.toHaveClass(/live/);
+});
+
+test('a file that is no picture is refused', async ({ page }) => {
+  await page.goto('./'); await page.locator('#picture').setInputFiles({ name: 'a.png', mimeType: 'image/png', buffer: Buffer.from('no picture') });
+  await expect(page.locator('#file-text')).toContainText('could not be opened'); await expect(page.locator('#drawings [aria-checked=true]')).toHaveText('Plum blossom');
+});
+
 test('the language link leads to the same page in Chinese and back', async ({ page }) => {
   await page.goto('./'); await page.getByRole('link', { name: '中文' }).click();
   await expect(page).toHaveURL(/\/bamboo-flute-customizer\/zh\/$/);
@@ -110,7 +144,7 @@ for (const [name, prepare] of [
 });
 
 test('files behind the links exist and are complete', async ({ page, request, baseURL }) => {
-  for (const [f, size] of [['paper.pdf', 3e5], ['tuning-table.pdf', 1e5], ['social.jpg', 2e4], ['fonts-licence.txt', 4e3], ['favicon.svg', 100], ...[...'CDEFG'].map(k => [`models/dizi_${k}.glb`, 1.5e6])]) {
+  for (const [f, size] of [['paper.pdf', 3e5], ['tuning-table.pdf', 1e5], ['social.jpg', 2e4], ['fonts-licence.txt', 4e3], ['favicon.svg', 100], ['manifold-licence.txt', 1e4], ...[...'CDEFG'].flatMap(k => [[`models/dizi_${k}.glb`, 1.5e6], [`models/engraving_${k}.json`, 1e5], [`models/head_${k}.bin`, 5e5]])]) {
     const r = await request.get(baseURL + f); expect(r.status(), f).toBe(200); expect((await r.body()).length, f).toBeGreaterThan(size);
   }
   await page.goto('./');
@@ -124,8 +158,9 @@ for (const width of [360, 375, 768, 899, 900, 1024, 1440, 1920]) test(`nothing i
     const r = await page.evaluate(() => {
       const small = [], cut = [];
       for (const e of document.querySelectorAll('body *')) {
-        if (![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) || !e.getClientRects().length || e.closest('.measure, noscript')) continue;
+        if (![...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) || !e.getClientRects().length || e.closest('.measure, noscript, .refs, sub, sup')) continue;
         if (parseFloat(getComputedStyle(e).fontSize) < 14) small.push(e.textContent);
+        if (innerWidth < 900 && e.closest('.scroll[tabindex]')) continue;   // the wide table moves sideways on a phone
         const b = e.getBoundingClientRect(); if (b.left < 0 || b.right > innerWidth) cut.push(e.textContent.slice(0, 40));
       }
       const s = document.querySelector('#stage').getBoundingClientRect();

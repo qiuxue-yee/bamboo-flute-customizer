@@ -1,6 +1,6 @@
 {
  "key": "E",
- "engraving": "bamboo",
+ "usual_engraving": "bamboo",
  "file": "dizi_E.glb",
  "units": "metres; +X to the open end, +Y out of the front holes, origin on the bore axis under the embouchure",
  "head_x": -0.22269999999999998,

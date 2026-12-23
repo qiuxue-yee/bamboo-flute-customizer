@@ -6,8 +6,8 @@ on the bore axis: (x, y, z)_flute in mm -> (x, z, -y) / 1000.
 import io, json, struct
 from dataclasses import replace
 import numpy as np
-from . import solid as S
-from .layout import layout
+from . import art, solid as S
+from .layout import ENGRAVE, PATTERNS, layout
 from .surface import height
 from .texture import Atlas, paint, images
 
@@ -169,3 +169,28 @@ def build(key, pattern, path, detailed=False):
     for h in hole_table(L):
         J["nodes"].append(dict(name="hole_" + h["name"], translation=h["position"], extras={k: h[k] for k in ("kind", "normal", "half_axis_along", "half_axis_across", "x_mm", "angle_deg")})); J["scenes"][0]["nodes"].append(len(J["nodes"]) - 1)
     return G.write(path), tris
+
+
+def engraving(key, folder):
+    """What the page needs to engrave a head: the free area, the surface there, the drawings, and the plain printable head.
+
+    engraving_<key>.json: lengths in mm. The area runs from x0 to x1 along the flute and once round it; y = 0 is the front
+    line, y grows with the reading direction of art.py. `height` holds the surface above R in hundredths of a millimetre,
+    rows along x, columns round the tube from y = -C/2 to C/2. Drawings are closed outlines [x, y, x, y, ...] in
+    hundredths of a millimetre from (x0, 0), to be filled by the even-odd rule.
+    head_<key>.bin: number of points and of triangles (uint32), points (float32, mm, frame of layout.py), triangles (uint32).
+    """
+    L = layout(key); (x0, x1), C = L.canvas, 2 * np.pi * L.R; nx, ny = 2 * round(x1 - x0) + 1, 97
+    x, y = np.linspace(x0, x1, nx), np.linspace(-C / 2, C / 2, ny); X, Y = np.meshgrid(x, y, indexing="ij")
+    drawings = {}
+    for p in PATTERNS:
+        g = art.head_art(L, p); loops = []
+        for q in (getattr(g, "geoms", [g]) if g is not None else []):
+            for r in (q.exterior, *q.interiors):
+                loops.append(np.round((np.array(r.coords)[:-1] - (x0, 0)) * 100).astype(int).ravel().tolist())
+        drawings[p] = loops
+    d = dict(key=key, x0=x0, x1=x1, R=L.R, depth=ENGRAVE, bed_x=L.head, nx=nx, ny=ny, height=np.round(height(L, X, -Y / L.R) * 100).astype(int).ravel().tolist(), drawings=drawings)
+    (folder / f"engraving_{key}.json").write_text(json.dumps(d, separators=(",", ":")) + "\n", encoding="utf8", newline="\n")
+    v, f = S.arrays(S.section(L, "head", "plain"))
+    (folder / f"head_{key}.bin").write_bytes(np.array([len(v), len(f)], "<u4").tobytes() + v.astype("<f4").tobytes() + f.astype("<u4").tobytes())
+    return len(f)

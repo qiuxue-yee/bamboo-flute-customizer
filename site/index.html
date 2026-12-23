@@ -26,7 +26,7 @@
     <header>
       <h1 id="title">Dizi</h1>
       <a class="language" href="zh/" hreflang="zh" lang="zh">中文</a>
-      <p class="lead">The Chinese bamboo flute, in five keys. An acoustic model placed the holes, and the parts are ready to 3D-print.</p>
+      <p class="lead">The Chinese bamboo flute, in five keys. An acoustic model placed the holes. The parts can be 3D-printed, with your own engraving.</p>
     </header>
 
     <div class="instrument">
@@ -56,32 +56,74 @@
   </section>
   <noscript><p>This page needs JavaScript for the flute, the sound and the charts. The paper and the files below work without it.</p></noscript>
 
+  <section class="studio" id="studio" aria-labelledby="engraving">
+    <h2 id="engraving">Your own engraving</h2>
+    <p class="intro">The head of the flute is free for a drawing. It lies behind the plug, outside the vibrating air column, so in the model it has no effect on the pitch. Choose a drawing or bring a picture of your own.</p>
+    <div class="stage" id="close" title="Drag to turn the flute"><div class="turning"><div class="shadow"></div></div></div>
+    <div class="row drawings" id="drawings" role="radiogroup" aria-labelledby="engraving"></div>
+    <div class="bench">
+      <figure><canvas id="flat" width="10" height="10" role="img" aria-label="The drawing on the surface laid flat"></canvas><figcaption id="flat-text"></figcaption></figure>
+      <div class="tools">
+        <input type="file" id="picture" accept="image/*" hidden>
+        <div id="own" hidden>
+          <p><label for="size">Size</label> <output id="size-value" for="size"></output><input type="range" id="size" min="8" max="150" step="1"></p>
+          <p><label for="level">Darkness</label><input type="range" id="level" min="0.05" max="0.95" step="0.01"></p>
+          <p><label><input type="checkbox" id="invert"> Light parts instead of dark ones</label></p>
+          <p><label><input type="checkbox" id="colour"> Show in full colour (on screen only)</label></p>
+          <p class="links"><button type="button" id="turn">Turn by 90°</button> <button type="button" id="replace">Another picture</button></p>
+        </div>
+        <p class="links"><button type="button" id="undo">Undo</button> <button type="button" id="redo">Redo</button></p>
+        <p class="links get"><button type="button" id="stl">Head section for printing (STL)</button><button type="button" id="glb">Whole flute for viewing (GLB)</button></p>
+        <p class="small" id="file-text" aria-live="polite"></p>
+        <p class="small">In the STL file the drawing is cut 0.6 mm deep. Lines should be at least 0.5 mm wide. It replaces part 1 of the same key; the other parts are under <a href="#files">Paper and files</a>. Your picture stays in this browser.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="found" aria-labelledby="found">
-    <h2 id="found">What the model shows</h2>
+    <h2 id="found">Acoustics</h2>
+
+    <div class="finding wide"><div class="text"><h3>Question</h3><div><p>A dizi plays one major scale easily, so players own one for each key. Why does a D flute whose lengths are all shortened to G not play in tune in G, and how must each dimension change with key?</p><p>All results on this page are computed. I made no measurements; the measured values used for comparison are published ones [<a href="#ref1">1</a>]. The <a href="paper.pdf">paper</a> has the derivations and the full error analysis.</p></div></div></div>
+
+    <div class="finding wide model"><div class="text"><h3>Model</h3><div>
+      <p>Pressure <i>p</i> and volume flow <i>u</i> describe the air in the tube. A cylinder of length <i>L</i> relates the values at its two ends by a transmission matrix. Friction and heat conduction at the wall enter through the propagation constant Γ and the characteristic impedance <i>Z</i>:</p><p class="eq"><img src="equations/eq1.svg" alt="(p1, u1) equals the matrix with rows cosh ΓL, Z sinh ΓL and sinh ΓL / Z, cosh ΓL, times (p2, u2)" style="width:15.51em" width="248" height="39"><span>(1)</span></p>
+      <p>An open hole of radius <i>b</i> is a shunt in this line. At these frequencies its air moves like a short plug. The effective length <i>t</i><sub>e</sub> is the wall thickness <i>t</i> plus corrections <i>t</i><sub>m</sub> for the curved hole edge and <i>t</i><sub>i</sub> and <i>t</i><sub>r</sub> for the flow inside and outside the tube, and <i>Z</i><sub>b</sub> is the characteristic impedance of a tube of the hole’s width:</p><p class="eq"><img src="equations/eq2.svg" alt="Zs is about j k te Zb, with Zb = ρc / (π b²)" style="width:11.41em" width="183" height="30"><span>(2)</span></p>
+      <p>Multiplying the matrices from the open end to the mouth hole gives the input impedance <i>Z</i><sub>in</sub>. With the impedance <i>Z</i><sub>m</sub> of the player’s mouth in series, the note is taken at the frequency where the total reactance vanishes:</p><p class="eq"><img src="equations/eq3.svg" alt="The imaginary part of Zin(f) + Zm(f) is zero" style="width:10.23em" width="164" height="19"><span>(3)</span></p>
+      <div class="scroll"><table id="parts"><caption><b>Table 1.</b> What the model contains.</caption><thead><tr><th scope="col">Part</th><th scope="col">Treatment</th><th scope="col">Source</th></tr></thead><tbody><tr><th scope="row">Bore</th><td>Transmission matrices with viscous and thermal wall losses</td><td>[<a href="#ref3">3</a>]</td></tr><tr><th scope="row">Open holes</th><td>Shunt and series impedances, coupled through the outside air</td><td>[<a href="#ref1">1</a>, <a href="#ref4">4</a>]</td></tr><tr><th scope="row">Closed holes</th><td>Stopped side tubes, shortened by the finger pad</td><td>[<a href="#ref3">3</a>]</td></tr><tr><th scope="row">Membrane</th><td>Damped mass on a spring. Its resonance was refitted to 3300 Hz; the published value is 4000 Hz</td><td>[<a href="#ref1">1</a>]</td></tr><tr><th scope="row">Mouth</th><td>Impedance fitted to three players of the Boehm flute; an assumption for the dizi</td><td>[<a href="#ref3">3</a>]</td></tr><tr><th scope="row">Air</th><td>30.3 °C at the mouth hole, 7.7 °C less per metre, saturated, 2.5 % CO<sub>2</sub></td><td>[<a href="#ref3">3</a>]</td></tr><tr><th scope="row">Check</th><td>Helmholtz equation in three dimensions, second-order finite elements, no hole corrections put in</td><td>[<a href="#ref5">5</a>, <a href="#ref6">6</a>]</td></tr></tbody></table></div>
+    </div></div></div>
 
     <div class="finding wide">
-      <div class="text"><h3>The wave in the tube</h3><p>A flute sounds when the air inside it swings to and fro. The curve shows how strongly the pressure swings at each point of the tube. With more holes open, the wave is shorter and the note higher. It does not stop at the first open hole. It runs on a little way past it.</p></div>
+      <div class="text"><h3>Pressure along the tube</h3><div><p>At the first open hole the pressure is small but not zero, because the impedance of the hole is not zero [<a href="#ref2">2</a>]. The hole acts like a piece of bore of length <i>L</i><sub>h</sub>. If the tube goes on for a length <i>L</i><sub>d</sub> behind it, the wave ends a distance Δ past the hole:</p><p class="eq"><img src="equations/eq4.svg" alt="Lh = te (a/b)², and Δ is about Lh Ld / (Lh + Ld)" style="width:12.87em" width="206" height="36"><span>(4)</span></p><p>Here <i>a</i> is the bore radius. For hole 4 of the D flute the wall is 4 mm thick, but <i>t</i><sub>e</sub> = 9.2 mm and <i>L</i><sub>h</sub> = 30.3 mm. Closing holes 5 and 4 below the open hole 6 makes <i>L</i><sub>d</sub> and therefore Δ longer. This is how the cross-fingering turns ♯4 into 4.</p></div></div>
       <figure>
         <div class="row" id="wave-notes" role="radiogroup" aria-label="Notes"></div>
         <div id="wave"></div>
-        <figcaption id="wave-text"></figcaption>
+        <figcaption><b>Figure 1.</b> <span id="wave-text"></span></figcaption>
       </figure>
     </div>
 
     <div class="finding">
-      <div class="text"><h3>A short D flute is not a G flute</h3><p>The simple way to make a G flute would be to shorten a D flute. The computed notes then come out flat, by 76 to 164 cents. A semitone is 100 cents.</p><p>The reason is the piece of wave that runs on past the open hole. Its length depends on the width of the bore and of the hole, so it stays the same when the tube is cut, and on a short tube it counts for more. The bore has to become narrower too: 16.25 mm in D, 13.25 mm in G.</p></div>
-      <figure><div id="shortened"></div><figcaption>Computed error of each note in the key of G, in cents.</figcaption></figure>
+      <div class="text"><h3>From D to G</h3><p>G lies five semitones above D, so every wavelength is multiplied by 2<sup>−5/12</sup> = 0.749. If all distances along the D flute are multiplied by this factor while bore, holes and wall stay as they are, the notes come out 76 to 164 cents flat (Figure 2; 100 cents are one semitone).</p><p>The reason is <i>L</i><sub>h</sub> in Eq. (4). It does not shrink with the tube, so it takes up a larger share of the shorter wavelength. The fingers fix the holes and the strength of the tube fixes the wall, which leaves the bore. The corrections of the holes and of the mouth grow with <i>a</i><sup>2</sup>, and they keep their share of the wavelength if</p><p class="eq"><img src="equations/eq5.svg" alt="π a² is proportional to λ, so a is proportional to the square root of λ and to f to the power −1/2" style="width:13.97em" width="223" height="20"><span>(5)</span></p><p>In the full model the best exponent of λ is 0.62 for the most even scale and 0.70 for the right mean pitch; with the membrane hole sealed it is 0.50 and 0.56. The bores in one published set of dimensions follow 0.71 [<a href="#ref7">7</a>]. The bore of the designs goes from 16.25 mm in D to 13.25 mm in G.</p></div>
+      <figure><div id="shortened"></div><figcaption><b>Figure 2.</b> Computed deviation of each note from equal temperament in the key of G. Black: D design with its lengths multiplied by 0.749. Red: G design.</figcaption></figure>
     </div>
 
     <div class="finding">
-      <div class="text"><h3>How far to trust it</h3><p>In the first octave every note of the five designs is computed within 5.5 cents of equal temperament. A second, three-dimensional calculation puts the worst note at about 9. The second octave is less even, from 34 cents flat to 22 sharp, and the player has to correct it with the breath.</p></div>
-      <figure><div id="intonation"></div><figcaption>Computed error in cents, all five keys. The key chosen above is red. The grey band is ±10 cents.</figcaption></figure>
+      <div class="text"><h3>Five designs</h3><p>Fourteen dimensions of each flute were fitted by least squares to equal temperament at A4 = 440 Hz: the positions and diameters of the finger holes, the position of the back end holes and the plug. In the matrix model every note of the first octave is within 5.5 cents.</p><p>The finite elements differ from the matrix model by −8.6 to +3.8 cents over 47 fingerings, and their own mesh error is estimated at 1.5 to 4.4 cents. With both allowed for, the worst note is about 9 cents flat. The second octave had little weight in the fit and runs from −34 to +22 cents.</p></div>
+      <figure><div id="intonation"></div><figcaption><b>Figure 3.</b> Computed deviation from equal temperament, all five keys. Red: the key chosen at the top of the page. Grey band: ±10 cents.</figcaption></figure>
+    </div>
+    <div class="finding wide data"><div class="text"><p class="caption"><b>Table 2.</b> The designs. Distances from the centre of the mouth hole; diameters of the finger holes in brackets. All in millimetres.</p><div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table id="dimensions"><thead><tr><th scope="col">mm</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th><th scope="col">G</th></tr></thead><tbody></tbody></table></div></div></div>
+
+    <div class="finding">
+      <div class="text"><h3>Against a measured flute</h3><p>I found one dizi, in F, with both its dimensions and its measured resonances published [<a href="#ref1">1</a>]. For the first resonance the model is 62 cents low on average, with a standard deviation of 8 cents between the notes; for the second it is 68 cents low, with 5.</p><p>The model printed in that study, rebuilt from its equations, agrees with mine within 5 cents, so the offset does not come from this program alone. Warmer air, a thinner wall or the sealing of the holes in the measurement would each act in the right direction. None of them can be checked, so nothing was adjusted. Intervals between notes are better supported than absolute pitch.</p></div>
+      <figure><div id="measured"></div><figcaption><b>Figure 4.</b> Computed minus measured first resonance of the F dizi, membrane hole sealed. The dotted line is the mean.</figcaption></figure>
     </div>
 
     <div class="finding">
-      <div class="text"><p>I found one dizi, in F, for which both the dimensions and the measured resonances are published. The model reads it 62 cents too low on average, by nearly the same amount for every note, and the cause is only partly known. The steps between notes are therefore more certain than the pitch of the whole flute. A tuning slide near the mouth hole can move that.</p></div>
-      <figure><div id="measured"></div><figcaption>Computed minus measured first resonance of a published F dizi, in cents.</figcaption></figure>
+      <div class="text"><h3>Uncertainty</h3><p>All inputs were varied at random in 20 000 samples. Apart from the dimensions, the assumed spreads are my estimates. For the D flute, 95 % of the samples lie within −37 to +38 cents for the lowest note and −69 to +78 cents for the highest. Most of this is a shift common to all notes, which the tuning slide removes.</p><p>Blowing is the largest cause. Among the dimensions, the wall matters most: 0.2 mm changes a note by up to 10 cents. The same error in the position of a hole changes it by 1.3 cents at most.</p></div>
+      <figure><div id="causes"></div><figcaption><b>Figure 5.</b> <span id="causes-text"></span></figcaption></figure>
     </div>
+
+    <div class="finding wide"><div class="text"><h3>Limits</h3><ul><li>There is no air jet in the model. It gives the pitch at which the tube resonates, not how easily a note starts, how loud it is or how it sounds.</li><li>The mouth impedance comes from players of the Western flute, and the membrane constant from one instrument.</li><li>The published dimensions come from a single patent, not from a survey of instruments.</li><li>The designs aim halfway between the two methods, so the finite elements are not an independent test of the designs.</li></ul></div></div>
+    <div class="finding wide"><div class="text"><h3>References</h3><ol class="refs small"><li id="ref1">X. Luan, S. Wang, G. Scavone, Z. Li. Acoustic characterization of the resonator in the Chinese transverse flute (dizi). <i>J. Acoust. Soc. Am.</i> 157(5), 3836–3847, 2025. <a href="https://doi.org/10.1121/10.0036742">doi:10.1121/10.0036742</a></li><li id="ref2">J. Wolfe, J. Smith. Cutoff frequencies and cross fingerings in baroque, classical, and modern flutes. <i>J. Acoust. Soc. Am.</i> 114(4), 2263–2272, 2003. <a href="https://doi.org/10.1121/1.1612487">doi:10.1121/1.1612487</a></li><li id="ref3">P. Dickens. <i>Flute acoustics: measurement, modelling and design.</i> PhD thesis, University of New South Wales, 2007.</li><li id="ref4">A. Lefebvre, G. P. Scavone, J. Kergomard. External tonehole interactions in woodwind instruments. <i>Acta Acust. united Acust.</i> 99(6), 975–985, 2013. <a href="https://doi.org/10.3813/AAA.918676">doi:10.3813/AAA.918676</a></li><li id="ref5">C. Geuzaine, J.-F. Remacle. Gmsh: a 3-D finite element mesh generator with built-in pre- and post-processing facilities. <i>Int. J. Numer. Methods Eng.</i> 79(11), 1309–1331, 2009. <a href="https://doi.org/10.1002/nme.2579">doi:10.1002/nme.2579</a></li><li id="ref6">T. Gustafsson, G. D. McBain. scikit-fem: a Python package for finite element assembly. <i>J. Open Source Softw.</i> 5(52), 2369, 2020. <a href="https://doi.org/10.21105/joss.02369">doi:10.21105/joss.02369</a></li><li id="ref7">M. Bao, L. Bao. Nan bamboo flute. Chinese utility model CN203480822U, 2014. In Chinese. <a href="https://patents.google.com/patent/CN203480822U/zh">patents.google.com</a></li></ol></div></div>
   </section>
 
   <section class="files" aria-labelledby="files">
@@ -109,6 +151,6 @@
     </figure>
   </section>
 </main>
-<footer><p>Ray Zhou, 2026. Code and models are under the <a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/blob/main/LICENSE">MIT licence</a>, the text of the paper under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Typefaces: EB Garamond, Noto Serif SC and, on the flute, Ma Shan Zheng (<a href="fonts-licence.txt">SIL Open Font License</a>).</p></footer>
+<footer><p>Ray Zhou, 2026. Code and models are under the <a href="https://github.com/qiuxue-yee/bamboo-flute-customizer/blob/main/LICENSE">MIT licence</a>, the text of the paper under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Typefaces: EB Garamond, Noto Serif SC and, on the flute, Ma Shan Zheng (<a href="fonts-licence.txt">SIL Open Font License</a>). The engraving is cut with <a href="https://github.com/elalish/manifold">Manifold</a> (<a href="manifold-licence.txt">Apache 2.0</a>).</p></footer>
 </body>
 </html>

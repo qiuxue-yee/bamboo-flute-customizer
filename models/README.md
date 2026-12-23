@@ -6,7 +6,7 @@ Bamboo-style transverse flutes in C, D, E, F and G, generated from the acoustic 
 
 - **Print one:** [PRINTING.md](PRINTING.md), Chinese in [PRINTING.zh.md](PRINTING.zh.md). Tuning sheet: [tuning-table.pdf](tuning-table.pdf).
 - **Files:** one zip per key with STL and 3MF, made by the build below.
-- **For web pages:** `display/dizi_<key>.glb` and `display/holes_<key>.json`.
+- **For web pages:** `display/dizi_<key>.glb` (plain, without engraving) and `display/holes_<key>.json`. For the customizer, `display/engraving_<key>.json` holds the free area, the surface and the drawings, and `display/head_<key>.bin` the plain printable head.
 
 ![Close-up](renders/dizi-D-close.jpg)
 

@@ -9,7 +9,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let able;
 const webgl = () => able ??= Boolean(document.createElement('canvas').getContext('webgl2'));
 
-export function flute(stage, base) {
+export function flute(stage, close, base) {
   const image = stage.querySelector('#still-image'), marks = stage.querySelector('#still-marks'), box = stage.querySelector('#turning');
   let view, shown, dip, note = null, run = 0;
 
@@ -24,23 +24,28 @@ export function flute(stage, base) {
   }
 
   return {
-    async show(key, d, alt, chosen) {
+    /** drawing: promise of { canvas, d } for the head of this key. */
+    async show(key, d, alt, chosen, drawing) {
       const me = ++run; shown = d; dip = DIP[key]; note = chosen;
-      stage.classList.remove('live');
+      stage.classList.remove('live'); view?.live(false);
       document.documentElement.style.setProperty('--length', d.length);
       image.src = `${base}images/dizi-${key}.webp`; image.alt = alt;
       drawStill(d);
       if (calm.matches || !webgl()) return;
       try {
-        view ??= (await import('./view.js')).createView(box, stage);
+        view ??= (await import('./view.js')).createView({ flute: { box, stage }, head: { box: close.querySelector('.turning'), stage: close } });
         if (me !== run) return;
-        if (await view.load(`${base}models/dizi_${key}.glb`, d, Math.PI / 2 + dip) && me === run) { view.mark(note); stage.classList.add('live'); }
+        const [loaded, art] = await Promise.all([view.load(`${base}models/dizi_${key}.glb`, d, Math.PI / 2 + dip), drawing]);
+        if (loaded && me === run) { view.engrave(art.canvas, art.d, art.y); view.mark(note); view.live(true); document.documentElement.classList.add('three'); }
       } catch (e) {
         console.info('The still picture is shown instead of the 3-D flute:', e.message);
       }
     },
     mark(n) {
       note = n; drawStill(shown); view?.mark(n);
-    }
+    },
+    /** The drawing on the canvas has changed. */
+    engrave(canvas, d, y) { if (document.documentElement.classList.contains('three')) view.engrave(canvas, d, y); },
+    glb: () => view.glb()
   };
 }

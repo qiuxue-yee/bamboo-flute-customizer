@@ -1,6 +1,6 @@
 {
  "key": "G",
- "engraving": "plain",
+ "usual_engraving": "plain",
  "file": "dizi_G.glb",
  "units": "metres; +X to the open end, +Y out of the front holes, origin on the bore axis under the embouchure",
  "head_x": -0.1748,

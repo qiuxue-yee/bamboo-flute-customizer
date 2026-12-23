@@ -1,8 +1,9 @@
 import data from '../data/dizi.json';
-import { intonation, measured, shortened } from './charts.js';
+import { causes, dimensions, intonation, measured, shortened } from './charts.js';
 import { flute } from './flute.js';
 import { FINGERS } from './holes.js';
 import { play, stop } from './sound.js';
+import { studio } from './studio.js';
 import { pretty, text } from './text.js';
 import { wave } from './wave.js';
 
@@ -29,8 +30,10 @@ function choices(box, items, choose) {
 }
 const span = (name, ...content) => { const s = document.createElement('span'); s.className = name; s.append(...content); return s; };
 
-const top = flute($('stage'), base), curve = wave($('wave'), words), tuning = intonation($('intonation'), data, words);
-shortened($('shortened'), data, words); measured($('measured'), data, words);
+const top = flute($('stage'), $('close'), base), curve = wave($('wave'), words), tuning = intonation($('intonation'), data, words);
+const spread = causes($('causes'), data, words);
+shortened($('shortened'), data, words); measured($('measured'), data, words); dimensions($('dimensions'), data, words);
+const head = studio(base, words, choices, Object.assign((canvas, d, y) => top.engrave(canvas, d, y), { glb: () => top.glb() }));
 let markKey, markNote, markWave;
 
 function drawNotes() {
@@ -59,9 +62,9 @@ function choose(i) {
 function setKey(i) {
   clearTimeout(timer); stop(); key = KEYS[i];
   const focus = document.activeElement?.closest?.('#keys');
-  drawNotes(); show(false); tuning(key);
+  drawNotes(); show(false); tuning(key); spread(key); $('causes-text').textContent = words.spread(key);
   if (focus) $('keys').children[i].focus();
-  top.show(key, data.keys[key], words.still(key), index === null ? null : data.keys[key].notes[index]);
+  top.show(key, data.keys[key], words.still(key), index === null ? null : data.keys[key].notes[index], head.key(key));
 }
 
 $('scale').addEventListener('click', () => {

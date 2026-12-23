@@ -1,12 +1,14 @@
 // The 3-D model. Loaded only when WebGL is there and motion is welcome. Units in the scene: millimetres.
 import {
-  ACESFilmicToneMapping, BackSide, BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  MeshPhysicalMaterial, OrthographicCamera, PlaneGeometry, PMREMGenerator, Scene, SphereGeometry, Vector3, WebGLRenderer
+  ACESFilmicToneMapping, BackSide, BufferAttribute, BufferGeometry, CanvasTexture, Color, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  MeshPhysicalMaterial, OrthographicCamera, PlaneGeometry, PMREMGenerator, Scene, SphereGeometry, SRGBColorSpace, Vector3, WebGLRenderer
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { area, surface } from './engrave.js';
 import { closedHoles } from './holes.js';
 
 const WIDTH = 699, HEIGHT = 62, AXIS = 22, SIDE = 9.5;   // the box of style.css, in mm
+const CLOSE = 50;                                         // height of the close view of the head, in mm
 
 /** A white room with one long lamp: it gives the lacquer a straight bright line. */
 function studio(renderer) {
@@ -45,10 +47,24 @@ function pad(h, R) {
   return g;
 }
 
-export function createView(box, stage) {
+/** A skin on the free part of the head, 0.05 mm above the bamboo, that carries the drawing. */
+function skin(d) {
+  const { length, round } = area(d), up = surface(d), nx = 60, ny = 96, p = [], uv = [], n = [], idx = [];
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
+    const x = length * i / nx, y = round * (j / ny - 0.5), a = y / d.R, r = d.R + up(x, y) + 0.05;
+    p.push(d.x0 + x, r * Math.cos(a), -r * Math.sin(a)); n.push(0, Math.cos(a), -Math.sin(a)); uv.push(i / nx, j / ny);
+    if (i < nx && j < ny) { const k = i * (ny + 1) + j; idx.push(k, k + ny + 1, k + 1, k + 1, k + ny + 1, k + ny + 2); }
+  }
+  const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(p), 3)); g.setAttribute('normal', new BufferAttribute(new Float32Array(n), 3));
+  g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2)); g.setIndex(idx);
+  return g;
+}
+
+/** homes: { flute: { box, stage }, head: { box, stage } }. One canvas moves between the two places on the page. */
+export function createView(homes) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
-  box.append(renderer.domElement);
+  let home = 'flute';
   const scene = new Scene(); scene.environment = studio(renderer);
   const camera = new OrthographicCamera(-WIDTH / 2, WIDTH / 2, HEIGHT / 2, -HEIGHT / 2, 1, 200);
   camera.position.z = 100;
@@ -56,11 +72,20 @@ export function createView(box, stage) {
   const red = new MeshStandardMaterial({ color: '#8a1f16', roughness: 0.75, side: 2 });
   const loader = new GLTFLoader();
 
-  let model, pads = new Group(), data, abort, front = 0, angle = 0, target = null, turned = 0, speed = 0, held = false, awake = true, frame = 0, last = 0, tries = 0;
+  let model, pads = new Group(), cover = null, carved = null, facing = 0, data, abort, front = 0, angle = 0, target = null, turned = 0, speed = 0, held = false, awake = true, frame = 0, last = 0, tries = 0;
   roll.add(pads);
 
   const size = () => {
-    const w = stage.offsetWidth, h = stage.offsetHeight;
+    const { stage } = homes[home], w = stage.offsetWidth, h = stage.offsetHeight; if (!w || !h) return;
+    const close = home === 'head', tall = close ? CLOSE : HEIGHT, wide = close ? CLOSE * w / h : WIDTH;
+    Object.assign(camera, { left: -wide / 2, right: wide / 2, top: tall / 2, bottom: -tall / 2 }); camera.updateProjectionMatrix();
+    if (data) {
+      // the whole flute: the head end lies SIDE from the left edge, the axis AXIS from the top. Close: the drawing in the middle.
+      if (close && carved) {
+        const middle = (carved.x0 + carved.x1) / 2; roll.position.set(-middle, 4, 0);
+        stage.style.setProperty('--from', `${(wide / 2 + data.head - middle + 4) / wide * 100}%`);
+      } else roll.position.set(-WIDTH / 2 + SIDE - data.head, HEIGHT / 2 - AXIS, 0);
+    }
     renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio * 1.25, 2), 3)); renderer.setSize(w, h, false); renderer.render(scene, camera);
   };
   const wake = () => { if (awake && !frame) { last = 0; frame = requestAnimationFrame(tick); } };
@@ -92,18 +117,32 @@ export function createView(box, stage) {
   }
 
   let from = null;
-  stage.addEventListener('pointerdown', e => { if (!model || e.button) return; from = [e.clientX, e.clientY]; held = true; turned = 1; target = null; speed = 0; stage.setPointerCapture(e.pointerId); wake(); });
-  stage.addEventListener('pointermove', e => {
-    if (!from) return;
-    const dx = e.clientX - from[0], dy = e.clientY - from[1]; from = [e.clientX, e.clientY];
-    const upright = stage.getBoundingClientRect().height > stage.getBoundingClientRect().width;
-    const d = (upright ? -dx : dy + dx * 0.4) * 0.018; angle += d; speed = 0.7 * speed + 0.3 * d * 60;
-  });
-  for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { from = null; held = false; wake(); });
-  new ResizeObserver(size).observe(stage);
-  new IntersectionObserver(all => { awake = all.at(-1).isIntersecting; if (awake) wake(); else if (frame) { cancelAnimationFrame(frame); frame = 0; } }).observe(stage);
-  renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classList.remove('live'); });
-  renderer.domElement.addEventListener('webglcontextrestored', () => { stage.classList.add('live'); wake(); });
+  const seen = { flute: 0, head: 0 };
+  for (const [name, { stage }] of Object.entries(homes)) {
+    stage.addEventListener('pointerdown', e => { if (!model || e.button || home !== name) return; from = [e.clientX, e.clientY]; held = true; turned = 1; target = null; speed = 0; stage.setPointerCapture(e.pointerId); wake(); });
+    stage.addEventListener('pointermove', e => {
+      if (!from) return;
+      const dx = e.clientX - from[0], dy = e.clientY - from[1]; from = [e.clientX, e.clientY];
+      const upright = stage.getBoundingClientRect().height > stage.getBoundingClientRect().width;
+      const d = (upright ? -dx : dy + dx * 0.4) * (name === 'head' ? 0.009 : 0.018); angle += d; speed = 0.7 * speed + 0.3 * d * 60;
+    });
+    for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { from = null; held = false; wake(); });
+    new ResizeObserver(() => { if (home === name) size(); }).observe(stage);
+    new IntersectionObserver(all => {
+      seen[name] = all.at(-1).intersectionRatio; awake = seen.flute > 0 || seen.head > 0;
+      const other = name === 'flute' ? 'head' : 'flute';
+      if (seen[name] > 0.35 && seen[name] > seen[other] && home !== name) move(name); else if (seen[other] > 0.35 && seen[other] > seen[name] && home === name) move(other);
+      if (awake) wake(); else if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe(stage);
+  }
+  function move(name) {
+    homes[home].stage.classList.remove('live'); home = name; homes[name].box.append(renderer.domElement);
+    if (name === 'head') { turned = 1; speed = 0; target = null; angle = Math.PI / 2 + facing; } else { angle = front; target = null; }
+    size(); if (model) homes[name].stage.classList.add('live'); wake();
+  }
+  homes.flute.box.append(renderer.domElement);
+  renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); homes[home].stage.classList.remove('live'); });
+  renderer.domElement.addEventListener('webglcontextrestored', () => { homes[home].stage.classList.add('live'); wake(); });
 
   return {
     /** Loads one model, rolled to the angle `lies`, and drops the one before. False if another key was chosen meanwhile. */
@@ -121,19 +160,37 @@ export function createView(box, stage) {
           for (const t of ['map', 'normalMap', 'roughnessMap', 'clearcoatMap']) if (o.material[t]) o.material[t].anisotropy = renderer.capabilities.getMaxAnisotropy();
         });
         roll.add(model);
-        // the head end lies SIDE from the left edge, the axis AXIS from the top
-        roll.position.set(-WIDTH / 2 + SIDE - d.head, HEIGHT / 2 - AXIS, 0);
-        angle = front = lies; target = null; speed = 0; turned = 0;
-        renderer.compile(scene, camera); roll.rotation.x = angle; renderer.render(scene, camera); wake();
+        front = lies; angle = home === 'head' ? Math.PI / 2 + facing : lies; target = null; speed = 0; turned = home === 'head' ? 1 : 0;
+        size(); renderer.compile(scene, camera); roll.rotation.x = angle; renderer.render(scene, camera); wake();
         return true;
       } catch (e) { if (e.name === 'AbortError') return false; throw e; }
+    },
+    live(on) { homes[home].stage.classList.toggle('live', on); },
+    /** Lays a drawing on the head. d: models/display/engraving_<key>.json. */
+    engrave(canvas, d, y) {
+      if (carved !== d) {
+        if (cover) { roll.remove(cover); cover.geometry.dispose(); cover.material.map.dispose(); cover.material.dispose(); }
+        const map = new CanvasTexture(canvas); map.colorSpace = SRGBColorSpace; map.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        cover = new Mesh(skin(d), new MeshPhysicalMaterial({ name: 'engraving', map, transparent: true, depthWrite: false, roughness: 0.62, polygonOffset: true, polygonOffsetFactor: -1 }));
+        carved = d; roll.add(cover); size();
+      }
+      cover.material.map.needsUpdate = true; facing = y / d.R;           // the close view turns until the drawing faces the reader
+      if (home === 'head' && !held) { const w = 2 * Math.PI, to = Math.PI / 2 + facing; target = to + Math.round((angle - to) / w) * w; turned = 1; speed = 0; }
+      wake();
+    },
+    /** The whole flute with its drawing as a GLB in metres. */
+    async glb() {
+      const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'), out = new Group();
+      const flute = model.clone(); flute.scale.setScalar(1); out.add(flute);
+      const drawing = cover.clone(); drawing.name = 'engraving'; drawing.geometry = cover.geometry.clone().scale(0.001, 0.001, 0.001); out.add(drawing);
+      try { return await new GLTFExporter().parseAsync(out, { binary: true, maxTextureSize: 4096 }); } finally { drawing.geometry.dispose(); }
     },
     mark(note) {
       for (const m of pads.children) m.geometry.dispose();
       pads.clear();
       if (!data) return;
       for (const h of closedHoles(data, note)) pads.add(new Mesh(pad(h, data.outer / 2), red));
-      if (note) { turned = 1; speed = 0; const w = 2 * Math.PI; target = front + Math.round((angle - front) / w) * w; }
+      if (note && home === 'flute') { turned = 1; speed = 0; const w = 2 * Math.PI; target = front + Math.round((angle - front) / w) * w; }
       wake();
     },
     memory: () => renderer.info.memory
